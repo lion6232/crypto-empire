@@ -10,9 +10,14 @@ jobs:
   mining-notifications:
     runs-on: ubuntu-latest
     steps:
-      - name: Check mining
+      - name: Send Telegram test
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
-          echo "CRYPTO EMPIRE"
-          echo "Mining notification check started"
-          echo "Checking completed mining cards..."
+          if [ -z "$BOT_TOKEN" ]; then
+            echo "BOT_TOKEN is missing"
+            exit 1
+          fi
+
+          echo "Telegram bot token is configured"
           
