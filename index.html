@@ -27,7 +27,7 @@ main{padding:16px 15px 24px}.page{display:none}.page.active{display:block}
 .reward{display:flex;align-items:center;gap:12px;padding:14px;margin:10px 0;background:#131321;border:1px solid #26362f;border-radius:18px}.reward-icon{font-size:29px;width:42px;text-align:center;flex-shrink:0}.reward-copy{flex:1;min-width:0}.reward-copy strong{display:block;color:var(--green);font-size:15px}.reward-copy span{display:block;color:#36d88c;font-size:13px;margin-top:2px}.reward-copy small{display:block;color:#777486;font-size:11px;margin-top:5px}.reward .btn{padding:10px 13px;font-size:12px;white-space:nowrap}.reward.done{border-color:#145a37;background:#0d1b16}.reward .progressline{height:5px;background:#29263b;border-radius:9px;overflow:hidden;margin-top:8px}.reward .progressline span{display:block;height:100%;background:linear-gradient(90deg,#18d68a,#25c8d2)}
 .storeitem{display:flex;align-items:center;gap:12px;padding:15px;margin:10px 0;background:#141321;border:1px solid #30283b;border-radius:18px}.storeicon{font-size:30px;width:40px;text-align:center}.storecopy{flex:1}.storecopy strong{display:block;color:var(--gold);font-size:15px}.storecopy span{display:block;color:#888596;font-size:12px;margin-top:4px}.price{white-space:nowrap}
 .chest{background:linear-gradient(135deg,#251a0c,#171323);border-color:#75501b}.chest .storecopy strong{color:#ffc044}
-.wheelbox{background:#11101f;border:1px solid #62451a;border-radius:24px;padding:18px;text-align:center}.wheel{width:min(76vw,330px);height:min(76vw,330px);max-width:330px;max-height:330px;margin:20px auto;border-radius:50%;border:7px solid #3a3446;background:conic-gradient(#06c8dc 0 45deg,#182c4b 45deg 90deg,#9c4be8 90deg 135deg,#153e2a 135deg 180deg,#f2bb20 180deg 225deg,#0c5960 225deg 270deg,#ed7833 270deg 315deg,#59234d 315deg);display:grid;place-items:center;box-shadow:0 0 25px #ffb32c44;transition:transform 4s cubic-bezier(.12,.75,.12,1)}.wheel span{background:#ffad19;color:#15101c;border-radius:50%;padding:18px;font-weight:1000;font-size:24px}.pointer{font-size:25px;color:white;margin-bottom:-30px;position:relative;z-index:1}
+.wheelbox{background:#11101f;border:1px solid #62451a;border-radius:24px;padding:18px;text-align:center}.wheel{width:min(76vw,330px);height:min(76vw,330px);max-width:330px;max-height:330px;margin:20px auto;border-radius:50%;border:7px solid #3a3446;background:conic-gradient(#06c8dc 0 45deg,#182c4b 45deg 90deg,#9c4be8 90deg 135deg,#153e2a 135deg 180deg,#f2bb20 180deg 225deg,#0c5960 225deg 270deg,#ed7833 270deg 315deg,#59234d 315deg);display:grid;place-items:center;box-shadow:0 0 25px #ffb32c44;transition:transform 4s cubic-bezier(.12,.75,.12,1)}.wheel{position:relative;overflow:hidden}.wheel-prize{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:64px;height:48px;color:#fff;font-size:21px;font-weight:900;text-shadow:0 1px 4px #000;line-height:1}.wheel-prize small{font-size:10px;letter-spacing:.2px;color:#fff}.wheel-prize.p0{top:8%;left:50%;transform:translateX(-50%)}.wheel-prize.p1{top:19%;right:9%}.wheel-prize.p2{top:49%;right:3%}.wheel-prize.p3{bottom:14%;right:14%}.wheel-prize.p4{bottom:8%;left:50%;transform:translateX(-50%)}.wheel-prize.p5{bottom:14%;left:14%}.wheel-prize.p6{top:49%;left:3%}.wheel-prize.p7{top:19%;left:9%}.wheel>span{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:58px;height:58px;padding:0;border:5px solid #5b3c11;box-shadow:0 2px 12px #0009}.wheel span{background:#ffad19;color:#15101c;border-radius:50%;padding:18px;font-weight:1000;font-size:24px}.pointer{font-size:25px;color:white;margin-bottom:-30px;position:relative;z-index:1}
 .modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalcard{width:min(100%,520px);max-height:90vh;overflow:auto;background:#11101f;border:1px solid #72501d;border-radius:24px;padding:19px;box-shadow:0 20px 80px #000a}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modalhead h3{margin:0;color:var(--gold)}.x{border:0;background:#252337;color:#ddd;border-radius:50%;width:34px;height:34px;font-size:20px}
 .muted{color:#858292;font-size:13px;line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .toast{position:fixed;z-index:30;left:50%;bottom:100px;transform:translateX(-50%);background:#252337;border:1px solid #4b465d;color:#fff;padding:12px 17px;border-radius:13px;max-width:90%;text-align:center;display:none;font-size:13px}.toast.show{display:block}
@@ -123,7 +123,7 @@ main{padding:16px 15px 24px}.page{display:none}.page.active{display:block}
 </div>
 <div class="modal" id="wheelModal"><div class="modalcard">
  <div class="modalhead"><h3>🎡 КОЛЕСО ФОРТУНЫ</h3><button class="x" data-close="wheelModal">×</button></div>
- <div class="muted" style="text-align:center">Крути один раз в день!</div><div class="pointer">▼</div><div class="wheel" id="wheel"><span>★</span></div>
+ <div class="muted" style="text-align:center">Призы на секторах соответствуют возможному выигрышу</div><div class="pointer">▼</div><div class="wheel" id="wheel"><div class="wheel-prize p0">🪙<small>100K</small></div><div class="wheel-prize p1">🪙<small>250K</small></div><div class="wheel-prize p2">🪙<small>500K</small></div><div class="wheel-prize p3">⚡<small>200</small></div><div class="wheel-prize p4">⚡<small>500</small></div><div class="wheel-prize p5">💰<small>1M</small></div><div class="wheel-prize p6">💎<small>2M</small></div><div class="wheel-prize p7">🍀<small>Мимо</small></div><span>★</span></div>
  <div class="muted" id="wheelStatus" style="text-align:center;margin:8px 0 12px">Бесплатный прокрут: доступен</div>
  <div class="two"><button class="btn dark" data-close="wheelModal">Закрыть</button><button class="btn orange" id="spinWheel">🎡 Бесплатно крутить</button></div>
  <button class="btn" id="wheelAdUnlock" style="width:100%;margin-top:10px">📺 Посмотреть 2 рекламы для второго прокрута</button>
@@ -177,15 +177,15 @@ return `<article class="gpu"><div class="gpu-top"><div class="gpu-name">GPU CORE
 ${!unlocked?`<button class="btn dark" style="width:100%" disabled>🔒 Открой предыдущую GPU до 50 уровня</button>`:`<div class="gpu-actions"><button class="btn ${working?'dark':'green'}" data-start="${i}" ${working?'disabled':''}>${working?'⏳ РАБОТАЕТ':'▶ СТАРТ · 2 ЧАСА'}</button><button class="btn gold" data-upgrade="${i}" ${level>=100?'disabled':''}>⚡ Улучшить · ${eCost} энергии</button></div>`}
 </article>`}
 function renderGPUs(){$('gpuList').innerHTML=state.gpus.map(gpuHTML).join('')}
-function renderDaily(){let grid=$('dailyGrid');grid.innerHTML=Array.from({length:7},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${['🪙','🎁','🔥','💰','🚀','⚡','🏆'][i]}</div><small>${['200K','350K','500K','750K','1M','2M','3M'][i]} монет</small></div>`).join('')}
-const DAILY_REWARDS=[200000,350000,500000,750000,1000000,2000000,3000000];
-const DAILY_ICONS=['🪙','🎁','🔥','💰','🚀','⚡','🏆'];
+function renderDaily(){let grid=$('dailyGrid');grid.innerHTML=Array.from({length:5},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${['🪙','🎁','🔥','💰','🚀','⚡','🏆'][i]}</div><small>${['200K','350K','500K','750K','1M','2M','3M'][i]} монет</small></div>`).join('')}
+const DAILY_REWARDS=[200000,350000,500000,750000,1000000];
+const DAILY_ICONS=['🪙','🎁','🔥','💰','🚀'];
 function rewardCard(icon,title,desc,progress,button,done=false){
  return `<div class="reward ${done?'done':''}"><div class="reward-icon">${icon}</div><div class="reward-copy"><strong>${title}</strong><span>${desc}</span><small>${progress||''}</small></div>${button||''}</div>`;
 }
 function renderDaily(){
  let grid=$('dailyGrid');
- grid.innerHTML=Array.from({length:7},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${DAILY_ICONS[i]}</div><small>${fmt(DAILY_REWARDS[i])} монет</small></div>`).join('');
+ grid.innerHTML=Array.from({length:5},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${DAILY_ICONS[i]}</div><small>${fmt(DAILY_REWARDS[i])} монет</small></div>`).join('');
  let claimed=state.lastDaily===dayKey();
  $('dailyClaim').disabled=claimed;
  $('dailyClaim').textContent=claimed?'✅ Бонус получен сегодня':'🎁 Получить бонус';
@@ -212,7 +212,9 @@ function renderTasks(){
   {id:'firstUpgrade',icon:'🔧',title:'Первое улучшение',desc:'+500 000 монет',v:state.totalUpgrades?1:0,max:1,ready:state.totalUpgrades>0,reward:500000},
   {id:'open5',icon:'👑',title:'Пять GPU в империи',desc:'+3 000 000 монет',v:Math.min(state.gpus.filter(g=>g.level>0).length,5),max:5,ready:state.gpus.filter(g=>g.level>0).length>=5,reward:3000000},
   {id:'ads15',icon:'📺',title:'Рекламный марафон',desc:'+1 000 000 монет',v:Math.min(ads,15),max:15,ready:ads>=15,reward:1000000},
-  {id:'spin10',icon:'🎡',title:'Любитель удачи — 10 прокрутов',desc:'+2 000 000 монет',v:Math.min(state.totalSpins,10),max:10,ready:state.totalSpins>=10,reward:2000000}
+  {id:'spin10',icon:'🎡',title:'Любитель удачи — 10 прокрутов',desc:'+2 000 000 монет',v:Math.min(state.totalSpins,10),max:10,ready:state.totalSpins>=10,reward:2000000},
+  {id:'dailyDay6',icon:'⚡',title:'Награда бывшего 6-го дня',desc:'+2 000 000 монет',v:state.dailyDay>=6?1:0,max:1,ready:state.dailyDay>=6,reward:2000000},
+  {id:'dailyDay7',icon:'🏆',title:'Награда бывшего 7-го дня',desc:'+3 000 000 монет',v:state.dailyDay>=7?1:0,max:1,ready:state.dailyDay>=7,reward:3000000}
  ];
  $('achievementsList').innerHTML=ach.map(t=>rewardCard(t.icon,t.title,t.desc,`Прогресс: ${t.v}/${t.max}<div class="progressline"><span style="width:${t.v/t.max*100}%"></span></div>`,a[t.id]?'<button class="btn dark" disabled>Получено</button>':`<button class="btn" data-claim-achievement="${t.id}" ${t.ready?'':'disabled'}>Забрать</button>`,a[t.id])).join('');
 }
@@ -250,7 +252,7 @@ let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(state.adCo
  let claimLocal=e.target.closest('[data-claim-local]');
  if(claimLocal){let id=claimLocal.dataset.claimLocal;if(state.localTaskClaims[id])return;const ready={firstGpu:state.gpus.some(g=>g.level>0),upgrade10:state.totalUpgrades>=10,open5:state.gpus.filter(g=>g.level>0).length>=5,ads100:state.totalAds>=100};const rewards={firstGpu:1000000,upgrade10:2000000,open5:5000000,ads100:10000000};if(!ready[id])return toast('Задание ещё не выполнено');state.localTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за общее задание получена');render();return}
  let claimAch=e.target.closest('[data-claim-achievement]');
- if(claimAch){let id=claimAch.dataset.claimAchievement;if(state.achievementClaims[id])return;const ready={firstStart:state.totalMiningStarts>0,firstUpgrade:state.totalUpgrades>0,open5:state.gpus.filter(g=>g.level>0).length>=5,ads15:state.adCount>=15,spin10:state.totalSpins>=10};const rewards={firstStart:250000,firstUpgrade:500000,open5:3000000,ads15:1000000,spin10:2000000};if(!ready[id])return toast('Достижение ещё не открыто');state.achievementClaims[id]=true;state.coins+=rewards[id];toast('Награда за достижение получена');render();return}
+ if(claimAch){let id=claimAch.dataset.claimAchievement;if(state.achievementClaims[id])return;const ready={firstStart:state.totalMiningStarts>0,firstUpgrade:state.totalUpgrades>0,open5:state.gpus.filter(g=>g.level>0).length>=5,ads15:state.adCount>=15,spin10:state.totalSpins>=10,dailyDay6:state.dailyDay>=6,dailyDay7:state.dailyDay>=7};const rewards={firstStart:250000,firstUpgrade:500000,open5:3000000,ads15:1000000,spin10:2000000,dailyDay6:2000000,dailyDay7:3000000};if(!ready[id])return toast('Достижение ещё не открыто');state.achievementClaims[id]=true;state.coins+=rewards[id];toast('Награда за достижение получена');render();return}
  let chest=e.target.closest('[data-chest]');if(chest){$('chestModal').classList.add('show');return}
 });
 $('dailyClaim').addEventListener('click',()=>{let d=dayKey();if(state.lastDaily===d)return toast('Ежедневный бонус уже получен');let yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(state.lastDaily && state.lastDaily!==yesterday)state.dailyDay=0;state.coins+=DAILY_REWARDS[state.dailyDay%7];state.dailyDay=(state.dailyDay+1)%7;state.lastDaily=d;toast('Ежедневный бонус начислен!');render()});
@@ -259,23 +261,36 @@ $('wheelOpen').addEventListener('click',()=>{$('wheelModal').classList.add('show
 $('openChest').addEventListener('click',()=>toast('Сначала подключается оплата и серверная проверка сундука.'));
 function spinWheelNow(){
  if(state.wheelSpins>=2)return toast('Оба прокрута уже использованы сегодня');
- if(state.wheelSpins===0){/* first spin is free */}
- else if(state.wheelSpins===1 && state.wheelAdViews<2)return toast('Для второго прокрута нужно посмотреть 2 рекламы');
- state.wheelSpins++;state.totalSpins++;
- $('wheel').style.transform=`rotate(${1440+Math.floor(Math.random()*360)}deg)`;
+ if(state.wheelSpins===1 && state.wheelAdViews<2)return toast('Для второго прокрута нужно посмотреть 2 рекламы');
  const prizes=[
-  {w:25,coins:100000,energy:0,label:'+100 000 монет'},
-  {w:20,coins:250000,energy:0,label:'+250 000 монет'},
-  {w:15,coins:500000,energy:0,label:'+500 000 монет'},
-  {w:12,coins:0,energy:200,label:'+200 энергии'},
-  {w:10,coins:0,energy:500,label:'+500 энергии'},
-  {w:8,coins:1000000,energy:0,label:'+1 000 000 монет'},
-  {w:7,coins:2000000,energy:0,label:'+2 000 000 монет'},
-  {w:3,coins:0,energy:0,ton:0,label:'Удача в следующий раз'}
+  {w:25,coins:100000,energy:0,label:'+100 000 монет',icon:'🪙'},
+  {w:20,coins:250000,energy:0,label:'+250 000 монет',icon:'🪙'},
+  {w:15,coins:500000,energy:0,label:'+500 000 монет',icon:'🪙'},
+  {w:12,coins:0,energy:200,label:'+200 энергии',icon:'⚡'},
+  {w:10,coins:0,energy:500,label:'+500 энергии',icon:'⚡'},
+  {w:8,coins:1000000,energy:0,label:'+1 000 000 монет',icon:'💰'},
+  {w:7,coins:2000000,energy:0,label:'+2 000 000 монет',icon:'💎'},
+  {w:3,coins:0,energy:0,label:'Удача в следующий раз',icon:'🍀'}
  ];
- let roll=Math.random()*100,chosen=prizes[prizes.length-1];
- for(const p of prizes){roll-=p.w;if(roll<=0){chosen=p;break}}
- setTimeout(()=>{state.coins+=chosen.coins||0;state.energy=Math.min(state.maxEnergy,state.energy+(chosen.energy||0));$('wheelResult').textContent='Выпало: '+chosen.label;render()},4100);
+ let roll=Math.random()*100,chosenIndex=prizes.length-1;
+ for(let i=0;i<prizes.length;i++){roll-=prizes[i].w;if(roll<=0){chosenIndex=i;break}}
+ const chosen=prizes[chosenIndex];
+ state.wheelSpins++;state.totalSpins++;
+ const sectorCenter=chosenIndex*45+22.5;
+ const extraTurns=5+Math.floor(Math.random()*3);
+ const rotation=extraTurns*360-sectorCenter;
+ $('wheel').style.transition='none';
+ $('wheel').style.transform='rotate(0deg)';
+ void $('wheel').offsetWidth;
+ $('wheel').style.transition='transform 4s cubic-bezier(.12,.75,.12,1)';
+ $('wheel').style.transform=`rotate(${rotation}deg)`;
+ $('spinWheel').disabled=true;
+ setTimeout(()=>{
+  state.coins+=chosen.coins||0;
+  state.energy=Math.min(state.maxEnergy,state.energy+(chosen.energy||0));
+  $('wheelResult').textContent=`Выпало: ${chosen.icon} ${chosen.label}`;
+  render();save();
+ },4100);
  renderWheelStatus();save();
 }
 $('spinWheel').addEventListener('click',spinWheelNow);
