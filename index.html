@@ -178,14 +178,14 @@ ${!unlocked?`<button class="btn dark" style="width:100%" disabled>🔒 Откр�
 </article>`}
 function renderGPUs(){$('gpuList').innerHTML=state.gpus.map(gpuHTML).join('')}
 function renderDaily(){let grid=$('dailyGrid');grid.innerHTML=Array.from({length:5},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${['🪙','🎁','🔥','💰','🚀','⚡','🏆'][i]}</div><small>${['200K','350K','500K','750K','1M','2M','3M'][i]} монет</small></div>`).join('')}
-const DAILY_REWARDS=[200000,350000,500000,750000,1000000];
-const DAILY_ICONS=['🪙','🎁','🔥','💰','🚀'];
+const DAILY_REWARDS=[200000,350000,500000];
+const DAILY_ICONS=['🪙','🎁','🔥'];
 function rewardCard(icon,title,desc,progress,button,done=false){
  return `<div class="reward ${done?'done':''}"><div class="reward-icon">${icon}</div><div class="reward-copy"><strong>${title}</strong><span>${desc}</span><small>${progress||''}</small></div>${button||''}</div>`;
 }
 function renderDaily(){
  let grid=$('dailyGrid');
- grid.innerHTML=Array.from({length:5},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${DAILY_ICONS[i]}</div><small>${fmt(DAILY_REWARDS[i])} монет</small></div>`).join('');
+ grid.innerHTML=Array.from({length:3},(_,i)=>`<div class="day ${i===Math.min(state.dailyDay,2)&&state.dailyDay<3?'today':''} ${i<Math.min(state.dailyDay,3)?'done':''}"><strong>День ${i+1}</strong><div class="gift">${DAILY_ICONS[i]}</div><small>${fmt(DAILY_REWARDS[i])} монет</small></div>`).join('');
  let claimed=state.lastDaily===dayKey();
  $('dailyClaim').disabled=claimed;
  $('dailyClaim').textContent=claimed?'✅ Бонус получен сегодня':'🎁 Получить бонус';
@@ -194,7 +194,7 @@ function renderTasks(){
  const d=state.dailyTaskClaims, ads=state.adCount;
  const daily=[
   {id:'ads5',icon:'📺',title:'Посмотри 5 реклам',desc:'+500 000 монет',v:Math.min(ads,5),max:5,ready:ads>=5,reward:500000},
-  {id:'ads15',icon:'📺',title:'Посмотри 15 реклам',desc:'+2 000 000 монет',v:Math.min(ads,15),max:15,ready:ads>=15,reward:2000000},
+  {id:'ads15',icon:'📺',title:'Посмотри 15 реклам',desc:'+3 000 000 монет',v:Math.min(ads,15),max:15,ready:ads>=15,reward:3000000},
   {id:'mining',icon:'⛏️',title:'Запусти майнинг',desc:'+300 000 монет',v:state.totalMiningStarts>0?1:0,max:1,ready:state.totalMiningStarts>0,reward:300000}
  ];
  $('dailyTasksList').innerHTML=daily.map(t=>rewardCard(t.icon,t.title,t.desc,`Прогресс: ${t.v}/${t.max}<div class="progressline"><span style="width:${t.v/t.max*100}%"></span></div>`,d[t.id]?'<button class="btn dark" disabled>Получено</button>':`<button class="btn" data-claim-daily="${t.id}" ${t.ready?'':'disabled'}>Забрать</button>`,d[t.id])).join('');
@@ -211,10 +211,7 @@ function renderTasks(){
   {id:'firstStart',icon:'🚀',title:'Первый запуск',desc:'+250 000 монет',v:state.totalMiningStarts?1:0,max:1,ready:state.totalMiningStarts>0,reward:250000},
   {id:'firstUpgrade',icon:'🔧',title:'Первое улучшение',desc:'+500 000 монет',v:state.totalUpgrades?1:0,max:1,ready:state.totalUpgrades>0,reward:500000},
   {id:'open5',icon:'👑',title:'Пять GPU в империи',desc:'+3 000 000 монет',v:Math.min(state.gpus.filter(g=>g.level>0).length,5),max:5,ready:state.gpus.filter(g=>g.level>0).length>=5,reward:3000000},
-  {id:'ads15',icon:'📺',title:'Рекламный марафон',desc:'+1 000 000 монет',v:Math.min(ads,15),max:15,ready:ads>=15,reward:1000000},
   {id:'spin10',icon:'🎡',title:'Любитель удачи — 10 прокрутов',desc:'+2 000 000 монет',v:Math.min(state.totalSpins,10),max:10,ready:state.totalSpins>=10,reward:2000000},
-  {id:'dailyDay6',icon:'⚡',title:'Награда бывшего 6-го дня',desc:'+2 000 000 монет',v:state.dailyDay>=6?1:0,max:1,ready:state.dailyDay>=6,reward:2000000},
-  {id:'dailyDay7',icon:'🏆',title:'Награда бывшего 7-го дня',desc:'+3 000 000 монет',v:state.dailyDay>=7?1:0,max:1,ready:state.dailyDay>=7,reward:3000000}
  ];
  $('achievementsList').innerHTML=ach.map(t=>rewardCard(t.icon,t.title,t.desc,`Прогресс: ${t.v}/${t.max}<div class="progressline"><span style="width:${t.v/t.max*100}%"></span></div>`,a[t.id]?'<button class="btn dark" disabled>Получено</button>':`<button class="btn" data-claim-achievement="${t.id}" ${t.ready?'':'disabled'}>Забрать</button>`,a[t.id])).join('');
 }
@@ -248,14 +245,14 @@ let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,
 let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 50 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=upgradeEnergyCost(g.level);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;state.totalUpgrades++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
 let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(state.adCount>=15)return toast('Дневная цель — 15 реклам. Лимит достигнут');let limits={coins:10,energy:15,turbo:30},r=state.adRewards[kind];if(kind!=='daily'){if(r.uses>=2)return toast('Эта рекламная награда сегодня уже использована 2 раза');if(now()-r.last<limits[kind]*60000)return toast('Награда будет доступна через '+Math.ceil((limits[kind]*60000-(now()-r.last))/60000)+' мин')}if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');window.CryptoEmpireAds.showRewarded(kind).then(ok=>{if(!ok)return toast('Просмотр не подтверждён');state.adCount++;state.totalAds++;if(kind==='daily')state.coins+=250000;else{r.uses++;r.last=now();if(kind==='coins')state.coins+=3000000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+2000);if(kind==='turbo')state.turboUntil=Math.max(now(),state.turboUntil)+1800000}toast('Награда начислена');render()}).catch(()=>toast('Не удалось загрузить рекламу'));return}
  let claimDaily=e.target.closest('[data-claim-daily]');
- if(claimDaily){let id=claimDaily.dataset.claimDaily;if(state.dailyTaskClaims[id])return;const rewards={ads5:500000,ads15:2000000,mining:300000};const ready={ads5:state.adCount>=5,ads15:state.adCount>=15,mining:state.totalMiningStarts>0};if(!ready[id])return toast('Задание ещё не выполнено');state.dailyTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за ежедневное задание получена');render();return}
+ if(claimDaily){let id=claimDaily.dataset.claimDaily;if(state.dailyTaskClaims[id])return;const rewards={ads5:500000,ads15:3000000,mining:300000};const ready={ads5:state.adCount>=5,ads15:state.adCount>=15,mining:state.totalMiningStarts>0};if(!ready[id])return toast('Задание ещё не выполнено');state.dailyTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за ежедневное задание получена');render();return}
  let claimLocal=e.target.closest('[data-claim-local]');
  if(claimLocal){let id=claimLocal.dataset.claimLocal;if(state.localTaskClaims[id])return;const ready={firstGpu:state.gpus.some(g=>g.level>0),upgrade10:state.totalUpgrades>=10,open5:state.gpus.filter(g=>g.level>0).length>=5,ads100:state.totalAds>=100};const rewards={firstGpu:1000000,upgrade10:2000000,open5:5000000,ads100:10000000};if(!ready[id])return toast('Задание ещё не выполнено');state.localTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за общее задание получена');render();return}
  let claimAch=e.target.closest('[data-claim-achievement]');
- if(claimAch){let id=claimAch.dataset.claimAchievement;if(state.achievementClaims[id])return;const ready={firstStart:state.totalMiningStarts>0,firstUpgrade:state.totalUpgrades>0,open5:state.gpus.filter(g=>g.level>0).length>=5,ads15:state.adCount>=15,spin10:state.totalSpins>=10,dailyDay6:state.dailyDay>=6,dailyDay7:state.dailyDay>=7};const rewards={firstStart:250000,firstUpgrade:500000,open5:3000000,ads15:1000000,spin10:2000000,dailyDay6:2000000,dailyDay7:3000000};if(!ready[id])return toast('Достижение ещё не открыто');state.achievementClaims[id]=true;state.coins+=rewards[id];toast('Награда за достижение получена');render();return}
+ if(claimAch){let id=claimAch.dataset.claimAchievement;if(state.achievementClaims[id])return;const ready={firstStart:state.totalMiningStarts>0,firstUpgrade:state.totalUpgrades>0,open5:state.gpus.filter(g=>g.level>0).length>=5,spin10:state.totalSpins>=10};const rewards={firstStart:250000,firstUpgrade:500000,open5:3000000,spin10:2000000};if(!ready[id])return toast('Достижение ещё не открыто');state.achievementClaims[id]=true;state.coins+=rewards[id];toast('Награда за достижение получена');render();return}
  let chest=e.target.closest('[data-chest]');if(chest){$('chestModal').classList.add('show');return}
 });
-$('dailyClaim').addEventListener('click',()=>{let d=dayKey();if(state.lastDaily===d)return toast('Ежедневный бонус уже получен');let yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(state.lastDaily && state.lastDaily!==yesterday)state.dailyDay=0;state.coins+=DAILY_REWARDS[state.dailyDay%7];state.dailyDay=(state.dailyDay+1)%7;state.lastDaily=d;toast('Ежедневный бонус начислен!');render()});
+$('dailyClaim').addEventListener('click',()=>{let d=dayKey();if(state.lastDaily===d)return toast('Ежедневный бонус уже получен');let yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(state.lastDaily && state.lastDaily!==yesterday)state.dailyDay=0;state.coins+=DAILY_REWARDS[Math.min(state.dailyDay,2)];state.dailyDay=Math.min(5,state.dailyDay+1);state.lastDaily=d;toast('Ежедневный бонус начислен!');render()});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.remove('show')));
 $('wheelOpen').addEventListener('click',()=>{$('wheelModal').classList.add('show');renderWheelStatus()});
 $('openChest').addEventListener('click',()=>toast('Сначала подключается оплата и серверная проверка сундука.'));
