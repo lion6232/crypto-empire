@@ -54,32 +54,47 @@ const SAVE_KEY='cryptoEmpireDemo_v2';
 const GPU_NAMES=['NEON RTX','CYBER FORCE','VORTEX X','PHANTOM CORE','TITAN G-1','NOVA RTX','QUANTUM X','DARK MATTER','HYPERION','ORBITAL PRO','APEX TITAN','VOID ENGINE','INFINITY X','SINGULARITY','EMPIRE ULTIMATE'];
 const GPU_HUES=[155,175,195,215,235,255,275,295,315,335,15,35,55,75,145];
 const BASE_RATES=[12,28,52,90,145,220,320,455,630,850,1120,1450,1850,2350,3000];
-const MAX_LEVEL=100, UNLOCK_LEVEL=50, ENERGY_REGEN_MS=60000, AD_COOLDOWN_MS=15*60*1000;
-const freshState=()=>({coins:25000,ton:0,energy:100,maxEnergy:100,ads:0,chests:0,selected:0,levels:Array(15).fill(1),lastEnergyAt:Date.now(),lastAdAt:0,dailyKey:new Date().toISOString().slice(0,10),dailyClaimed:false});
+const MAX_LEVEL=100, UNLOCK_LEVEL=50, ENERGY_REGEN_MS=60000, AD_COOLDOWN_MS=15*60*1000, MINING_DURATION_MS=2*60*60*1000;
+const freshState=()=>({coins:25000,ton:0,energy:100,maxEnergy:100,ads:0,chests:0,selected:0,levels:Array(15).fill(1),lastEnergyAt:Date.now(),lastAdAt:0,miningRuns:Array(15).fill(null),dailyKey:new Date().toISOString().slice(0,10),dailyClaimed:false});
 let state=loadState();
-function loadState(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s&&Array.isArray(s.levels)&&s.levels.length===15)return {...freshState(),...s};}catch(e){}return freshState();}
+function loadState(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s&&Array.isArray(s.levels)&&s.levels.length===15){const base=freshState();return {...base,...s,miningRuns:Array.isArray(s.miningRuns)&&s.miningRuns.length===15?s.miningRuns:base.miningRuns};}}catch(e){}return freshState();}
 function save(){localStorage.setItem(SAVE_KEY,JSON.stringify(state));}
 const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
 const levelOf=i=>state.levels[i]||1;
 const isUnlocked=i=>i===0||levelOf(i-1)>=UNLOCK_LEVEL;
 const income=i=>BASE_RATES[i]*Math.pow(1.085,levelOf(i)-1);
 const totalIncome=()=>state.levels.reduce((sum,l,i)=>sum+(isUnlocked(i)?income(i):0),0);
+const activeIncome=()=>state.levels.reduce((sum,l,i)=>sum+(isUnlocked(i)&&runRemaining(i)>0?income(i):0),0);
 const upgradeCost=i=>Math.min(30,5+Math.floor((levelOf(i)-1)/5));
 function gpuSVG(hue=155,idx=0){const fanCount=idx%3===0?2:(idx%3===1?3:2);const fans=Array.from({length:fanCount},(_,j)=>{const x=105+j*48;return `<circle cx="${x}" cy="61" r="20" fill="#09141a" stroke="hsl(${hue},90%,55%)" stroke-width="3"/><circle cx="${x}" cy="61" r="4" fill="#9dfbe0"/>${[0,60,120,180,240,300].map(a=>`<path d="M${x} 44 Q${x+12} 48 ${x+6} 58 Q${x-3} 55 ${x} 44" fill="hsl(${hue},48%,42%)" transform="rotate(${a} ${x} 61)"/>`).join('')}`}).join('');
 return `<svg class="gpu-art" viewBox="0 0 240 125" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="body${idx}" x2="1" y2="1"><stop stop-color="#263d4a"/><stop offset="1" stop-color="#0a1119"/></linearGradient></defs><path d="M10 18H220L232 30V104H10Z" fill="url(#body${idx})" stroke="hsl(${hue},90%,55%)" stroke-width="4"/><path d="M20 27H211V95H20Z" fill="#101c24" stroke="#42615f"/><rect x="28" y="36" width="43" height="47" rx="4" fill="#162d38" stroke="hsl(${hue},90%,55%)" stroke-width="2"/><text x="49" y="57" fill="#b4e9df" text-anchor="middle" font-size="9">GPU</text><text x="49" y="69" fill="#68b7a4" text-anchor="middle" font-size="7">CORE</text>${fans}<path d="M22 108H218" stroke="hsl(${hue},70%,45%)" stroke-width="4"/></svg>`;}
 function regenEnergy(){const now=Date.now(),elapsed=Math.max(0,now-(state.lastEnergyAt||now)),ticks=Math.floor(elapsed/ENERGY_REGEN_MS);if(ticks>0){state.energy=Math.min(state.maxEnergy,state.energy+ticks);state.lastEnergyAt=(state.lastEnergyAt||now)+ticks*ENERGY_REGEN_MS;save();}}
+function miningRun(i){return state.miningRuns?.[i]||null;}
+function runRemaining(i,now=Date.now()){const r=miningRun(i);return r?Math.max(0,r.endsAt-now):0;}
+function timeText(ms){const sec=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return h+'ч '+String(m).padStart(2,'0')+'м '+String(s).padStart(2,'0')+'с';}
+function accrueMining(now=Date.now()){
+ let changed=false;
+ for(let i=0;i<15;i++){
+  const r=miningRun(i);if(!r)continue;
+  const from=Math.max(r.lastPaidAt||r.startedAt,r.startedAt),to=Math.min(now,r.endsAt);
+  if(to>from&&isUnlocked(i)){state.coins+=income(i)*(to-from)/1000;r.lastPaidAt=to;changed=true;}
+ }
+ if(changed)save();return changed;
+}
+function runButton(i){const r=miningRun(i),left=runRemaining(i);if(r&&left>0)return `<button class="btn ghost" style="width:100%" disabled>⛏ РАБОТАЕТ · <span data-timer="${i}">${timeText(left)}</span></button>`;return `<button class="btn" style="width:100%" onclick="startMining(${i})">▶ СТАРТ · 2 ЧАСА</button>`;}
+function updateRunTimers(){let expired=false;document.querySelectorAll('[data-timer]').forEach(el=>{const i=Number(el.dataset.timer),left=runRemaining(i);el.textContent=timeText(left);if(left<=0)expired=true;});if(expired)render('farm');}
 function updateHeader(){document.getElementById('coins').textContent=fmt(state.coins);document.getElementById('ton').textContent=Number(state.ton).toFixed(2);document.getElementById('energy').textContent=fmt(state.energy)+'/'+fmt(state.maxEnergy);document.getElementById('rating').textContent=fmt(Math.floor(totalIncome()*10+state.levels.reduce((a,b)=>a+b,0)*120));}
 function card(title,body){return `<div class="card"><div class="sectionhead" style="margin:0 0 10px"><h2>${title}</h2></div>${body}</div>`;}
 function render(tab='farm'){regenEnergy();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let out='';
 if(tab==='farm'){
- const i=state.selected,l=levelOf(i),open=isUnlocked(i),cost=upgradeCost(i),nextRate=income(i+0),progress=l;
+ const i=state.selected,l=levelOf(i),open=isUnlocked(i),cost=upgradeCost(i),nextRate=income(i+0),progress=l,running=miningRun(i)&&runRemaining(i)>0;
  out=`<div class="hero"><div class="eyebrow">WELCOME TO YOUR EMPIRE</div><h1>Твоя ферма<br>работает на тебя</h1><p>Прокачивай 15 GPU, накапливай энергию и увеличивай добычу монет.</p></div>
- <div class="sectionhead"><h2>МОЩНОСТЬ МАЙНИНГА</h2><span class="muted">15 видеокарт · ${fmt(totalIncome())}/сек</span></div>
+ <div class="sectionhead"><h2>МОЩНОСТЬ МАЙНИНГА</h2><span class="muted">Активный доход · ${fmt(activeIncome())}/сек</span></div>
  ${card('ЭНЕРГИЯ',`<div class="row"><b>⚡ ${fmt(state.energy)} / ${fmt(state.maxEnergy)}</b><span class="muted">+1 каждые 60 сек.</span></div><div class="bar"><span style="width:${state.energy/state.maxEnergy*100}%"></span></div><div class="row"><button class="btn ghost" onclick="buyEnergy()">Купить +50 · 3 000 🪙</button><button class="btn gold" onclick="showAdInfo()">▶ Энергия за рекламу</button></div><div class="mutedline" style="margin-top:8px">Рекламная награда начисляется только после подтверждённого просмотра рекламной сетью.</div>`)}
  <div class="sectionhead"><h2>ВЫБРАННАЯ ВИДЕОКАРТА</h2><span class="muted">${i+1}/15</span></div>
- ${card(`GPU ${String(i+1).padStart(2,'0')} · ${GPU_NAMES[i]}`,`<div class="gpu">${gpuSVG(GPU_HUES[i],i)}<div><h3>Уровень ${l} / 100</h3><div class="rate">+${fmt(income(i))} монет / сек</div><div class="bar"><span style="width:${l}%"></span></div><div class="muted">Следующий уровень: ${cost} ⚡</div><div class="mutedline">Доход растёт на 8,5% за каждый уровень.</div></div></div><div class="row" style="margin-top:12px"><button class="btn" onclick="collectMine(${i})">⚡ Собрать доход</button><button class="btn gold" onclick="upgradeGPU(${i})" ${l>=100?'disabled':''}>Улучшить · ${cost} ⚡</button></div>${l>=50&&i<14?'<div class="notice">Следующая видеокарта разблокирована!</div>':''}`)}
+ ${card(`GPU ${String(i+1).padStart(2,'0')} · ${GPU_NAMES[i]}`,`<div class="gpu">${gpuSVG(GPU_HUES[i],i)}<div><h3>Уровень ${l} / 100</h3><div class="rate">+${fmt(income(i))} монет / сек</div><div class="bar"><span style="width:${l}%"></span></div><div class="muted">Следующий уровень: ${cost} ⚡</div><div class="mutedline">Доход растёт на 8,5% за каждый уровень.</div></div></div><div class="row" style="margin-top:12px;align-items:stretch"><div style="flex:1">${runButton(i)}</div><div style="flex:1"><button class="btn gold" style="width:100%" onclick="upgradeGPU(${i})" ${l>=100?'disabled':''}>Улучшить · ${cost} ⚡</button></div></div><div class="mutedline" style="margin-top:8px">${running?'Монеты начисляются автоматически в реальном времени.':'Нажми «Старт», чтобы запустить добычу на 2 часа.'}</div>${l>=50&&i<14?'<div class="notice">Следующая видеокарта разблокирована!</div>':''}`)}
  <div class="sectionhead"><h2>КАТАЛОГ ВИДЕОКАРТ</h2><span class="muted">50 уровень для открытия следующей</span></div>
- ${GPU_NAMES.map((name,j)=>{const unlocked=isUnlocked(j),lv=levelOf(j);return `<div class="card gpu-card ${unlocked?'':'locked'} ${j===i?'selected':''}"><div class="row"><b>GPU ${String(j+1).padStart(2,'0')} · ${name}</b><span class="badge ${unlocked?'':'lock'}">${unlocked?'ОТКРЫТА':'ЗАКРЫТА'}</span></div><div class="gpu"><div>${gpuSVG(GPU_HUES[j],j)}</div><div><div class="row"><b>Уровень ${unlocked?lv:0}/100</b><span class="muted">${unlocked?'':'🔒'}</span></div><div class="bar"><span style="width:${unlocked?lv:0}%"></span></div><div class="rate">${unlocked?'+'+fmt(income(j))+' монет/сек':'Откроется на 50 уровне предыдущей карты'}</div><button class="btn ghost" style="margin-top:8px;width:100%" ${unlocked?'':'disabled'} onclick="selectGPU(${j})">${j===i?'Выбрана':'Выбрать карту'}</button></div></div></div>`}).join('')}
+ ${GPU_NAMES.map((name,j)=>{const unlocked=isUnlocked(j),lv=levelOf(j);return `<div class="card gpu-card ${unlocked?'':'locked'} ${j===i?'selected':''}"><div class="row"><b>GPU ${String(j+1).padStart(2,'0')} · ${name}</b><span class="badge ${unlocked?'':'lock'}">${unlocked?'ОТКРЫТА':'ЗАКРЫТА'}</span></div><div class="gpu"><div>${gpuSVG(GPU_HUES[j],j)}</div><div><div class="row"><b>Уровень ${unlocked?lv:0}/100</b><span class="muted">${unlocked?'':'🔒'}</span></div><div class="bar"><span style="width:${unlocked?lv:0}%"></span></div><div class="rate">${unlocked?'+'+fmt(income(j))+' монет/сек':'Откроется на 50 уровне предыдущей карты'}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><button class="btn ghost" style="width:100%;padding:9px 4px" ${unlocked?'':'disabled'} onclick="selectGPU(${j})">${j===i?'Выбрана':'Выбрать'}</button>${unlocked?runButton(j):'<button class="btn ghost" disabled>🔒 Закрыта</button>'}</div></div></div></div>`}).join('')}
  <div class="notice">⚙️ Это демонстрационный прототип: прогресс хранится в браузере. Для реального заработка, рекламы, защиты от накрутки и TON-выплат нужен сервер.</div>`;
 }
 if(tab==='store'){out=`<div class="hero"><div class="eyebrow">EMPIRE MARKET</div><h1>Магазин империи</h1><p>Пополняй энергию и ускоряй развитие фермы.</p></div><div class="grid2"><div class="item"><div style="font-size:38px">⚡</div><b>+50 энергии</b><small>Стоимость: 3 000 монет</small><button class="btn gold" onclick="buyEnergy()">Купить</button></div><div class="item"><div style="font-size:38px">🔋</div><b>+50 к лимиту</b><small>Стоимость: 20 000 монет</small><button class="btn" onclick="buyCapacity()">Купить</button></div></div><div class="notice">Улучшение видеокарт оплачивается энергией, а не монетами.</div>`;}
@@ -91,12 +106,17 @@ if(tab==='tour'){out=`<div class="hero"><div class="eyebrow">EMPIRE CHAMPIONSHIP
 document.getElementById('app').innerHTML=out;updateHeader();save();}
 function selectGPU(i){if(!isUnlocked(i))return;state.selected=i;render('farm');}
 function upgradeGPU(i){if(!isUnlocked(i))return;const l=levelOf(i);if(l>=MAX_LEVEL){alert('Достигнут максимальный уровень');return;}const cost=upgradeCost(i);regenEnergy();if(state.energy<cost){alert('Недостаточно энергии. Подожди восстановления или пополни запас.');return;}state.energy-=cost;state.levels[i]++;state.selected=i;save();render('farm');}
-function collectMine(i){if(!isUnlocked(i))return;const reward=Math.floor(income(i)*10);state.coins+=reward;save();updateHeader();alert('Начислено '+fmt(reward)+' игровых монет.');}
+function startMining(i){
+ if(!isUnlocked(i))return;
+ const now=Date.now(),r=miningRun(i);
+ if(r&&r.endsAt>now){alert('Эта видеокарта уже работает. Осталось: '+timeText(r.endsAt-now));return;}
+ state.miningRuns[i]={startedAt:now,endsAt:now+MINING_DURATION_MS,lastPaidAt:now};save();render('farm');
+}
 function buyEnergy(){if(state.coins<3000){alert('Недостаточно монет');return;}if(state.energy>=state.maxEnergy){alert('Энергия уже заполнена');return;}state.coins-=3000;state.energy=Math.min(state.maxEnergy,state.energy+50);save();render('farm');}
 function buyCapacity(){if(state.coins<20000){alert('Недостаточно монет');return;}state.coins-=20000;state.maxEnergy+=50;save();render('store');}
 function showAdInfo(){const left=Math.max(0,AD_COOLDOWN_MS-(Date.now()-state.lastAdAt));if(left>0){alert('Следующая рекламная награда будет доступна через '+Math.ceil(left/60000)+' мин.');return;}alert('Рекламная сеть ещё не подключена. Чтобы начислять энергию и учитывать 15 просмотров, подключи rewarded-ad провайдера и серверную проверку callback.');}
 function daily(){const today=new Date().toISOString().slice(0,10);if(state.dailyKey!==today){state.dailyKey=today;state.dailyClaimed=false;state.ads=0;}if(state.dailyClaimed){alert('Ежедневный бонус уже получен');return;}state.dailyClaimed=true;state.coins+=1000;save();render('earn');}
-setInterval(()=>{const before=state.energy;regenEnergy();if(state.energy!==before){updateHeader();save();}},10000);
+setInterval(()=>{const before=state.energy;regenEnergy();const earned=accrueMining();if(state.energy!==before||earned){updateHeader();save();}updateRunTimers();},1000);
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.tab)));
 if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
 render();
