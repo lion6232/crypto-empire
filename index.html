@@ -159,13 +159,17 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 <section class="page" id="wallet">
  <div class="sectionhead"><h2>GRAM КОШЕЛЁК</h2><span>Подключение и баланс</span></div>
  <div class="wallet-connect-card">
-  <div class="wallet-orb">💎</div><div class="wallet-connect-copy"><strong>Подключи GRAM Wallet</strong><span>Безопасное подключение через TON Connect</span></div>
+  <div class="wallet-orb">💎</div><div class="wallet-connect-copy"><strong>Подключи кошелёк</strong><span>Через TON Connect · единоразовый платёж 0.1 GRAM</span></div>
   <button class="btn wallet-connect-btn" id="connectTonWallet">Подключить кошелёк</button>
+  <button class="btn orange wallet-connect-btn" id="payWalletFee" style="display:none">Оплатить 0.1 GRAM</button>
+  <button class="btn dark wallet-connect-btn" id="disconnectWallet" style="display:none">Отключить кошелёк</button>
   <div class="wallet-status" id="tonWalletStatus">Кошелёк не подключён</div>
  </div>
  <div class="stat" style="margin:12px 0"><small>Игровые монеты</small><strong id="walletCoins">25 000</strong></div>
  <div class="stat" style="margin-bottom:10px"><small>GRAM из сундуков</small><strong id="walletTon">0.00 GRAM</strong></div>
- <div class="notice">💎 Подключение кошелька и игровой баланс GRAM — разные вещи. Реальные начисления и выплаты появятся после интеграции TON Connect и серверной проверки транзакций.</div>
+ <div class="caption">ВЫВОД GRAM</div>
+ <div class="storeitem"><div class="storeicon">💸</div><div class="storecopy"><strong>Заявка на вывод</strong><span id="withdrawInfo">Минимум 1 GRAM · нужен активированный кошелёк · выплата вручную</span><input id="withdrawAmount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Сумма, GRAM" style="width:100%;margin-top:9px;padding:10px 12px;border-radius:11px;border:1px solid #3a527d;background:#0a1530;color:#fff;font-size:15px"></div><button class="btn gold" id="withdrawBtn">Вывести</button></div>
+ <div class="notice">💎 Подключение кошелька — единоразовый платёж 0.1 GRAM. Кошелёк и игровой баланс GRAM — разные вещи: выплаты появятся после серверной проверки транзакций.</div>
 </section>
 <section class="page" id="profile">
  <div class="sectionhead"><h2>ЛИЧНЫЙ КАБИНЕТ</h2><span>Твой аккаунт</span></div>
@@ -202,6 +206,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  </div></div>
 <div class="toast" id="toast"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
@@ -212,19 +217,19 @@ const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200
 const ENERGY_COST=[20,24,28,32,36,40,44,48,52,56,60,64,68,72,76];
 const upgradeEnergyCost=(level)=>Math.min(300,20+Math.floor(level*2.8));
 const DEFAULT={coins:25000,ton:0,energy:1000,maxEnergy:3500,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:dayKey(),dailyDay:0,turboUntil:0,spinDay:'',rank:120,
-dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,
+dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,walletFeePaid:false,walletAddress:'',
 localTaskClaims:{firstGpu:false,upgrade10:false,open5:false,ads100:false},
 achievementClaims:{firstStart:false,firstUpgrade:false,open5:false,ads15:false,spin10:false},
 totalAds:0,totalMiningStarts:0,totalUpgrades:0,totalSpins:0,
 wheelDate:dayKey(),wheelSpins:0,wheelAdViews:0
 };
 let state;try{state={...DEFAULT,...JSON.parse(localStorage.getItem('cryptoEmpireSave')||'{}')};state.gpus=state.gpus||DEFAULT.gpus;state.adRewards=state.adRewards||structuredClone(DEFAULT.adRewards);
-for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievementClaims','totalAds','totalMiningStarts','totalUpgrades','totalSpins','wheelDate','wheelSpins','wheelAdViews','dailyMiningStarts','dailyAdViews','pendingPrize'])if(state[k]===undefined)state[k]=DEFAULT[k];
+for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievementClaims','totalAds','totalMiningStarts','totalUpgrades','totalSpins','wheelDate','wheelSpins','wheelAdViews','dailyMiningStarts','dailyAdViews','pendingPrize','walletFeePaid','walletAddress'])if(state[k]===undefined)state[k]=DEFAULT[k];
 state.dailyTaskClaims=state.dailyTaskClaims||structuredClone(DEFAULT.dailyTaskClaims);
 state.localTaskClaims=state.localTaskClaims||structuredClone(DEFAULT.localTaskClaims);
 state.achievementClaims=state.achievementClaims||structuredClone(DEFAULT.achievementClaims);
 if(state.maxEnergy<3500)state.maxEnergy=3500;state.energy=Math.min(state.maxEnergy,state.energy)}catch(e){state=structuredClone(DEFAULT)}
-let lastSave=0,adBusy=false,wheelRot=0,wheelSpinning=false;
+let lastSave=0,adBusy=false,wheelRot=0,wheelSpinning=false,tonUI=null,feeBusy=false;
 function save(){try{localStorage.setItem('cryptoEmpireSave',JSON.stringify(state));lastSave=now()}catch(e){}}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function dayKey(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
@@ -301,12 +306,12 @@ function renderWheelStatus(){
  $('wheelAdUnlock').textContent=state.wheelAdViews>=2?'✅ 2 рекламы просмотрены':`📺 Посмотреть ${2-state.wheelAdViews} рекламы для второго прокрута`;
  $('wheelAdInfo').textContent=`Просмотрено: ${state.wheelAdViews}/2`;
 }
-function render(){unlockNext();updateHeader();renderGPUs();renderEarn();save()}
+function render(){unlockNext();updateHeader();renderGPUs();renderEarn();renderWallet();save()}
 function updateTimers(){document.querySelectorAll('[data-gstate]').forEach(el=>{const g=state.gpus[+el.dataset.gstate];if(g&&g.endsAt>now()){const left=g.endsAt-now();el.textContent='● MINING · '+Math.floor(left/3600000)+'ч '+Math.floor(left%3600000/60000)+'м'}})}
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
 document.querySelectorAll('[data-open-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.openPage)));
-$('connectTonWallet').addEventListener('click',()=>{toast('TON Connect ещё не подключён. Для запуска нужны TON Connect SDK и файл tonconnect-manifest.json на GitHub Pages.');});
+
 document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#earnTabs .tab').forEach(x=>x.classList.toggle('active',x===b));['bonuses','tasks','achievements'].forEach(k=>$('earn'+k[0].toUpperCase()+k.slice(1)).style.display=k===b.dataset.tab?'block':'none')}));
 document.addEventListener('click',e=>{
 let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;g.claimedUntil=0;state.totalMiningStarts++;state.dailyMiningStarts++;toast('Майнинг запущен на 2 часа');render();return}
@@ -386,6 +391,83 @@ $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=100
 ['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack','starsCoins'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>toast('Платёжный сценарий появится после подключения Telegram Payments / GRAM.'));});
 $('invite').addEventListener('click',()=>{let link='https://t.me/CryptoEmpireMiningBot/play';if(navigator.share)navigator.share({title:'Crypto Empire',url:link});else if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована'));else toast(link)});
 function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1);g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;updateHeader();updateTimers();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
+// ===== Кошелёк: подключение через TON Connect + единоразовый платёж =====
+const FEE_RECEIVER='UQAX72keyBmirp-zfWBQPDNVKHNqNHo0xcaY_4sVPBxDE0bx'; // адрес проекта для приёма платежей
+const FEE_AMOUNT_NANO='100000000'; // 0.1 (в минимальных единицах, 1e-9)
+const FEE_LABEL='0.1 GRAM';
+const MAINNET='-239';
+function feeReceiverOk(){return /^(EQ|UQ)[A-Za-z0-9_-]{46}$/.test(FEE_RECEIVER)||/^-?[01]:[0-9a-fA-F]{64}$/.test(FEE_RECEIVER)}
+function walletAddr(w){if(!w||!w.account)return '';let a=w.account.address;try{if(window.TON_CONNECT_UI&&TON_CONNECT_UI.toUserFriendlyAddress)a=TON_CONNECT_UI.toUserFriendlyAddress(a,w.account.chain!==MAINNET)}catch(e){}return a}
+function shortAddr(a){return a&&a.length>14?a.slice(0,6)+'…'+a.slice(-6):(a||'')}
+function renderWallet(){
+ const w=tonUI&&tonUI.wallet,connected=!!w,paid=!!state.walletFeePaid,mainnet=!w||w.account.chain===MAINNET;
+ const show=(id,v)=>{const el=$(id);if(el)el.style.display=v?'':'none'};
+ show('connectTonWallet',!connected);show('payWalletFee',connected&&!paid&&mainnet);show('disconnectWallet',connected);
+ const pay=$('payWalletFee');if(pay){pay.disabled=feeBusy;pay.textContent=feeBusy?'Ожидаю подтверждения…':'Оплатить '+FEE_LABEL}
+ let t;
+ if(!tonUI)t='Модуль кошелька не загрузился. Проверь интернет и перезапусти игру';
+ else if(!connected)t=paid?'Кошелёк не подключён · '+FEE_LABEL+' уже оплачено':'Кошелёк не подключён · подключение '+FEE_LABEL+' (единоразово)';
+ else if(!mainnet)t='Нужен кошелёк в основной сети (mainnet)';
+ else if(!paid)t='Подключён '+shortAddr(walletAddr(w))+' · осталось оплатить '+FEE_LABEL;
+ else t='✅ Кошелёк активирован · '+shortAddr(walletAddr(w));
+ $('tonWalletStatus').textContent=t;
+}
+async function payWalletFee(){
+ if(state.walletFeePaid)return toast('Подключение уже оплачено');
+ if(feeBusy)return;
+ const w=tonUI&&tonUI.wallet;
+ if(!w)return toast('Сначала подключи кошелёк');
+ if(w.account.chain!==MAINNET)return toast('Нужен кошелёк в основной сети (mainnet)');
+ if(!feeReceiverOk())return toast('В игре не указан адрес для оплаты. Сообщи администратору.');
+ feeBusy=true;renderWallet();
+ try{
+  await tonUI.sendTransaction({validUntil:Math.floor(Date.now()/1000)+300,messages:[{address:FEE_RECEIVER,amount:FEE_AMOUNT_NANO}]});
+  state.walletFeePaid=true;state.walletFeePaidAt=now();save();
+  toast('Платёж отправлен. Кошелёк активирован');
+ }catch(e){toast('Оплата отменена или не прошла. Попробуй ещё раз')}
+ feeBusy=false;render();
+}
+function initTon(){
+ if(!window.TON_CONNECT_UI)return;
+ try{
+  tonUI=new TON_CONNECT_UI.TonConnectUI({
+   manifestUrl:new URL('tonconnect-manifest.json',location.href).href,
+   language:'ru',
+   uiPreferences:{theme:(TON_CONNECT_UI.THEME&&TON_CONNECT_UI.THEME.DARK)||'DARK'},
+   actionsConfiguration:{twaReturnUrl:'https://t.me/CryptoEmpireMiningBot/play'}
+  });
+  tonUI.onStatusChange(w=>{state.walletAddress=walletAddr(w);save();renderWallet()});
+ }catch(e){tonUI=null}
+}
+$('connectTonWallet').addEventListener('click',()=>{if(!tonUI)return toast('Модуль кошелька не загрузился. Проверь интернет и перезапусти игру');tonUI.openModal()});
+$('payWalletFee').addEventListener('click',payWalletFee);
+$('disconnectWallet').addEventListener('click',()=>{if(tonUI)tonUI.disconnect().catch(()=>{})});
+initTon();
+// ===== Заявка на вывод: уходит на сервер (Supabase), владельцу приходит сообщение от бота =====
+const WITHDRAW_URL='https://duftkzlsfuztquhipixs.supabase.co/functions/v1/withdraw'; // адрес функции из Supabase
+const MIN_WITHDRAW=1;
+let withdrawBusy=false;
+async function requestWithdraw(){
+ if(withdrawBusy)return;
+ const w=tonUI&&tonUI.wallet;
+ if(!w||!state.walletFeePaid)return toast('Сначала подключи кошелёк и оплати подключение');
+ if(w.account.chain!==MAINNET)return toast('Нужен кошелёк в основной сети (mainnet)');
+ const amount=Math.floor(parseFloat($('withdrawAmount').value)*100)/100;
+ if(!(amount>=MIN_WITHDRAW))return toast('Минимальный вывод — '+MIN_WITHDRAW+' GRAM');
+ if(amount>state.ton)return toast('Недостаточно GRAM на балансе');
+ const initData=(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)||'';
+ if(!initData)return toast('Открой игру из Telegram, чтобы отправить заявку');
+ if(!/^https:\/\/[a-z0-9]+\.supabase\.co\//.test(WITHDRAW_URL))return toast('Вывод ещё не настроен');
+ withdrawBusy=true;$('withdrawBtn').disabled=true;
+ try{
+  const r=await fetch(WITHDRAW_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,amount,wallet:walletAddr(w),feePaid:!!state.walletFeePaid})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok){state.ton=Math.max(0,state.ton-amount);save();$('withdrawAmount').value='';toast('Заявка #'+j.id+' отправлена. Выплата вручную после проверки')}
+  else toast(j.error==='too_often'?'Заявку можно отправлять раз в 10 минут':'Не удалось отправить заявку. Попробуй позже');
+ }catch(e){toast('Нет связи с сервером. Попробуй позже')}
+ withdrawBusy=false;$('withdrawBtn').disabled=false;render();
+}
+$('withdrawBtn').addEventListener('click',requestWithdraw);
 applyPendingPrize();
 tick();
 const tg=window.Telegram&&window.Telegram.WebApp;
