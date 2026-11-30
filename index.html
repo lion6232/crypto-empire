@@ -63,7 +63,7 @@ body{color:#f4f8ff}.app{background:linear-gradient(180deg,#0b1430eF,#080d1e 48%,
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
 
-/* Bottom navigation refinement + TON wallet focal action */
+/* Bottom navigation refinement + GRAM wallet focal action */
 body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .bottomnav{grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));min-height:76px;border-top:1px solid #6689c0;border-radius:18px 18px 0 0;box-shadow:0 -10px 32px #020617dd, inset 0 1px #ffffff22}
 .navbtn{position:relative;min-width:0;min-height:49px;padding:4px 1px 2px;justify-content:center;gap:3px;font-size:clamp(8px,2.25vw,10px);letter-spacing:.15px;line-height:1.1;white-space:nowrap;overflow:visible}
@@ -95,7 +95,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  <div class="brandrow"><div class="brand">♛ CRYPTO <b>EMPIRE</b></div><div style="display:flex;align-items:center;gap:12px"><button id="wheelOpen" style="border:0;background:transparent;color:var(--gold);font-size:25px;cursor:pointer" aria-label="Колесо фортуны">🎡</button><div class="rank">★ RANK <span id="rank">120</span></div></div></div>
  <div class="stats">
   <div class="stat"><small>Монеты</small><strong id="coins">25 000</strong><div class="ico">🪙</div></div>
-  <div class="stat"><small>TON</small><strong id="ton">0.00</strong><div class="ico">💎</div></div>
+  <div class="stat"><small>GRAM</small><strong id="ton">0.00</strong><div class="ico">💎</div></div>
   <div class="stat"><small>Энергия</small><strong id="energy">100/100</strong><div class="ico">⚡</div></div>
  </div>
  <div class="energybar"><span id="energyFill"></span></div><div class="energyline"><span>ЭНЕРГИЯ</span><span id="energyPct">100%</span></div>
@@ -132,22 +132,22 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 </section>
 <section class="page" id="store">
  <div class="sectionhead"><h2>МАГАЗИН</h2><span>Усиления и сундуки</span></div>
- <div class="caption">СУНДУКИ — ЕДИНСТВЕННЫЙ ИСТОЧНИК TON</div>
- <div class="storeitem chest"><div class="storeicon">🎁</div><div class="storecopy"><strong>Базовый сундук</strong><span>Монеты · энергия · шанс получить 0.5–10 TON</span></div><button class="btn orange price" data-chest="basic">350 млн</button></div>
+ <div class="caption">СУНДУКИ — ЕДИНСТВЕННЫЙ ИСТОЧНИК GRAM</div>
+ <div class="storeitem chest"><div class="storeicon">🎁</div><div class="storecopy"><strong>Базовый сундук</strong><span>Монеты · энергия · шанс получить 0.5–10 GRAM</span></div><button class="btn orange price" data-chest="basic">350 млн</button></div>
  <div class="caption">ПОКУПКА ЭНЕРГИИ</div>
  <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>+1 000 энергии</strong><span>Стоимость: 5 000 000 монет</span></div><button class="btn green" id="buyEnergyCoins">5 млн 🪙</button></div>
- <div class="caption">ПОПОЛНЕНИЕ МОНЕТ · TON</div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack05">0.5 TON</button></div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>450 млн монет</strong><span>Выгоднее на 20%</span></div><button class="btn orange" id="pack1">1 TON</button></div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>1 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack2">2 TON</button></div>
+ <div class="caption">ПОПОЛНЕНИЕ МОНЕТ · GRAM</div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack05">0.5 GRAM</button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>450 млн монет</strong><span>Выгоднее на 20%</span></div><button class="btn orange" id="pack1">1 GRAM</button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>1 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack2">2 GRAM</button></div>
  <div class="caption">УСИЛЕНИЯ</div>
- <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>x5 энергия · 24 часа</strong><span>Ускоренная регенерация энергии</span></div><button class="btn" id="energyBoost">0.3 TON</button></div>
- <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="btn" id="maxEnergyBoost">0.5 TON</button></div>
- <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="btn purple" id="premiumBoost">5 TON</button></div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">15 TON</button></div>
+ <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>x5 энергия · 24 часа</strong><span>Ускоренная регенерация энергии</span></div><button class="btn" id="energyBoost">0.3 GRAM</button></div>
+ <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="btn" id="maxEnergyBoost">0.5 GRAM</button></div>
+ <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="btn purple" id="premiumBoost">5 GRAM</button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">15 GRAM</button></div>
  <div class="caption">⭐ МАГАЗИН ЗВЁЗД</div><p class="muted" style="text-align:center">Оплата через Telegram Stars</p>
  <div class="storeitem"><div class="storeicon">🪙</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="btn gold" id="starsCoins">⭐ 40</button></div>
- <div class="notice">TON в игровом балансе можно получить только из сундуков. Энергию можно получить за рекламу или купить за монеты. Реальные TON-платежи и Stars требуют подключения платёжного API.</div>
+ <div class="notice">GRAM в игровом балансе можно получить только из сундуков. Энергию можно получить за рекламу или купить за монеты. Реальные GRAM-платежи и Stars требуют подключения платёжного API.</div>
 </section>
 <section class="page" id="friends">
  <div class="sectionhead"><h2>ДРУЗЬЯ</h2><span>Приглашай команду</span></div>
@@ -157,20 +157,20 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 </section>
 <section class="page" id="clan"><div class="sectionhead"><h2>КЛАН</h2><span>Командная игра</span></div><div class="hero"><div class="eyebrow">YOUR CREW</div><h1>Сильнее вместе</h1><p>Клановые рейтинги и общие достижения появятся после подключения серверной части.</p><div class="hero-art">♜</div></div></section>
 <section class="page" id="wallet">
- <div class="sectionhead"><h2>TON КОШЕЛЁК</h2><span>Подключение и баланс</span></div>
+ <div class="sectionhead"><h2>GRAM КОШЕЛЁК</h2><span>Подключение и баланс</span></div>
  <div class="wallet-connect-card">
-  <div class="wallet-orb">💎</div><div class="wallet-connect-copy"><strong>Подключи TON Wallet</strong><span>Безопасное подключение через TON Connect</span></div>
+  <div class="wallet-orb">💎</div><div class="wallet-connect-copy"><strong>Подключи GRAM Wallet</strong><span>Безопасное подключение через TON Connect</span></div>
   <button class="btn wallet-connect-btn" id="connectTonWallet">Подключить кошелёк</button>
   <div class="wallet-status" id="tonWalletStatus">Кошелёк не подключён</div>
  </div>
  <div class="stat" style="margin:12px 0"><small>Игровые монеты</small><strong id="walletCoins">25 000</strong></div>
- <div class="stat" style="margin-bottom:10px"><small>TON из сундуков</small><strong id="walletTon">0.00 TON</strong></div>
- <div class="notice">💎 Подключение кошелька и игровой баланс TON — разные вещи. Реальные начисления и выплаты появятся после интеграции TON Connect и серверной проверки транзакций.</div>
+ <div class="stat" style="margin-bottom:10px"><small>GRAM из сундуков</small><strong id="walletTon">0.00 GRAM</strong></div>
+ <div class="notice">💎 Подключение кошелька и игровой баланс GRAM — разные вещи. Реальные начисления и выплаты появятся после интеграции TON Connect и серверной проверки транзакций.</div>
 </section>
 <section class="page" id="profile">
  <div class="sectionhead"><h2>ЛИЧНЫЙ КАБИНЕТ</h2><span>Твой аккаунт</span></div>
  <div class="hero"><div class="eyebrow">CRYPTO EMPIRE PLAYER</div><h1>Твоя империя</h1><p>Следи за прогрессом, мощностью и местом в рейтинге.</p><div class="hero-art">👑</div></div>
- <div class="stats profile-stats"><div class="stat"><small>Ранг</small><strong id="profileRank">120</strong></div><div class="stat"><small>Видеокарты</small><strong id="profileGpu">1 / 15</strong></div><div class="stat"><small>TON</small><strong id="profileTon">0.00</strong></div></div>
+ <div class="stats profile-stats"><div class="stat"><small>Ранг</small><strong id="profileRank">120</strong></div><div class="stat"><small>Видеокарты</small><strong id="profileGpu">1 / 15</strong></div><div class="stat"><small>GRAM</small><strong id="profileTon">0.00</strong></div></div>
  <div class="storeitem" style="margin-top:16px"><div class="storeicon">🏆</div><div class="storecopy"><strong>Турнир империй</strong><span>Соревнования и рейтинг игроков</span></div><button class="btn dark" data-open-page="tournament">Открыть</button></div>
 </section>
 <section class="page" id="tournament"><div class="sectionhead"><h2>ТУРНИР</h2><span>Рейтинг империй</span></div><div class="hero"><div class="eyebrow">TOP EMPIRES</div><h1>Докажи силу своей фермы</h1><p>Турнирная таблица и призовой фонд будут работать после подключения серверного рейтинга.</p><div class="hero-art">🏆</div></div></section>
@@ -179,7 +179,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  <button class="navbtn active" data-page="farm"><span class="navico">⚒</span>ФЕРМА</button>
  <button class="navbtn" data-page="earn"><span class="navico">🎁</span>НАГРАДЫ</button>
  <button class="navbtn" data-page="store"><span class="navico">🛒</span>МАГАЗИН</button>
- <button class="navbtn nav-ton" data-page="wallet"><span class="navico">💎</span><span>TON</span></button>
+ <button class="navbtn nav-ton" data-page="wallet"><span class="navico">💎</span><span>GRAM</span></button>
  <button class="navbtn" data-page="friends"><span class="navico">👥</span>ДРУЗЬЯ</button>
  <button class="navbtn" data-page="clan"><span class="navico">🛡️</span>КЛАН</button>
  <button class="navbtn" data-page="profile"><span class="navico">👤</span>ПРОФИЛЬ</button>
@@ -197,7 +197,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 <div class="modal" id="chestModal"><div class="modalcard">
  <div class="modalhead"><h3>🎁 СУНДУК</h3><button class="x" data-close="chestModal">×</button></div>
  <div style="font-size:68px;text-align:center;margin:12px">🎁</div><h2 style="text-align:center">Награда империи</h2>
- <p class="muted" style="text-align:center">Цена: 350 000 000 монет. Внутри может быть энергия, монеты для развития или от 0.5 до 10 TON. TON выпадает только из сундуков. Реальная оплата и выдача требуют серверной проверки.</p>
+ <p class="muted" style="text-align:center">Цена: 350 000 000 монет. Внутри может быть энергия, монеты для развития или от 0.5 до 10 GRAM. GRAM выпадает только из сундуков. Реальная оплата и выдача требуют серверной проверки.</p>
  <button class="btn orange" style="width:100%" id="openChest" disabled>Оплата ещё не подключена</button><p id="chestResult" style="text-align:center;color:var(--gold)"></p>
  </div></div>
 <div class="toast" id="toast"></div>
@@ -233,7 +233,7 @@ if(state.dailyTasksDate!==today){state.dailyTasksDate=today;state.dailyTaskClaim
 if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheelAdViews=0;}
 let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed/60000);state.lastEnergy=now()}
 function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1):0),0)}
-function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' TON';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=state.rank;if($('profileGpu'))$('profileGpu').textContent=state.gpus.filter(g=>g.level>0).length+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2)}
+function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=state.rank;if($('profileGpu'))$('profileGpu').textContent=state.gpus.filter(g=>g.level>0).length+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2)}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=50}
 function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
 function gpuHTML(g,i){let unlocked=isUnlocked(i),level=g.level,rate=BASE_RATE[i]*level,progress=level/100*100,working=g.endsAt>now(),left=Math.max(0,g.endsAt-now());let time=working?`${Math.floor(left/3600000)}ч ${Math.floor(left%3600000/60000)}м`:'';let upCost=Math.floor(BASE_COST[i]*Math.pow(1.16,Math.max(0,level-1)));let eCost=upgradeEnergyCost(level);
@@ -383,7 +383,7 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
  render();save();
 });
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
-['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack','starsCoins'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>toast('Платёжный сценарий появится после подключения Telegram Payments / TON.'));});
+['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack','starsCoins'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>toast('Платёжный сценарий появится после подключения Telegram Payments / GRAM.'));});
 $('invite').addEventListener('click',()=>{let link='https://t.me/CryptoEmpireMiningBot/play';if(navigator.share)navigator.share({title:'Crypto Empire',url:link});else if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована'));else toast(link)});
 function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1);g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;updateHeader();updateTimers();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
 applyPendingPrize();
