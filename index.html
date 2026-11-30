@@ -62,6 +62,26 @@ body{color:#f4f8ff}.app{background:linear-gradient(180deg,#0b1430eF,#080d1e 48%,
 @media(hover:hover){.gpu:hover,.storeitem:hover,.reward:hover{transform:translateY(-3px);box-shadow:0 10px 0 #080f24,0 18px 30px #020617aa,inset 0 1px 0 #ffffff30}.btn:hover{filter:brightness(1.09) saturate(1.12)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Bottom navigation refinement + TON wallet focal action */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.bottomnav{grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:2px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));min-height:76px;border-top:1px solid #6689c0;border-radius:18px 18px 0 0;box-shadow:0 -10px 32px #020617dd, inset 0 1px #ffffff22}
+.navbtn{position:relative;min-width:0;min-height:49px;padding:4px 1px 2px;justify-content:center;gap:3px;font-size:clamp(8px,2.25vw,10px);letter-spacing:.15px;line-height:1.1;white-space:nowrap;overflow:visible}
+.navbtn .navico{font-size:20px;line-height:1.1}
+.navbtn.active:before{top:-8px;width:24px;height:3px}
+.navbtn.nav-ton{min-height:62px;margin:0 1px;padding:5px 2px 4px;border:1px solid #a9f5ff;border-radius:15px;background:linear-gradient(155deg,#7df7ff 0%,#1dbde9 42%,#315ce8 100%);color:#06152f;text-shadow:0 1px #ffffff88;box-shadow:0 5px 0 #143c92,0 8px 18px #168fe888,inset 0 1px 0 #ffffffd9;transform:translateY(-8px);font-size:9px;font-weight:1000}
+.navbtn.nav-ton .navico{font-size:25px;filter:drop-shadow(0 2px 2px #07517c88)}
+.navbtn.nav-ton.active{color:#06152f;filter:brightness(1.12)}
+.navbtn.nav-ton.active:before{display:none}
+.wallet-connect-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:22px 17px 18px;margin:10px 0 18px;border:1px solid #73dfff;border-radius:24px;background:radial-gradient(ellipse at 50% 0,#3d75b9 0,transparent 58%),linear-gradient(145deg,#1b3e72,#12254b 58%,#191c4b);box-shadow:0 8px 0 #08152f,0 17px 32px #020617aa,inset 0 1px #ffffff55;overflow:hidden}
+.wallet-connect-card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff19,transparent 40%,transparent 68%,#62eaff1c);pointer-events:none}
+.wallet-orb{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;font-size:42px;background:radial-gradient(circle at 32% 25%,#ffffff,#8ff3ff 22%,#248de8 55%,#2639a4 100%);box-shadow:0 0 0 6px #8beaff22,0 0 30px #35caff99,0 8px 14px #0008,inset 0 2px 7px #ffffffbb}
+.wallet-connect-copy strong{display:block;font-size:20px;color:#fff;text-shadow:0 2px 8px #0008}.wallet-connect-copy span{display:block;margin-top:5px;font-size:12px;color:#c7eaff}
+.wallet-connect-btn{width:100%;max-width:340px;background:linear-gradient(180deg,#b8ffff,#4bdcf5 48%,#1689d8);border:1px solid #d1ffff;color:#062044;box-shadow:0 5px 0 #10518c,0 9px 18px #02061788,inset 0 1px #fff;font-size:15px}
+.wallet-status{font-size:12px;color:#b7d8ff}
+.profile-stats{margin:12px 0;gap:8px}.profile-stats .stat{padding:12px 9px}.profile-stats .stat strong{font-size:17px}
+@media(max-width:380px){.bottomnav{padding-left:4px;padding-right:4px;gap:0}.navbtn{font-size:8px}.navbtn .navico{font-size:18px}.navbtn.nav-ton{min-height:59px}.wallet-connect-copy strong{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -132,21 +152,32 @@ body{color:#f4f8ff}.app{background:linear-gradient(180deg,#0b1430eF,#080d1e 48%,
 </section>
 <section class="page" id="clan"><div class="sectionhead"><h2>КЛАН</h2><span>Командная игра</span></div><div class="hero"><div class="eyebrow">YOUR CREW</div><h1>Сильнее вместе</h1><p>Клановые рейтинги и общие достижения появятся после подключения серверной части.</p><div class="hero-art">♜</div></div></section>
 <section class="page" id="wallet">
- <div class="sectionhead"><h2>КОШЕЛЁК</h2><span>Баланс аккаунта</span></div>
- <div class="stat" style="margin-bottom:10px"><small>Монеты</small><strong id="walletCoins">25 000</strong></div>
+ <div class="sectionhead"><h2>TON КОШЕЛЁК</h2><span>Подключение и баланс</span></div>
+ <div class="wallet-connect-card">
+  <div class="wallet-orb">💎</div><div class="wallet-connect-copy"><strong>Подключи TON Wallet</strong><span>Безопасное подключение через TON Connect</span></div>
+  <button class="btn wallet-connect-btn" id="connectTonWallet">Подключить кошелёк</button>
+  <div class="wallet-status" id="tonWalletStatus">Кошелёк не подключён</div>
+ </div>
+ <div class="stat" style="margin:12px 0"><small>Игровые монеты</small><strong id="walletCoins">25 000</strong></div>
  <div class="stat" style="margin-bottom:10px"><small>TON из сундуков</small><strong id="walletTon">0.00 TON</strong></div>
- <div class="notice">💎 TON отображается как игровой баланс. Реальные выплаты требуют серверной проверки, подключения кошелька и отдельной платёжной логики.</div>
+ <div class="notice">💎 Подключение кошелька и игровой баланс TON — разные вещи. Реальные начисления и выплаты появятся после интеграции TON Connect и серверной проверки транзакций.</div>
+</section>
+<section class="page" id="profile">
+ <div class="sectionhead"><h2>ЛИЧНЫЙ КАБИНЕТ</h2><span>Твой аккаунт</span></div>
+ <div class="hero"><div class="eyebrow">CRYPTO EMPIRE PLAYER</div><h1>Твоя империя</h1><p>Следи за прогрессом, мощностью и местом в рейтинге.</p><div class="hero-art">👑</div></div>
+ <div class="stats profile-stats"><div class="stat"><small>Ранг</small><strong id="profileRank">120</strong></div><div class="stat"><small>Видеокарты</small><strong id="profileGpu">1 / 15</strong></div><div class="stat"><small>TON</small><strong id="profileTon">0.00</strong></div></div>
+ <div class="storeitem" style="margin-top:16px"><div class="storeicon">🏆</div><div class="storecopy"><strong>Турнир империй</strong><span>Соревнования и рейтинг игроков</span></div><button class="btn dark" data-open-page="tournament">Открыть</button></div>
 </section>
 <section class="page" id="tournament"><div class="sectionhead"><h2>ТУРНИР</h2><span>Рейтинг империй</span></div><div class="hero"><div class="eyebrow">TOP EMPIRES</div><h1>Докажи силу своей фермы</h1><p>Турнирная таблица и призовой фонд будут работать после подключения серверного рейтинга.</p><div class="hero-art">🏆</div></div></section>
 </main>
 <nav class="bottomnav">
  <button class="navbtn active" data-page="farm"><span class="navico">⚒</span>ФЕРМА</button>
- <button class="navbtn" data-page="store"><span class="navico">▣</span>МАГАЗИН</button>
- <button class="navbtn" data-page="earn"><span class="navico">▶</span>ЗАРАБОТОК</button>
- <button class="navbtn" data-page="friends"><span class="navico">♧</span>ДРУЗЬЯ</button>
- <button class="navbtn" data-page="clan"><span class="navico">⬡</span>КЛАН</button>
- <button class="navbtn" data-page="wallet"><span class="navico">▤</span>КОШЕЛЁК</button>
- <button class="navbtn" data-page="tournament"><span class="navico">♜</span>ТУРНИР</button>
+ <button class="navbtn" data-page="earn"><span class="navico">🎁</span>НАГРАДЫ</button>
+ <button class="navbtn" data-page="store"><span class="navico">🛒</span>МАГАЗИН</button>
+ <button class="navbtn nav-ton" data-page="wallet"><span class="navico">💎</span><span>TON</span></button>
+ <button class="navbtn" data-page="friends"><span class="navico">👥</span>ДРУЗЬЯ</button>
+ <button class="navbtn" data-page="clan"><span class="navico">🛡️</span>КЛАН</button>
+ <button class="navbtn" data-page="profile"><span class="navico">👤</span>ПРОФИЛЬ</button>
 </nav>
 </div>
 <div class="modal" id="wheelModal"><div class="modalcard">
@@ -196,7 +227,7 @@ if(state.dailyTasksDate!==today){state.dailyTasksDate=today;state.dailyTaskClaim
 if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheelAdViews=0;}
 let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed/60000);state.lastEnergy=now()}
 function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1):0),0)}
-function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' TON';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU'}
+function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' TON';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=state.rank;if($('profileGpu'))$('profileGpu').textContent=state.gpus.filter(g=>g.level>0).length+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2)}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=50}
 function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
 function gpuHTML(g,i){let unlocked=isUnlocked(i),level=g.level,rate=BASE_RATE[i]*level,progress=level/100*100,working=g.endsAt>now(),left=Math.max(0,g.endsAt-now());let time=working?`${Math.floor(left/3600000)}ч ${Math.floor(left%3600000/60000)}м`:'';let upCost=Math.floor(BASE_COST[i]*Math.pow(1.16,Math.max(0,level-1)));let eCost=upgradeEnergyCost(level);
@@ -267,6 +298,8 @@ function renderWheelStatus(){
 function render(){unlockNext();updateHeader();renderGPUs();renderEarn();save()}
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+document.querySelectorAll('[data-open-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.openPage)));
+$('connectTonWallet').addEventListener('click',()=>{toast('TON Connect ещё не подключён. Для запуска нужны TON Connect SDK и файл tonconnect-manifest.json на GitHub Pages.');});
 document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#earnTabs .tab').forEach(x=>x.classList.toggle('active',x===b));['bonuses','tasks','achievements'].forEach(k=>$('earn'+k[0].toUpperCase()+k.slice(1)).style.display=k===b.dataset.tab?'block':'none')}));
 document.addEventListener('click',e=>{
 let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;state.totalMiningStarts++;toast('Майнинг запущен на 2 часа');render();return}
