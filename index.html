@@ -53,37 +53,42 @@ main{padding:16px 15px 24px}.page{display:none}.page.active{display:block}
  <div class="notice">⚙️ Майнинг работает игровыми сессиями по 2 часа. По окончании сессии нажми «СТАРТ», чтобы запустить следующую. Монеты начисляются в реальном времени, пока сессия активна.</div>
 </section>
 <section class="page" id="earn">
- <div class="sectionhead"><h2>ЗАРАБОТОК</h2><span>Бонусы и награды</span></div>
+ <div class="sectionhead"><h2>ЗАРАБОТОК</h2><span>Бонусы и задания</span></div>
  <div class="tabs" id="earnTabs"><button class="tab active" data-tab="bonuses">Бонусы</button><button class="tab" data-tab="tasks">Дневные задания</button><button class="tab" data-tab="achievements">Достижения</button></div>
  <div id="earnBonuses">
   <div class="caption">ЕЖЕДНЕВНЫЙ БОНУС</div><div class="dailygrid" id="dailyGrid"></div>
   <button class="btn gold" style="width:100%;margin:14px 0" id="dailyClaim">🎁 Получить бонус</button>
-  <div class="caption">РЕКЛАМА — ОСОБЫЕ БОНУСЫ</div>
-  <div class="reward"><div class="reward-icon">💰</div><div class="reward-copy"><strong>+3 000 монет</strong><span>За просмотр рекламы</span><small id="adCoinInfo">0/15 сегодня · следующий просмотр доступен</small></div><button class="btn" data-ad="coins">Смотреть</button></div>
-  <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>+150 энергии</strong><span>За просмотр рекламы</span><small id="adEnergyInfo">0/15 сегодня · перерыв 15 мин</small></div><button class="btn" data-ad="energy">Смотреть</button></div>
-  <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>TURBO x2 на 30 минут!</strong><span>x2 mining speed</span><small id="adTurboInfo">Рекламная награда · перерыв 15 мин</small></div><button class="btn" data-ad="turbo">Смотреть</button></div>
-  <div class="notice">📺 Дневная цель — минимум 15 рекламных просмотров. В этом HTML-файле показан демонстрационный сценарий: для настоящей рекламы нужно подключить рекламную сеть и подтверждение просмотра через её SDK.</div>
+  <div class="caption">РЕКЛАМА — ОСОБЫЕ БОНУСЫ · <span id="adTotal">0/15</span></div>
+  <div class="reward"><div class="reward-icon">💰</div><div class="reward-copy"><strong>+3 000 000 монет</strong><span>За просмотр рекламы</span><small id="adCoinInfo">0/2 использовано · перерыв 10 мин</small></div><button class="btn" data-ad="coins">Смотреть</button></div>
+  <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>+1 500 энергии</strong><span>За просмотр рекламы</span><small id="adEnergyInfo">0/2 использовано · перерыв 1 мин</small></div><button class="btn" data-ad="energy">Смотреть</button></div>
+  <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>TURBO x2 на 30 минут!</strong><span>x2 mining speed</span><small id="adTurboInfo">0/2 использовано · перерыв 30 мин</small></div><button class="btn" data-ad="turbo">Смотреть</button></div>
+  <div class="reward"><div class="reward-icon">🔵</div><div class="reward-copy"><strong>Подписка на Telegram канал</strong><span>+1 000 000 монет</span><small>Единоразово</small></div><button class="btn dark" disabled>Получить</button></div>
+  <div class="notice">📺 Дневная цель участника — минимум 15 рекламных просмотров. Награда засчитывается только после подтверждения просмотра рекламной платформой.</div>
  </div>
  <div id="earnTasks" style="display:none"><div class="caption">ЗАДАНИЯ НА СЕГОДНЯ</div>
-  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Посмотри 5 реклам</strong><span>+10 000 монет</span><small id="task5">Прогресс: 0/5</small></div><button class="btn dark" disabled>Авто</button></div>
-  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Посмотри 15 реклам</strong><span>+35 000 монет</span><small id="task15">Прогресс: 0/15</small></div><button class="btn dark" disabled>Авто</button></div>
-  <div class="reward"><div class="reward-icon">⛏️</div><div class="reward-copy"><strong>Запусти майнинг</strong><span>+5 000 монет</span><small>За запуск любой видеокарты</small></div><button class="btn dark" disabled>В ферме</button></div>
+  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Посмотри 5 реклам</strong><span>Награда за активность</span><small id="task5">Прогресс: 0/5</small></div></div>
+  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Посмотри 15 реклам</strong><span>Главная дневная цель</span><small id="task15">Прогресс: 0/15</small></div></div>
+  <div class="reward"><div class="reward-icon">⛏️</div><div class="reward-copy"><strong>Запусти майнинг</strong><span>Запусти любую видеокарту на 2 часа</span><small>Ежедневное задание</small></div></div>
  </div>
  <div id="earnAchievements" style="display:none"><div class="caption">ДОСТИЖЕНИЯ</div>
-  <div class="reward"><div class="reward-icon">🏁</div><div class="reward-copy"><strong>Первый шаг</strong><span>Запусти первую GPU</span><small>Награда: 2 000 монет</small></div></div>
-  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Рекламный марафон</strong><span>15 просмотров за день</span><small>Награда: 35 000 монет</small></div></div>
-  <div class="reward"><div class="reward-icon">👑</div><div class="reward-copy"><strong>Империя растёт</strong><span>Открой 5 видеокарт</span><small>Награда: сундук</small></div></div>
+  <div class="reward"><div class="reward-icon">🏁</div><div class="reward-copy"><strong>Первый шаг</strong><span>Запусти первую GPU</span><small>Достижение империи</small></div></div>
+  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Рекламный марафон</strong><span>15 просмотров за день</span><small>Дневная цель</small></div></div>
+  <div class="reward"><div class="reward-icon">👑</div><div class="reward-copy"><strong>Империя растёт</strong><span>Открой 5 видеокарт</span><small>Достижение империи</small></div></div>
  </div>
 </section>
 <section class="page" id="store">
- <div class="sectionhead"><h2>МАГАЗИН</h2><span>Усиления империи</span></div>
+ <div class="sectionhead"><h2>МАГАЗИН</h2><span>Усиления и сундуки</span></div>
  <div class="caption">СУНДУКИ — ЕДИНСТВЕННЫЙ ИСТОЧНИК TON</div>
- <div class="storeitem chest"><div class="storeicon">🎁</div><div class="storecopy"><strong>Базовый сундук</strong><span>Монеты, энергия или 0.5–10 TON</span></div><button class="btn orange price" data-chest="basic">Демо</button></div>
- <div class="storeitem chest"><div class="storeicon">👑</div><div class="storecopy"><strong>Королевский сундук</strong><span>Повышенный шанс ценных наград</span></div><button class="btn orange price" data-chest="royal">Демо</button></div>
- <div class="caption">УСИЛЕНИЯ ЗА TELEGRAM STARS</div>
- <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>Энергетический буст</strong><span>Пополнение энергии без покупки за монеты</span></div><button class="btn gold price" id="energyStars">⭐ 15</button></div>
- <div class="storeitem"><div class="storeicon">🚀</div><div class="storecopy"><strong>Турбо 30 минут</strong><span>Удвоенная скорость добычи</span></div><button class="btn gold price" id="turboStars">⭐ 25</button></div>
- <div class="notice">TON нельзя купить напрямую в магазине или получить за рекламу. Он может выпасть только из сундука. Оплата Stars здесь демонстрационная — для реальных платежей потребуется Telegram Stars Invoice.</div>
+ <div class="storeitem chest"><div class="storeicon">🎁</div><div class="storecopy"><strong>Базовый сундук</strong><span>Монеты · энергия · шанс получить 0.5–10 TON</span></div><button class="btn orange price" data-chest="basic">Открыть</button></div>
+ <div class="storeitem chest"><div class="storeicon">👑</div><div class="storecopy"><strong>Королевский сундук</strong><span>Повышенный шанс редких наград</span></div><button class="btn orange price" data-chest="royal">Открыть</button></div>
+ <div class="caption">УСИЛЕНИЯ И УЛУЧШЕНИЯ</div>
+ <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>x5 энергия · 24 часа</strong><span>Ускоренная регенерация энергии</span></div><button class="btn" id="energyBoost">0.3 TON</button></div>
+ <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="btn" id="maxEnergyBoost">0.5 TON</button></div>
+ <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="btn purple" id="premiumBoost">5 TON</button></div>
+ <div class="storeitem"><div class="storeicon">🪙</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">15 TON</button></div>
+ <div class="caption">⭐ МАГАЗИН ЗВЁЗД</div><p class="muted" style="text-align:center">Оплата через Telegram Stars</p>
+ <div class="storeitem"><div class="storeicon">🪙</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="btn gold" id="starsCoins">⭐ 40</button></div>
+ <div class="notice">TON в игровом балансе можно получить только из сундуков. Покупка энергии за монеты отключена. Реальные TON-платежи и Stars требуют подключения платёжного API.</div>
 </section>
 <section class="page" id="friends">
  <div class="sectionhead"><h2>ДРУЗЬЯ</h2><span>Приглашай команду</span></div>
@@ -119,8 +124,8 @@ main{padding:16px 15px 24px}.page{display:none}.page.active{display:block}
 <div class="modal" id="chestModal"><div class="modalcard">
  <div class="modalhead"><h3>🎁 СУНДУК</h3><button class="x" data-close="chestModal">×</button></div>
  <div style="font-size:68px;text-align:center;margin:12px">🎁</div><h2 style="text-align:center">Награда империи</h2>
- <p class="muted" style="text-align:center">Содержимое определяется случайно: монеты, энергия или от 0.5 до 10 TON. Это демонстрационное открытие без списания средств. Перед запуском нужно задать цену сундука и подключить оплату Telegram Stars.</p>
- <button class="btn orange" style="width:100%" id="openChest">Открыть сундук</button><p id="chestResult" style="text-align:center;color:var(--gold)"></p>
+ <p class="muted" style="text-align:center">Внутри может быть энергия, монеты для развития или от 0.5 до 10 TON. TON выпадает только из сундуков. Цена сундука и платёжный механизм будут включены после согласования стоимости — бесплатная выдача TON отключена.</p>
+ <button class="btn orange" style="width:100%" id="openChest" disabled>Оплата ещё не подключена</button><p id="chestResult" style="text-align:center;color:var(--gold)"></p>
  </div></div>
 <div class="toast" id="toast"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -132,45 +137,41 @@ const GPU_NAMES=['NEON RTX','CYBER GTX','PHANTOM RX','NOVA RTX','TITAN CORE','QU
 const BASE_RATE=[12,25,48,90,165,290,500,850,1400,2250,3500,5400,8200,12500,19000];
 const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200000,4000000,7200000,13000000,23000000,40000000];
 const ENERGY_COST=[5,8,12,18,25,35,48,64,82,105,135,170,215,270,340];
-const DEFAULT={coins:25000,ton:0,energy:100,maxEnergy:100,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,lastDaily:'',dailyDay:0,turboUntil:0,spinDay:'',rank:120};
-let state;try{state={...DEFAULT,...JSON.parse(localStorage.getItem('cryptoEmpireSave')||'{}')};state.gpus=state.gpus||DEFAULT.gpus}catch(e){state=structuredClone(DEFAULT)}
+const DEFAULT={coins:25000,ton:0,energy:100,maxEnergy:100,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:new Date().toISOString().slice(0,10),dailyDay:0,turboUntil:0,spinDay:'',rank:120};
+let state;try{state={...DEFAULT,...JSON.parse(localStorage.getItem('cryptoEmpireSave')||'{}')};state.gpus=state.gpus||DEFAULT.gpus;state.adRewards=state.adRewards||structuredClone(DEFAULT.adRewards)}catch(e){state=structuredClone(DEFAULT)}
 function save(){localStorage.setItem('cryptoEmpireSave',JSON.stringify(state))}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
-function regen(){let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed/60000*2);state.lastEnergy=now()}
+function regen(){let today=new Date().toISOString().slice(0,10);if(state.adDate!==today){state.adDate=today;state.adCount=0;state.adRewards={coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}};}let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed/60000*2);state.lastEnergy=now()}
 function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1):0),0)}
 function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' TON';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU'}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=50}
+function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
 function gpuHTML(g,i){let unlocked=isUnlocked(i),level=g.level,rate=BASE_RATE[i]*level,progress=level/100*100,working=g.endsAt>now(),left=Math.max(0,g.endsAt-now());let time=working?`${Math.floor(left/3600000)}ч ${Math.floor(left%3600000/60000)}м`:'';let upCost=Math.floor(BASE_COST[i]*Math.pow(1.16,Math.max(0,level-1)));let eCost=ENERGY_COST[i]+Math.floor(level*.8);
 return `<article class="gpu"><div class="gpu-top"><div class="gpu-name">GPU CORE ${i+1}</div><div class="gpu-state">${!unlocked?'ЗАКРЫТА':working?'● MINING · '+time:level>=100?'MAX LEVEL':'ГОТОВА'}</div></div>
-<div class="gpu-body"><div class="gpu-visual"><span class="chip">GPU<br>CORE</span><span class="fan">✺</span><span class="fan">✺</span></div><div><div class="gpu-title">${GPU_NAMES[i]} · Уровень ${level||'—'}</div><div class="rate">${fmt(rate)} монет / сек</div><div class="progress"><span style="width:${progress}%"></span></div><div class="subtle">${unlocked?`Следующее улучшение: ${fmt(upCost)} монет · ⚡ ${eCost}`:`Откроется на 50 уровне GPU ${i}`}</div></div></div>
-${!unlocked?`<button class="btn dark" style="width:100%" disabled>🔒 Открой предыдущую GPU до 50 уровня</button>`:level===0?`<button class="btn gold" style="width:100%" data-upgrade="${i}">Открыть GPU · ${fmt(BASE_COST[i])} монет</button>`:`<div class="gpu-actions"><button class="btn ${working?'dark':'green'}" data-start="${i}" ${working?'disabled':''}>${working?'⏳ РАБОТАЕТ':'▶ СТАРТ · 2 ЧАСА'}</button><button class="btn gold" data-upgrade="${i}" ${level>=100?'disabled':''}>⚡ Улучшить · ${eCost} энергии</button></div>`}
+<div class="gpu-body"><div class="gpu-visual"><span class="chip">GPU<br>CORE</span><span class="fan">✺</span><span class="fan">✺</span></div><div><div class="gpu-title">${GPU_NAMES[i]} · Уровень ${level||'—'}</div><div class="rate">${fmt(rate)} монет / сек</div><div class="progress"><span style="width:${progress}%"></span></div><div class="subtle">${unlocked?`Следующее улучшение: ⚡ ${eCost} энергии`:`Откроется на 50 уровне GPU ${i}`}</div></div></div>
+${!unlocked?`<button class="btn dark" style="width:100%" disabled>🔒 Открой предыдущую GPU до 50 уровня</button>`:`<div class="gpu-actions"><button class="btn ${working?'dark':'green'}" data-start="${i}" ${working?'disabled':''}>${working?'⏳ РАБОТАЕТ':'▶ СТАРТ · 2 ЧАСА'}</button><button class="btn gold" data-upgrade="${i}" ${level>=100?'disabled':''}>⚡ Улучшить · ${eCost} энергии</button></div>`}
 </article>`}
 function renderGPUs(){$('gpuList').innerHTML=state.gpus.map(gpuHTML).join('')}
 function renderDaily(){let grid=$('dailyGrid');grid.innerHTML=Array.from({length:7},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${['🪙','🎁','🔥','💰','🚀','⚡','🏆'][i]}</div><small>${['20K','35K','50K','75K','100K','200K','300K'][i]} монет</small></div>`).join('')}
-function renderEarn(){renderDaily();$('adCoinInfo').textContent=`${state.adCount}/15 сегодня · награда за просмотр`;$('adEnergyInfo').textContent=`${state.adCount}/15 сегодня · перерыв 15 мин`;$('adTurboInfo').textContent=`${state.adCount}/15 сегодня · перерыв 15 мин`;$('task5').textContent=`Прогресс: ${Math.min(state.adCount,5)}/5`;$('task15').textContent=`Прогресс: ${Math.min(state.adCount,15)}/15`}
-function render(){updateHeader();renderGPUs();renderEarn();save()}
+function renderEarn(){renderDaily();let a=state.adRewards||{};for(let k of ['coins','energy','turbo']){if(!a[k])a[k]={uses:0,last:0};let el=$('ad'+k[0].toUpperCase()+k.slice(1)+'Info');if(el){let mins={coins:10,energy:1,turbo:30}[k],left=Math.max(0,mins*60000-(now()-a[k].last));el.textContent=`${a[k].uses}/2 использовано · ${left?`повтор через ${Math.ceil(left/60000)} мин`:'доступно'}`}}$('task5').textContent=`Прогресс: ${Math.min(state.adCount,5)}/5`;$('task15').textContent=`Прогресс: ${Math.min(state.adCount,15)}/15`;$('adTotal').textContent=`${Math.min(state.adCount,15)}/15`}
+function render(){unlockNext();updateHeader();renderGPUs();renderEarn();save()}
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
 document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#earnTabs .tab').forEach(x=>x.classList.toggle('active',x===b));['bonuses','tasks','achievements'].forEach(k=>$('earn'+k[0].toUpperCase()+k.slice(1)).style.display=k===b.dataset.tab?'block':'none')}));
 document.addEventListener('click',e=>{
 let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;toast('Майнинг запущен на 2 часа');render();return}
-let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 50 уровня');if(g.level===0){let cost=BASE_COST[i];if(state.coins<cost)return toast('Недостаточно монет для открытия GPU');state.coins-=cost;g.level=1;toast('Новая видеокарта открыта!')}else{if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=ENERGY_COST[i]+Math.floor(g.level*.8);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;toast('GPU улучшена до уровня '+g.level)}render();return}
-let ad=e.target.closest('[data-ad]');if(ad){if(state.adCount>=15)return toast('Дневная цель — 15 просмотров. Лимит достигнут');if(now()-state.lastAd<15*60*1000)return toast('Следующий рекламный бонус будет доступен через 15 минут');let kind=ad.dataset.ad;
- // DEMO ONLY: this simulates a completed rewarded-ad callback.
- state.adCount++;state.lastAd=now();
- if(kind==='coins')state.coins+=3000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+150);if(kind==='turbo')state.turboUntil=now()+30*60000;
- toast('Демо-просмотр засчитан. Награда начислена');render();return}
-let chest=e.target.closest('[data-chest]');if(chest){$('chestModal').classList.add('show');return}
+let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 50 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=ENERGY_COST[i]+Math.floor(g.level*.8);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
+let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad,limits={coins:10,energy:1,turbo:30},r=state.adRewards[kind];if(state.adCount>=15)return toast('Дневная цель — 15 реклам. Лимит достигнут');if(r.uses>=2)return toast('Эта рекламная награда сегодня уже использована 2 раза');if(now()-r.last<limits[kind]*60000)return toast('Награда будет доступна через '+Math.ceil((limits[kind]*60000-(now()-r.last))/60000)+' мин');toast('Для реального начисления подключи рекламную сеть. Без подтверждения просмотра награда не засчитывается.');return}
+ let chest=e.target.closest('[data-chest]');if(chest){$('chestModal').classList.add('show');return}
 });
 $('dailyClaim').addEventListener('click',()=>{let d=new Date().toISOString().slice(0,10);if(state.lastDaily===d)return toast('Ежедневный бонус уже получен');let rewards=[20000,35000,50000,75000,100000,200000,300000];state.coins+=rewards[state.dailyDay%7];state.dailyDay=(state.dailyDay+1)%7;state.lastDaily=d;toast('Ежедневный бонус начислен!');render()});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.remove('show')));
 $('wheelOpen').addEventListener('click',()=>$('wheelModal').classList.add('show'));
-$('openChest').addEventListener('click',()=>{let r=Math.random();let msg;if(r<.42){let n=50000+Math.floor(Math.random()*450001);state.coins+=n;msg=`+${fmt(n)} монет`}else if(r<.82){let n=50+Math.floor(Math.random()*151);state.energy=Math.min(state.maxEnergy,state.energy+n);msg=`+${n} энергии`}else{let n=(.5+Math.random()*9.5);state.ton+=n;msg=`${n.toFixed(2)} TON`}$('chestResult').textContent='Твоя награда: '+msg;toast('Сундук открыт');render()});
+$('openChest').addEventListener('click',()=>toast('Сначала подключается оплата и серверная проверка сундука.'));
 $('spinWheel').addEventListener('click',()=>{let d=new Date().toISOString().slice(0,10);if(state.spinDay===d)return toast('Колесо уже крутили сегодня');state.spinDay=d;$('wheel').style.transform=`rotate(${1440+Math.floor(Math.random()*360)}deg)`;setTimeout(()=>{let r=Math.random();let msg;if(r<.5){state.coins+=10000;msg='+10 000 монет'}else if(r<.8){state.energy=Math.min(state.maxEnergy,state.energy+50);msg='+50 энергии'}else{state.coins+=50000;msg='+50 000 монет'}$('wheelResult').textContent='Выпало: '+msg;render()},4100)});
-$('energyStars').addEventListener('click',()=>toast('Telegram Stars Invoice подключается через Bot API'));
-$('turboStars').addEventListener('click',()=>toast('Telegram Stars Invoice подключается через Bot API'));
+['energyBoost','maxEnergyBoost','premiumBoost','coinPack','starsCoins'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>toast('Платёжный сценарий появится после подключения Telegram Payments / TON.'));});
 $('invite').addEventListener('click',()=>{let link='https://t.me/CryptoEmpireMiningBot/play';if(navigator.share)navigator.share({title:'Crypto Empire',url:link});else if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована'));else toast(link)});
-function tick(){let t=now();regen();let gained=0;state.gpus.forEach(g=>{if(g.level>0&&g.endsAt>t){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,t-1000);let seconds=Math.max(0,(t-from)/1000);gained+=BASE_RATE[state.gpus.indexOf(g)]*g.level*seconds*(state.turboUntil>t?2:1);g.claimedUntil=t}else if(g.level>0&&g.endsAt>0&&g.endsAt<=t){g.endsAt=0;g.claimedUntil=0}});state.coins+=gained;render()}
+function tick(){let t=now();regen();let gained=0;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1);g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0}}});state.coins+=gained;render()}
 render();
 if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}
 setInterval(tick,1000);
