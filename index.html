@@ -24,7 +24,7 @@ main{padding:16px 15px 24px}.page{display:none}.page.active{display:block}
 .navbtn{background:none;border:0;color:#777486;font-weight:800;font-size:10px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}.navbtn .navico{font-size:22px;line-height:1.1}.navbtn.active{color:var(--gold)}.navbtn.active:before{content:"";height:3px;width:25px;border-radius:5px;background:var(--gold);position:absolute;top:0}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 20px}.tab{background:#151423;border:1px solid #29263b;color:#858292;border-radius:13px;padding:12px 5px;font-weight:800;font-size:13px}.tab.active{background:#211900;border-color:#755000;color:var(--gold)}
 .caption{font-size:11px;letter-spacing:2px;color:#656273;margin:18px 0 10px;text-transform:uppercase}.dailygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.day{background:#151423;border:1px solid #29263b;border-radius:15px;padding:10px 5px;text-align:center;min-height:116px;color:#8c8998}.day strong{display:block;color:var(--gold);font-size:13px}.day .gift{font-size:31px;margin:8px 0}.day small{font-size:11px}.day.done{border-color:#145a37;background:#0d1b16}.day.today{border-color:#a36b00;background:#211900}
-.reward{display:flex;align-items:center;gap:12px;padding:14px;margin:10px 0;background:#131321;border:1px solid #26362f;border-radius:18px}.reward-icon{font-size:29px;width:42px;text-align:center;flex-shrink:0}.reward-copy{flex:1;min-width:0}.reward-copy strong{display:block;color:var(--green);font-size:15px}.reward-copy span{display:block;color:#36d88c;font-size:13px;margin-top:2px}.reward-copy small{display:block;color:#777486;font-size:11px;margin-top:5px}.reward .btn{padding:10px 13px;font-size:12px;white-space:nowrap}
+.reward{display:flex;align-items:center;gap:12px;padding:14px;margin:10px 0;background:#131321;border:1px solid #26362f;border-radius:18px}.reward-icon{font-size:29px;width:42px;text-align:center;flex-shrink:0}.reward-copy{flex:1;min-width:0}.reward-copy strong{display:block;color:var(--green);font-size:15px}.reward-copy span{display:block;color:#36d88c;font-size:13px;margin-top:2px}.reward-copy small{display:block;color:#777486;font-size:11px;margin-top:5px}.reward .btn{padding:10px 13px;font-size:12px;white-space:nowrap}.reward.done{border-color:#145a37;background:#0d1b16}.reward .progressline{height:5px;background:#29263b;border-radius:9px;overflow:hidden;margin-top:8px}.reward .progressline span{display:block;height:100%;background:linear-gradient(90deg,#18d68a,#25c8d2)}
 .storeitem{display:flex;align-items:center;gap:12px;padding:15px;margin:10px 0;background:#141321;border:1px solid #30283b;border-radius:18px}.storeicon{font-size:30px;width:40px;text-align:center}.storecopy{flex:1}.storecopy strong{display:block;color:var(--gold);font-size:15px}.storecopy span{display:block;color:#888596;font-size:12px;margin-top:4px}.price{white-space:nowrap}
 .chest{background:linear-gradient(135deg,#251a0c,#171323);border-color:#75501b}.chest .storecopy strong{color:#ffc044}
 .wheelbox{background:#11101f;border:1px solid #62451a;border-radius:24px;padding:18px;text-align:center}.wheel{width:min(76vw,330px);height:min(76vw,330px);max-width:330px;max-height:330px;margin:20px auto;border-radius:50%;border:7px solid #3a3446;background:conic-gradient(#06c8dc 0 45deg,#182c4b 45deg 90deg,#9c4be8 90deg 135deg,#153e2a 135deg 180deg,#f2bb20 180deg 225deg,#0c5960 225deg 270deg,#ed7833 270deg 315deg,#59234d 315deg);display:grid;place-items:center;box-shadow:0 0 25px #ffb32c44;transition:transform 4s cubic-bezier(.12,.75,.12,1)}.wheel span{background:#ffad19;color:#15101c;border-radius:50%;padding:18px;font-weight:1000;font-size:24px}.pointer{font-size:25px;color:white;margin-bottom:-30px;position:relative;z-index:1}
@@ -64,17 +64,17 @@ main{padding:16px 15px 24px}.page{display:none}.page.active{display:block}
   <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>TURBO x2 на 30 минут!</strong><span>x2 mining speed</span><small id="adTurboInfo">0/2 использовано · перерыв 30 мин</small></div><button class="btn" data-ad="turbo">Смотреть</button></div>
   <div class="reward"><div class="reward-icon">🔵</div><div class="reward-copy"><strong>Подписка на Telegram канал</strong><span>+1 000 000 монет</span><small>Единоразово · проверка подписки через бота</small></div><button class="btn dark" disabled>Получить</button></div>
   <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Ежедневный рекламный просмотр</strong><span>+250 000 монет за просмотр</span><small id="adDailyInfo">0/15 просмотров сегодня</small></div><button class="btn" data-ad="daily">Смотреть</button></div>
-  <div class="notice">📺 Дневная цель участника — минимум 15 рекламных просмотров. Награда засчитывается только после подтверждения просмотра рекламной платформой.</div>
+  <div class="notice">📺 Дневная цель участника — минимум 15 рекламных просмотров. Награда засчитывается только после подтверждения просмотра рекламной платформой. Ежедневные задания обновляются раз в сутки, общие задания и достижения сохраняются.</div>
  </div>
- <div id="earnTasks" style="display:none"><div class="caption">ЗАДАНИЯ НА СЕГОДНЯ</div>
-  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Посмотри 5 реклам</strong><span>Награда за активность</span><small id="task5">Прогресс: 0/5</small></div></div>
-  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Посмотри 15 реклам</strong><span>Главная дневная цель</span><small id="task15">Прогресс: 0/15</small></div></div>
-  <div class="reward"><div class="reward-icon">⛏️</div><div class="reward-copy"><strong>Запусти майнинг</strong><span>Запусти любую видеокарту на 2 часа</span><small>Ежедневное задание</small></div></div>
+ <div id="earnTasks" style="display:none">
+  <div class="caption">ЕЖЕДНЕВНЫЕ ЗАДАНИЯ</div>
+  <div id="dailyTasksList"></div>
+  <div class="caption">ОБЩИЕ ЛОКАЛЬНЫЕ ЗАДАНИЯ</div>
+  <div id="localTasksList"></div>
  </div>
- <div id="earnAchievements" style="display:none"><div class="caption">ДОСТИЖЕНИЯ</div>
-  <div class="reward"><div class="reward-icon">🏁</div><div class="reward-copy"><strong>Первый шаг</strong><span>Запусти первую GPU</span><small>Достижение империи</small></div></div>
-  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Рекламный марафон</strong><span>15 просмотров за день</span><small>Дневная цель</small></div></div>
-  <div class="reward"><div class="reward-icon">👑</div><div class="reward-copy"><strong>Империя растёт</strong><span>Открой 5 видеокарт</span><small>Достижение империи</small></div></div>
+ <div id="earnAchievements" style="display:none">
+  <div class="caption">ДОСТИЖЕНИЯ ИМПЕРИИ</div>
+  <div id="achievementsList"></div>
  </div>
 </section>
 <section class="page" id="store">
@@ -124,7 +124,10 @@ main{padding:16px 15px 24px}.page{display:none}.page.active{display:block}
 <div class="modal" id="wheelModal"><div class="modalcard">
  <div class="modalhead"><h3>🎡 КОЛЕСО ФОРТУНЫ</h3><button class="x" data-close="wheelModal">×</button></div>
  <div class="muted" style="text-align:center">Крути один раз в день!</div><div class="pointer">▼</div><div class="wheel" id="wheel"><span>★</span></div>
- <div class="two"><button class="btn dark" data-close="wheelModal">Закрыть</button><button class="btn orange" id="spinWheel">Крутить</button></div>
+ <div class="muted" id="wheelStatus" style="text-align:center;margin:8px 0 12px">Бесплатный прокрут: доступен</div>
+ <div class="two"><button class="btn dark" data-close="wheelModal">Закрыть</button><button class="btn orange" id="spinWheel">🎡 Бесплатно крутить</button></div>
+ <button class="btn" id="wheelAdUnlock" style="width:100%;margin-top:10px">📺 Посмотреть 2 рекламы для второго прокрута</button>
+ <p class="muted" id="wheelAdInfo" style="text-align:center">Просмотрено: 0/2</p>
  <p class="muted" id="wheelResult" style="text-align:center"></p>
  </div></div>
 <div class="modal" id="chestModal"><div class="modalcard">
@@ -144,11 +147,26 @@ const BASE_RATE=Array.from({length:15},(_,i)=>2.67275*Math.pow(2,i)); // GPU II 
 const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200000,4000000,7200000,13000000,23000000,40000000];
 const ENERGY_COST=[20,24,28,32,36,40,44,48,52,56,60,64,68,72,76];
 const upgradeEnergyCost=(level)=>Math.min(300,20+Math.floor(level*2.8));
-const DEFAULT={coins:25000,ton:0,energy:1000,maxEnergy:3500,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:new Date().toISOString().slice(0,10),dailyDay:0,turboUntil:0,spinDay:'',rank:120};
-let state;try{state={...DEFAULT,...JSON.parse(localStorage.getItem('cryptoEmpireSave')||'{}')};state.gpus=state.gpus||DEFAULT.gpus;state.adRewards=state.adRewards||structuredClone(DEFAULT.adRewards);if(state.maxEnergy<3500)state.maxEnergy=3500;state.energy=Math.min(state.maxEnergy,state.energy)}catch(e){state=structuredClone(DEFAULT)}
+const DEFAULT={coins:25000,ton:0,energy:1000,maxEnergy:3500,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:new Date().toISOString().slice(0,10),dailyDay:0,turboUntil:0,spinDay:'',rank:120,
+dailyTasksDate:new Date().toISOString().slice(0,10),dailyTaskClaims:{ads5:false,ads15:false,mining:false},
+localTaskClaims:{firstGpu:false,upgrade10:false,open5:false,ads100:false},
+achievementClaims:{firstStart:false,firstUpgrade:false,open5:false,ads15:false,spin10:false},
+totalAds:0,totalMiningStarts:0,totalUpgrades:0,totalSpins:0,
+wheelDate:new Date().toISOString().slice(0,10),wheelSpins:0,wheelAdViews:0
+};
+let state;try{state={...DEFAULT,...JSON.parse(localStorage.getItem('cryptoEmpireSave')||'{}')};state.gpus=state.gpus||DEFAULT.gpus;state.adRewards=state.adRewards||structuredClone(DEFAULT.adRewards);
+for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievementClaims','totalAds','totalMiningStarts','totalUpgrades','totalSpins','wheelDate','wheelSpins','wheelAdViews'])if(state[k]===undefined)state[k]=DEFAULT[k];
+state.dailyTaskClaims=state.dailyTaskClaims||structuredClone(DEFAULT.dailyTaskClaims);
+state.localTaskClaims=state.localTaskClaims||structuredClone(DEFAULT.localTaskClaims);
+state.achievementClaims=state.achievementClaims||structuredClone(DEFAULT.achievementClaims);
+if(state.maxEnergy<3500)state.maxEnergy=3500;state.energy=Math.min(state.maxEnergy,state.energy)}catch(e){state=structuredClone(DEFAULT)}
 function save(){localStorage.setItem('cryptoEmpireSave',JSON.stringify(state))}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
-function regen(){let today=new Date().toISOString().slice(0,10);if(state.adDate!==today){state.adDate=today;state.adCount=0;state.adRewards={coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}};}let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed/60000);state.lastEnergy=now()}
+function dayKey(){return new Date().toISOString().slice(0,10)}
+function regen(){let today=dayKey();if(state.adDate!==today){state.adDate=today;state.adCount=0;state.adRewards={coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}};}
+if(state.dailyTasksDate!==today){state.dailyTasksDate=today;state.dailyTaskClaims={ads5:false,ads15:false,mining:false};}
+if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheelAdViews=0;}
+let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed/60000);state.lastEnergy=now()}
 function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1):0),0)}
 function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' TON';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU'}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=50}
@@ -160,22 +178,120 @@ ${!unlocked?`<button class="btn dark" style="width:100%" disabled>🔒 Откр�
 </article>`}
 function renderGPUs(){$('gpuList').innerHTML=state.gpus.map(gpuHTML).join('')}
 function renderDaily(){let grid=$('dailyGrid');grid.innerHTML=Array.from({length:7},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${['🪙','🎁','🔥','💰','🚀','⚡','🏆'][i]}</div><small>${['200K','350K','500K','750K','1M','2M','3M'][i]} монет</small></div>`).join('')}
-function renderEarn(){renderDaily();let a=state.adRewards||{};for(let k of ['coins','energy','turbo']){if(!a[k])a[k]={uses:0,last:0};let el=$('ad'+k[0].toUpperCase()+k.slice(1)+'Info');if(el){let mins={coins:10,energy:15,turbo:30}[k],left=Math.max(0,mins*60000-(now()-a[k].last));el.textContent=`${a[k].uses}/2 использовано · ${left?`повтор через ${Math.ceil(left/60000)} мин`:'доступно'}`}}$('task5').textContent=`Прогресс: ${Math.min(state.adCount,5)}/5`;$('task15').textContent=`Прогресс: ${Math.min(state.adCount,15)}/15`;$('adTotal').textContent=`${Math.min(state.adCount,15)}/15`}
+const DAILY_REWARDS=[200000,350000,500000,750000,1000000,2000000,3000000];
+const DAILY_ICONS=['🪙','🎁','🔥','💰','🚀','⚡','🏆'];
+function rewardCard(icon,title,desc,progress,button,done=false){
+ return `<div class="reward ${done?'done':''}"><div class="reward-icon">${icon}</div><div class="reward-copy"><strong>${title}</strong><span>${desc}</span><small>${progress||''}</small></div>${button||''}</div>`;
+}
+function renderDaily(){
+ let grid=$('dailyGrid');
+ grid.innerHTML=Array.from({length:7},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${DAILY_ICONS[i]}</div><small>${fmt(DAILY_REWARDS[i])} монет</small></div>`).join('');
+ let claimed=state.lastDaily===dayKey();
+ $('dailyClaim').disabled=claimed;
+ $('dailyClaim').textContent=claimed?'✅ Бонус получен сегодня':'🎁 Получить бонус';
+}
+function renderTasks(){
+ const d=state.dailyTaskClaims, ads=state.adCount;
+ const daily=[
+  {id:'ads5',icon:'📺',title:'Посмотри 5 реклам',desc:'+500 000 монет',v:Math.min(ads,5),max:5,ready:ads>=5,reward:500000},
+  {id:'ads15',icon:'📺',title:'Посмотри 15 реклам',desc:'+2 000 000 монет',v:Math.min(ads,15),max:15,ready:ads>=15,reward:2000000},
+  {id:'mining',icon:'⛏️',title:'Запусти майнинг',desc:'+300 000 монет',v:state.totalMiningStarts>0?1:0,max:1,ready:state.totalMiningStarts>0,reward:300000}
+ ];
+ $('dailyTasksList').innerHTML=daily.map(t=>rewardCard(t.icon,t.title,t.desc,`Прогресс: ${t.v}/${t.max}<div class="progressline"><span style="width:${t.v/t.max*100}%"></span></div>`,d[t.id]?'<button class="btn dark" disabled>Получено</button>':`<button class="btn" data-claim-daily="${t.id}" ${t.ready?'':'disabled'}>Забрать</button>`,d[t.id])).join('');
+ const l=state.localTaskClaims;
+ const local=[
+  {id:'firstGpu',icon:'🎮',title:'Первая видеокарта',desc:'+1 000 000 монет',v:state.gpus.filter(g=>g.level>0).length>0?1:0,max:1,ready:state.gpus.some(g=>g.level>0),reward:1000000},
+  {id:'upgrade10',icon:'⚡',title:'Прокачай GPU 10 раз',desc:'+2 000 000 монет',v:Math.min(state.totalUpgrades,10),max:10,ready:state.totalUpgrades>=10,reward:2000000},
+  {id:'open5',icon:'🖥️',title:'Открой 5 видеокарт',desc:'+5 000 000 монет',v:Math.min(state.gpus.filter(g=>g.level>0).length,5),max:5,ready:state.gpus.filter(g=>g.level>0).length>=5,reward:5000000},
+  {id:'ads100',icon:'📡',title:'Посмотри 100 реклам за всё время',desc:'+10 000 000 монет',v:Math.min(state.totalAds,100),max:100,ready:state.totalAds>=100,reward:10000000}
+ ];
+ $('localTasksList').innerHTML=local.map(t=>rewardCard(t.icon,t.title,t.desc,`Прогресс: ${t.v}/${t.max}<div class="progressline"><span style="width:${t.v/t.max*100}%"></span></div>`,l[t.id]?'<button class="btn dark" disabled>Получено</button>':`<button class="btn" data-claim-local="${t.id}" ${t.ready?'':'disabled'}>Забрать</button>`,l[t.id])).join('');
+ const a=state.achievementClaims;
+ const ach=[
+  {id:'firstStart',icon:'🚀',title:'Первый запуск',desc:'+250 000 монет',v:state.totalMiningStarts?1:0,max:1,ready:state.totalMiningStarts>0,reward:250000},
+  {id:'firstUpgrade',icon:'🔧',title:'Первое улучшение',desc:'+500 000 монет',v:state.totalUpgrades?1:0,max:1,ready:state.totalUpgrades>0,reward:500000},
+  {id:'open5',icon:'👑',title:'Пять GPU в империи',desc:'+3 000 000 монет',v:Math.min(state.gpus.filter(g=>g.level>0).length,5),max:5,ready:state.gpus.filter(g=>g.level>0).length>=5,reward:3000000},
+  {id:'ads15',icon:'📺',title:'Рекламный марафон',desc:'+1 000 000 монет',v:Math.min(ads,15),max:15,ready:ads>=15,reward:1000000},
+  {id:'spin10',icon:'🎡',title:'Любитель удачи — 10 прокрутов',desc:'+2 000 000 монет',v:Math.min(state.totalSpins,10),max:10,ready:state.totalSpins>=10,reward:2000000}
+ ];
+ $('achievementsList').innerHTML=ach.map(t=>rewardCard(t.icon,t.title,t.desc,`Прогресс: ${t.v}/${t.max}<div class="progressline"><span style="width:${t.v/t.max*100}%"></span></div>`,a[t.id]?'<button class="btn dark" disabled>Получено</button>':`<button class="btn" data-claim-achievement="${t.id}" ${t.ready?'':'disabled'}>Забрать</button>`,a[t.id])).join('');
+}
+function renderEarn(){
+ renderDaily();renderTasks();
+ let a=state.adRewards||{};
+ for(let k of ['coins','energy','turbo']){
+  if(!a[k])a[k]={uses:0,last:0};
+  let el=$('ad'+k[0].toUpperCase()+k.slice(1)+'Info');
+  if(el){let mins={coins:10,energy:15,turbo:30}[k],left=Math.max(0,mins*60000-(now()-a[k].last));el.textContent=`${a[k].uses}/2 использовано · ${left?`повтор через ${Math.ceil(left/60000)} мин`:'доступно'}`}
+ }
+ $('adTotal').textContent=`${Math.min(state.adCount,15)}/15`;
+ $('adDailyInfo').textContent=`${Math.min(state.adCount,15)}/15 просмотров сегодня`;
+ renderWheelStatus();
+}
+function renderWheelStatus(){
+ const freeUsed=state.wheelSpins>=1, secondUsed=state.wheelSpins>=2;
+ $('wheelStatus').textContent=secondUsed?'Оба прокрута на сегодня использованы':freeUsed?'Бесплатный прокрут использован':'Бесплатный прокрут: доступен';
+ $('spinWheel').disabled=secondUsed || (freeUsed && state.wheelAdViews<2);
+ $('spinWheel').textContent=freeUsed?'Второй прокрут':'🎡 Бесплатно крутить';
+ $('wheelAdUnlock').disabled=!freeUsed || secondUsed || state.wheelAdViews>=2;
+ $('wheelAdUnlock').textContent=state.wheelAdViews>=2?'✅ 2 рекламы просмотрены':`📺 Посмотреть ${2-state.wheelAdViews} рекламы для второго прокрута`;
+ $('wheelAdInfo').textContent=`Просмотрено: ${state.wheelAdViews}/2`;
+}
 function render(){unlockNext();updateHeader();renderGPUs();renderEarn();save()}
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
 document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#earnTabs .tab').forEach(x=>x.classList.toggle('active',x===b));['bonuses','tasks','achievements'].forEach(k=>$('earn'+k[0].toUpperCase()+k.slice(1)).style.display=k===b.dataset.tab?'block':'none')}));
 document.addEventListener('click',e=>{
-let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;toast('Майнинг запущен на 2 часа');render();return}
-let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 50 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=upgradeEnergyCost(g.level);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
-let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(state.adCount>=15)return toast('Дневная цель — 15 реклам. Лимит достигнут');let limits={coins:10,energy:15,turbo:30},r=state.adRewards[kind];if(kind!=='daily'){if(r.uses>=2)return toast('Эта рекламная награда сегодня уже использована 2 раза');if(now()-r.last<limits[kind]*60000)return toast('Награда будет доступна через '+Math.ceil((limits[kind]*60000-(now()-r.last))/60000)+' мин')}if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');window.CryptoEmpireAds.showRewarded(kind).then(ok=>{if(!ok)return toast('Просмотр не подтверждён');state.adCount++;if(kind==='daily')state.coins+=250000;else{r.uses++;r.last=now();if(kind==='coins')state.coins+=3000000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+2000);if(kind==='turbo')state.turboUntil=Math.max(now(),state.turboUntil)+1800000}toast('Награда начислена');render()}).catch(()=>toast('Не удалось загрузить рекламу'));return}
+let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;state.totalMiningStarts++;toast('Майнинг запущен на 2 часа');render();return}
+let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 50 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=upgradeEnergyCost(g.level);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;state.totalUpgrades++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
+let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(state.adCount>=15)return toast('Дневная цель — 15 реклам. Лимит достигнут');let limits={coins:10,energy:15,turbo:30},r=state.adRewards[kind];if(kind!=='daily'){if(r.uses>=2)return toast('Эта рекламная награда сегодня уже использована 2 раза');if(now()-r.last<limits[kind]*60000)return toast('Награда будет доступна через '+Math.ceil((limits[kind]*60000-(now()-r.last))/60000)+' мин')}if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');window.CryptoEmpireAds.showRewarded(kind).then(ok=>{if(!ok)return toast('Просмотр не подтверждён');state.adCount++;state.totalAds++;if(kind==='daily')state.coins+=250000;else{r.uses++;r.last=now();if(kind==='coins')state.coins+=3000000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+2000);if(kind==='turbo')state.turboUntil=Math.max(now(),state.turboUntil)+1800000}toast('Награда начислена');render()}).catch(()=>toast('Не удалось загрузить рекламу'));return}
+ let claimDaily=e.target.closest('[data-claim-daily]');
+ if(claimDaily){let id=claimDaily.dataset.claimDaily;if(state.dailyTaskClaims[id])return;const rewards={ads5:500000,ads15:2000000,mining:300000};const ready={ads5:state.adCount>=5,ads15:state.adCount>=15,mining:state.totalMiningStarts>0};if(!ready[id])return toast('Задание ещё не выполнено');state.dailyTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за ежедневное задание получена');render();return}
+ let claimLocal=e.target.closest('[data-claim-local]');
+ if(claimLocal){let id=claimLocal.dataset.claimLocal;if(state.localTaskClaims[id])return;const ready={firstGpu:state.gpus.some(g=>g.level>0),upgrade10:state.totalUpgrades>=10,open5:state.gpus.filter(g=>g.level>0).length>=5,ads100:state.totalAds>=100};const rewards={firstGpu:1000000,upgrade10:2000000,open5:5000000,ads100:10000000};if(!ready[id])return toast('Задание ещё не выполнено');state.localTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за общее задание получена');render();return}
+ let claimAch=e.target.closest('[data-claim-achievement]');
+ if(claimAch){let id=claimAch.dataset.claimAchievement;if(state.achievementClaims[id])return;const ready={firstStart:state.totalMiningStarts>0,firstUpgrade:state.totalUpgrades>0,open5:state.gpus.filter(g=>g.level>0).length>=5,ads15:state.adCount>=15,spin10:state.totalSpins>=10};const rewards={firstStart:250000,firstUpgrade:500000,open5:3000000,ads15:1000000,spin10:2000000};if(!ready[id])return toast('Достижение ещё не открыто');state.achievementClaims[id]=true;state.coins+=rewards[id];toast('Награда за достижение получена');render();return}
  let chest=e.target.closest('[data-chest]');if(chest){$('chestModal').classList.add('show');return}
 });
-$('dailyClaim').addEventListener('click',()=>{let d=new Date().toISOString().slice(0,10);if(state.lastDaily===d)return toast('Ежедневный бонус уже получен');let rewards=[200000,350000,500000,750000,1000000,2000000,3000000];state.coins+=rewards[state.dailyDay%7];state.dailyDay=(state.dailyDay+1)%7;state.lastDaily=d;toast('Ежедневный бонус начислен!');render()});
+$('dailyClaim').addEventListener('click',()=>{let d=dayKey();if(state.lastDaily===d)return toast('Ежедневный бонус уже получен');let yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(state.lastDaily && state.lastDaily!==yesterday)state.dailyDay=0;state.coins+=DAILY_REWARDS[state.dailyDay%7];state.dailyDay=(state.dailyDay+1)%7;state.lastDaily=d;toast('Ежедневный бонус начислен!');render()});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.remove('show')));
-$('wheelOpen').addEventListener('click',()=>$('wheelModal').classList.add('show'));
+$('wheelOpen').addEventListener('click',()=>{$('wheelModal').classList.add('show');renderWheelStatus()});
 $('openChest').addEventListener('click',()=>toast('Сначала подключается оплата и серверная проверка сундука.'));
-$('spinWheel').addEventListener('click',()=>{let d=new Date().toISOString().slice(0,10);if(state.spinDay===d)return toast('Колесо уже крутили сегодня');state.spinDay=d;$('wheel').style.transform=`rotate(${1440+Math.floor(Math.random()*360)}deg)`;setTimeout(()=>{let r=Math.random();let msg;if(r<.5){state.coins+=10000;msg='+10 000 монет'}else if(r<.8){state.energy=Math.min(state.maxEnergy,state.energy+50);msg='+50 энергии'}else{state.coins+=50000;msg='+50 000 монет'}$('wheelResult').textContent='Выпало: '+msg;render()},4100)});
+function spinWheelNow(){
+ if(state.wheelSpins>=2)return toast('Оба прокрута уже использованы сегодня');
+ if(state.wheelSpins===0){/* first spin is free */}
+ else if(state.wheelSpins===1 && state.wheelAdViews<2)return toast('Для второго прокрута нужно посмотреть 2 рекламы');
+ state.wheelSpins++;state.totalSpins++;
+ $('wheel').style.transform=`rotate(${1440+Math.floor(Math.random()*360)}deg)`;
+ const prizes=[
+  {w:25,coins:100000,energy:0,label:'+100 000 монет'},
+  {w:20,coins:250000,energy:0,label:'+250 000 монет'},
+  {w:15,coins:500000,energy:0,label:'+500 000 монет'},
+  {w:12,coins:0,energy:200,label:'+200 энергии'},
+  {w:10,coins:0,energy:500,label:'+500 энергии'},
+  {w:8,coins:1000000,energy:0,label:'+1 000 000 монет'},
+  {w:7,coins:2000000,energy:0,label:'+2 000 000 монет'},
+  {w:3,coins:0,energy:0,ton:0,label:'Удача в следующий раз'}
+ ];
+ let roll=Math.random()*100,chosen=prizes[prizes.length-1];
+ for(const p of prizes){roll-=p.w;if(roll<=0){chosen=p;break}}
+ setTimeout(()=>{state.coins+=chosen.coins||0;state.energy=Math.min(state.maxEnergy,state.energy+(chosen.energy||0));$('wheelResult').textContent='Выпало: '+chosen.label;render()},4100);
+ renderWheelStatus();save();
+}
+$('spinWheel').addEventListener('click',spinWheelNow);
+$('wheelAdUnlock').addEventListener('click',async()=>{
+ if(state.wheelSpins===0)return toast('Сначала используй бесплатный прокрут');
+ if(state.wheelSpins>=2)return toast('Второй прокрут уже использован');
+ if(state.wheelAdViews>=2)return toast('Обе рекламы уже просмотрены');
+ if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');
+ $('wheelAdUnlock').disabled=true;
+ for(let i=state.wheelAdViews;i<2;i++){
+  try{const ok=await window.CryptoEmpireAds.showRewarded('wheel');if(!ok){toast('Просмотр рекламы не подтверждён');break;}state.wheelAdViews++;state.adCount++;state.totalAds++;render();save();}
+  catch(e){toast('Не удалось загрузить рекламу');break;}
+ }
+ if(state.wheelAdViews===2)toast('Готово! Второй прокрут разблокирован');
+ render();save();
+});
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
 ['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack','starsCoins'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>toast('Платёжный сценарий появится после подключения Telegram Payments / TON.'));});
 $('invite').addEventListener('click',()=>{let link='https://t.me/CryptoEmpireMiningBot/play';if(navigator.share)navigator.share({title:'Crypto Empire',url:link});else if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована'));else toast(link)});
