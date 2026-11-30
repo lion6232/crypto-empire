@@ -1,125 +1,178 @@
-<!-- CRYPTO EMPIRE — single-file HTML/CSS/JavaScript Telegram Mini App prototype.
-     GitHub Pages compatible. Client-side demo; real balances, ad verification, TON payouts
-     and anti-cheat require a trusted backend. --><!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d12">
+<meta name="theme-color" content="#0d0c19">
 <title>Crypto Empire</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#080d12;--panel:#101a20;--panel2:#14232a;--line:#203b3c;--green:#25e58a;--gold:#ffbd43;--cyan:#36d8ef;--muted:#83969a;--text:#edf8f4;--red:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#153a35 0,#080d12 48%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:88px}
-header{padding:16px 14px 12px;position:sticky;top:0;z-index:5;background:#080d12ee;backdrop-filter:blur(14px);border-bottom:1px solid #19302e}
-.brand{display:flex;align-items:center;justify-content:space-between}.logo{font-weight:1000;letter-spacing:1.5px;font-size:20px}.logo span{color:var(--green)}.rank{color:var(--gold);font-size:12px;font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}.stat{background:linear-gradient(145deg,#15252b,#0e171d);border:1px solid #28413e;border-radius:13px;padding:9px;min-width:0}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}.stat b{font-size:14px;white-space:nowrap}.stat i{font-style:normal;font-size:16px;display:block;margin-top:2px}
-main{padding:14px 13px 22px;max-width:760px;margin:auto}.hero{border:1px solid #2a6651;background:linear-gradient(125deg,#102b27,#101a22 60%,#172a32);border-radius:18px;padding:16px;position:relative;overflow:hidden;min-height:150px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:2px;font-weight:900}.hero h1{font-size:25px;line-height:1.05;margin:8px 0}.hero p{color:#a8bdb6;font-size:12px;margin:0;max-width:75%}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:19px 2px 10px}.sectionhead h2{font-size:13px;letter-spacing:1.4px;margin:0}.muted{color:var(--muted);font-size:11px}
-.card{background:linear-gradient(145deg,#142128,#0e171d);border:1px solid #25403e;border-radius:16px;padding:13px;margin-bottom:11px;box-shadow:0 8px 22px #0003}
-.gpu{display:grid;grid-template-columns:112px 1fr;gap:11px;align-items:center}.gpu svg{width:100%;filter:drop-shadow(0 5px 8px #0008)}.gpu h3{font-size:14px;margin:0 0 4px}.rate{color:var(--green);font-weight:900;font-size:12px}.bar{height:7px;background:#26343b;border-radius:10px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:10px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.btn{border:0;border-radius:12px;padding:11px 13px;background:linear-gradient(100deg,#20d879,#0fae70);color:#03130d;font-weight:900;font-size:12px;cursor:pointer}.btn.gold{background:linear-gradient(100deg,#ffd15b,#f39a25)}.btn.ghost{background:#17272b;border:1px solid #31504a;color:#c7ddd4}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.35;cursor:not-allowed}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.item{background:#111e24;border:1px solid #29423e;border-radius:14px;padding:11px;text-align:center;min-width:0}.item b{display:block;font-size:12px;margin:5px 0}.item small{color:var(--muted);font-size:10px;display:block;line-height:1.4}.item .btn{width:100%;margin-top:9px;padding:9px 5px;font-size:11px}
-.gpu-art{width:100%;max-width:130px;height:auto}.gpu-card{margin-bottom:10px}.gpu-card.locked{opacity:.57}.gpu-card.selected{border-color:var(--green);box-shadow:0 0 0 1px #25e58a44,0 8px 24px #0005}
-.badge{font-size:9px;font-weight:900;padding:4px 7px;border-radius:20px;background:#183c30;color:var(--green);white-space:nowrap}.badge.lock{background:#342a19;color:var(--gold)}
-.notice{padding:11px;border:1px solid #2a4d40;border-radius:12px;background:#10251e;color:#a8d9c0;font-size:11px;line-height:1.45;margin-top:10px}
-.big{font-size:23px;font-weight:950;color:var(--green)}.center{text-align:center}.mutedline{color:var(--muted);font-size:10px;line-height:1.4}.reward{display:flex;gap:10px;align-items:center}.reward .grow{flex:1}
-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0b1218f5;border-top:1px solid #29413e;display:grid;grid-template-columns:repeat(7,1fr);padding:7px 2px max(8px,env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
-nav button{background:none;border:0;color:#70817f;font-size:9px;font-weight:800;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:3px}nav button span{font-size:19px}nav button.active{color:var(--gold)}nav button.active span{filter:drop-shadow(0 0 7px #ffbd43)}
-@media(min-width:600px){main{padding-top:22px}.gpu{grid-template-columns:145px 1fr}.grid2{grid-template-columns:repeat(3,1fr)}}
+:root{--bg:#0d0c19;--panel:#141323;--panel2:#19182a;--line:#29263b;--muted:#777486;--text:#f4f1ff;--gold:#ffad19;--green:#20d879;--blue:#22b8ef;--purple:#a66aff;--red:#f34c45}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{padding-bottom:88px}.app{max-width:780px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,#100f1e 0%,#0b0a15 100%)}
+.top{padding:18px 16px 12px;border-bottom:1px solid #211f31;position:sticky;top:0;background:rgba(13,12,25,.96);backdrop-filter:blur(12px);z-index:5}
+.brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.brand{font-weight:900;letter-spacing:3px;font-size:19px}.brand b{color:var(--green)}.rank{font-size:13px;color:var(--gold);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#171625;border:1px solid #29263b;border-radius:16px;padding:12px 13px;min-width:0}.stat small{display:block;color:#777486;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.stat strong{display:block;font-size:20px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat .ico{font-size:20px}
+.energybar{height:6px;background:#262337;border-radius:20px;margin-top:13px;overflow:hidden}.energybar span{display:block;height:100%;background:linear-gradient(90deg,#f6a21b,#f04e42);border-radius:20px;width:50%}.energyline{display:flex;justify-content:space-between;color:var(--gold);font-size:11px;margin-top:5px}
+main{padding:16px 15px 24px}.page{display:none}.page.active{display:block}
+.hero{border:1px solid #176b50;background:radial-gradient(circle at 90% 15%,#163e36 0,#112b2b 35%,#101c25 75%);border-radius:24px;padding:21px 19px;margin:9px 0 22px;min-height:150px;position:relative;overflow:hidden}
+.eyebrow{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:900}.hero h1{font-size:30px;line-height:1.08;margin:12px 0 9px;max-width:75%}.hero p{margin:0;color:#a8b8b6;line-height:1.45;max-width:74%;font-size:14px}.hero-art{position:absolute;right:14px;bottom:17px;font-size:64px;filter:drop-shadow(0 0 12px #00e28a)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 3px 12px}.sectionhead h2{font-size:17px;letter-spacing:2px;margin:0}.sectionhead span{font-size:13px;color:#8c899a}
+.gpu{background:linear-gradient(145deg,#171d28,#11151f);border:1px solid #2b3840;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 25px #0002}.gpu-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.gpu-name{font-weight:900;letter-spacing:2px;font-size:14px}.gpu-state{font-size:11px;color:var(--green);font-weight:800}.gpu-body{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;margin:15px 0}.gpu-visual{height:82px;border:2px solid #0f9b70;border-radius:7px;background:linear-gradient(135deg,#123c3b,#0b1824);display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 18px #00c98b33}.gpu-visual .fan{width:35px;height:35px;border:3px solid #1ddc91;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#59d7d0}.gpu-visual .chip{font-size:9px;color:#75d9bd;border:1px solid #16bd89;padding:7px 3px}
+.gpu-title{font-size:17px;font-weight:850}.rate{color:var(--green);font-weight:900;margin-top:4px}.subtle{font-size:12px;color:#8b8998;margin-top:5px}.progress{height:7px;background:#2b3039;border-radius:20px;overflow:hidden;margin:10px 0 6px}.progress span{height:100%;display:block;background:linear-gradient(90deg,#18d68a,#25c8d2);width:0}
+.gpu-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:9px}.btn{border:0;border-radius:13px;padding:13px 12px;font-weight:900;font-size:14px;color:#101019;background:var(--green);cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.gold{background:linear-gradient(100deg,#ffbd36,#f28b1c)}.btn.orange{background:linear-gradient(100deg,#ffad19,#f04d42);color:#17101a}.btn.dark{background:#242235;color:#a9a6b4;border:1px solid #343146}.btn.purple{background:linear-gradient(100deg,#9b5cff,#6f55ed);color:white}.notice{background:#10251e;border:1px solid #1b684a;border-radius:15px;padding:14px;color:#9dd4b9;font-size:13px;line-height:1.5;margin-top:14px}
+.bottomnav{position:fixed;z-index:8;bottom:0;left:50%;transform:translateX(-50%);width:min(780px,100%);display:grid;grid-template-columns:repeat(7,1fr);background:#11101e;border-top:1px solid #29263b;padding:9px 4px calc(9px + env(safe-area-inset-bottom));}
+.navbtn{background:none;border:0;color:#777486;font-weight:800;font-size:10px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}.navbtn .navico{font-size:22px;line-height:1.1}.navbtn.active{color:var(--gold)}.navbtn.active:before{content:"";height:3px;width:25px;border-radius:5px;background:var(--gold);position:absolute;top:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 20px}.tab{background:#151423;border:1px solid #29263b;color:#858292;border-radius:13px;padding:12px 5px;font-weight:800;font-size:13px}.tab.active{background:#211900;border-color:#755000;color:var(--gold)}
+.caption{font-size:11px;letter-spacing:2px;color:#656273;margin:18px 0 10px;text-transform:uppercase}.dailygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.day{background:#151423;border:1px solid #29263b;border-radius:15px;padding:10px 5px;text-align:center;min-height:116px;color:#8c8998}.day strong{display:block;color:var(--gold);font-size:13px}.day .gift{font-size:31px;margin:8px 0}.day small{font-size:11px}.day.done{border-color:#145a37;background:#0d1b16}.day.today{border-color:#a36b00;background:#211900}
+.reward{display:flex;align-items:center;gap:12px;padding:14px;margin:10px 0;background:#131321;border:1px solid #26362f;border-radius:18px}.reward-icon{font-size:29px;width:42px;text-align:center;flex-shrink:0}.reward-copy{flex:1;min-width:0}.reward-copy strong{display:block;color:var(--green);font-size:15px}.reward-copy span{display:block;color:#36d88c;font-size:13px;margin-top:2px}.reward-copy small{display:block;color:#777486;font-size:11px;margin-top:5px}.reward .btn{padding:10px 13px;font-size:12px;white-space:nowrap}
+.storeitem{display:flex;align-items:center;gap:12px;padding:15px;margin:10px 0;background:#141321;border:1px solid #30283b;border-radius:18px}.storeicon{font-size:30px;width:40px;text-align:center}.storecopy{flex:1}.storecopy strong{display:block;color:var(--gold);font-size:15px}.storecopy span{display:block;color:#888596;font-size:12px;margin-top:4px}.price{white-space:nowrap}
+.chest{background:linear-gradient(135deg,#251a0c,#171323);border-color:#75501b}.chest .storecopy strong{color:#ffc044}
+.wheelbox{background:#11101f;border:1px solid #62451a;border-radius:24px;padding:18px;text-align:center}.wheel{width:min(76vw,330px);height:min(76vw,330px);max-width:330px;max-height:330px;margin:20px auto;border-radius:50%;border:7px solid #3a3446;background:conic-gradient(#06c8dc 0 45deg,#182c4b 45deg 90deg,#9c4be8 90deg 135deg,#153e2a 135deg 180deg,#f2bb20 180deg 225deg,#0c5960 225deg 270deg,#ed7833 270deg 315deg,#59234d 315deg);display:grid;place-items:center;box-shadow:0 0 25px #ffb32c44;transition:transform 4s cubic-bezier(.12,.75,.12,1)}.wheel span{background:#ffad19;color:#15101c;border-radius:50%;padding:18px;font-weight:1000;font-size:24px}.pointer{font-size:25px;color:white;margin-bottom:-30px;position:relative;z-index:1}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalcard{width:min(100%,520px);max-height:90vh;overflow:auto;background:#11101f;border:1px solid #72501d;border-radius:24px;padding:19px;box-shadow:0 20px 80px #000a}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modalhead h3{margin:0;color:var(--gold)}.x{border:0;background:#252337;color:#ddd;border-radius:50%;width:34px;height:34px;font-size:20px}
+.muted{color:#858292;font-size:13px;line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.toast{position:fixed;z-index:30;left:50%;bottom:100px;transform:translateX(-50%);background:#252337;border:1px solid #4b465d;color:#fff;padding:12px 17px;border-radius:13px;max-width:90%;text-align:center;display:none;font-size:13px}.toast.show{display:block}
+@media(max-width:380px){.stat{padding:10px 8px}.stat strong{font-size:17px}.gpu-body{grid-template-columns:90px 1fr}.gpu-visual{height:70px}.gpu-visual .fan{width:27px;height:27px;font-size:17px}.gpu-actions{grid-template-columns:1fr 1fr}.navbtn{font-size:9px}.navbtn .navico{font-size:20px}.hero h1{font-size:25px}.dailygrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand"><div class="logo">♛ CRYPTO <span>EMPIRE</span></div><div class="rank">★ RANK <b id="rating">120</b></div></div>
+<div class="app">
+<header class="top">
+ <div class="brandrow"><div class="brand">♛ CRYPTO <b>EMPIRE</b></div><div style="display:flex;align-items:center;gap:12px"><button id="wheelOpen" style="border:0;background:transparent;color:var(--gold);font-size:25px;cursor:pointer" aria-label="Колесо фортуны">🎡</button><div class="rank">★ RANK <span id="rank">120</span></div></div></div>
  <div class="stats">
-  <div class="stat"><small>МОНЕТЫ</small><b id="coins">25 000</b><i>🪙</i></div>
-  <div class="stat"><small>TON</small><b id="ton">0.00</b><i>💎</i></div>
-  <div class="stat"><small>ЭНЕРГИЯ</small><b id="energy">100/100</b><i>⚡</i></div>
+  <div class="stat"><small>Монеты</small><strong id="coins">25 000</strong><div class="ico">🪙</div></div>
+  <div class="stat"><small>TON</small><strong id="ton">0.00</strong><div class="ico">💎</div></div>
+  <div class="stat"><small>Энергия</small><strong id="energy">100/100</strong><div class="ico">⚡</div></div>
  </div>
+ <div class="energybar"><span id="energyFill"></span></div><div class="energyline"><span>ЭНЕРГИЯ</span><span id="energyPct">100%</span></div>
 </header>
-<main id="app"></main>
-<nav id="nav">
- <button class="active" data-tab="farm"><span>⌁</span>ФЕРМА</button>
- <button data-tab="store"><span>▣</span>МАГАЗИН</button>
- <button data-tab="earn"><span>▶</span>ЗАРАБОТОК</button>
- <button data-tab="friends"><span>♧</span>ДРУЗЬЯ</button>
- <button data-tab="clan"><span>⬡</span>КЛАН</button>
- <button data-tab="wallet"><span>▤</span>КОШЕЛЁК</button>
- <button data-tab="tour"><span>♜</span>ТУРНИР</button>
+<main>
+<section class="page active" id="farm">
+ <div class="hero"><div class="eyebrow">WELCOME TO YOUR EMPIRE</div><h1>Твоя ферма работает на тебя</h1><p>Развивай GPU-мощность, добывай монеты и открывай новые уровни.</p><div class="hero-art">▰▱▰</div></div>
+ <div class="sectionhead"><h2>МОЩНОСТЬ МАЙНИНГА</h2><span id="gpuCount">1 / 15 GPU</span></div>
+ <div id="gpuList"></div>
+ <div class="notice">⚙️ Майнинг работает игровыми сессиями по 2 часа. По окончании сессии нажми «СТАРТ», чтобы запустить следующую. Монеты начисляются в реальном времени, пока сессия активна.</div>
+</section>
+<section class="page" id="earn">
+ <div class="sectionhead"><h2>ЗАРАБОТОК</h2><span>Бонусы и награды</span></div>
+ <div class="tabs" id="earnTabs"><button class="tab active" data-tab="bonuses">Бонусы</button><button class="tab" data-tab="tasks">Дневные задания</button><button class="tab" data-tab="achievements">Достижения</button></div>
+ <div id="earnBonuses">
+  <div class="caption">ЕЖЕДНЕВНЫЙ БОНУС</div><div class="dailygrid" id="dailyGrid"></div>
+  <button class="btn gold" style="width:100%;margin:14px 0" id="dailyClaim">🎁 Получить бонус</button>
+  <div class="caption">РЕКЛАМА — ОСОБЫЕ БОНУСЫ</div>
+  <div class="reward"><div class="reward-icon">💰</div><div class="reward-copy"><strong>+3 000 монет</strong><span>За просмотр рекламы</span><small id="adCoinInfo">0/15 сегодня · следующий просмотр доступен</small></div><button class="btn" data-ad="coins">Смотреть</button></div>
+  <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>+150 энергии</strong><span>За просмотр рекламы</span><small id="adEnergyInfo">0/15 сегодня · перерыв 15 мин</small></div><button class="btn" data-ad="energy">Смотреть</button></div>
+  <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>TURBO x2 на 30 минут!</strong><span>x2 mining speed</span><small id="adTurboInfo">Рекламная награда · перерыв 15 мин</small></div><button class="btn" data-ad="turbo">Смотреть</button></div>
+  <div class="notice">📺 Дневная цель — минимум 15 рекламных просмотров. В этом HTML-файле показан демонстрационный сценарий: для настоящей рекламы нужно подключить рекламную сеть и подтверждение просмотра через её SDK.</div>
+ </div>
+ <div id="earnTasks" style="display:none"><div class="caption">ЗАДАНИЯ НА СЕГОДНЯ</div>
+  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Посмотри 5 реклам</strong><span>+10 000 монет</span><small id="task5">Прогресс: 0/5</small></div><button class="btn dark" disabled>Авто</button></div>
+  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Посмотри 15 реклам</strong><span>+35 000 монет</span><small id="task15">Прогресс: 0/15</small></div><button class="btn dark" disabled>Авто</button></div>
+  <div class="reward"><div class="reward-icon">⛏️</div><div class="reward-copy"><strong>Запусти майнинг</strong><span>+5 000 монет</span><small>За запуск любой видеокарты</small></div><button class="btn dark" disabled>В ферме</button></div>
+ </div>
+ <div id="earnAchievements" style="display:none"><div class="caption">ДОСТИЖЕНИЯ</div>
+  <div class="reward"><div class="reward-icon">🏁</div><div class="reward-copy"><strong>Первый шаг</strong><span>Запусти первую GPU</span><small>Награда: 2 000 монет</small></div></div>
+  <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Рекламный марафон</strong><span>15 просмотров за день</span><small>Награда: 35 000 монет</small></div></div>
+  <div class="reward"><div class="reward-icon">👑</div><div class="reward-copy"><strong>Империя растёт</strong><span>Открой 5 видеокарт</span><small>Награда: сундук</small></div></div>
+ </div>
+</section>
+<section class="page" id="store">
+ <div class="sectionhead"><h2>МАГАЗИН</h2><span>Усиления империи</span></div>
+ <div class="caption">СУНДУКИ — ЕДИНСТВЕННЫЙ ИСТОЧНИК TON</div>
+ <div class="storeitem chest"><div class="storeicon">🎁</div><div class="storecopy"><strong>Базовый сундук</strong><span>Монеты, энергия или 0.5–10 TON</span></div><button class="btn orange price" data-chest="basic">Демо</button></div>
+ <div class="storeitem chest"><div class="storeicon">👑</div><div class="storecopy"><strong>Королевский сундук</strong><span>Повышенный шанс ценных наград</span></div><button class="btn orange price" data-chest="royal">Демо</button></div>
+ <div class="caption">УСИЛЕНИЯ ЗА TELEGRAM STARS</div>
+ <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>Энергетический буст</strong><span>Пополнение энергии без покупки за монеты</span></div><button class="btn gold price" id="energyStars">⭐ 15</button></div>
+ <div class="storeitem"><div class="storeicon">🚀</div><div class="storecopy"><strong>Турбо 30 минут</strong><span>Удвоенная скорость добычи</span></div><button class="btn gold price" id="turboStars">⭐ 25</button></div>
+ <div class="notice">TON нельзя купить напрямую в магазине или получить за рекламу. Он может выпасть только из сундука. Оплата Stars здесь демонстрационная — для реальных платежей потребуется Telegram Stars Invoice.</div>
+</section>
+<section class="page" id="friends">
+ <div class="sectionhead"><h2>ДРУЗЬЯ</h2><span>Приглашай команду</span></div>
+ <div class="hero"><div class="eyebrow">EMPIRE COMMUNITY</div><h1>Строй империю вместе</h1><p>Приглашай друзей и следи за ростом своей команды.</p><div class="hero-art">♟</div></div>
+ <div class="reward"><div class="reward-icon">👥</div><div class="reward-copy"><strong>Реферальная программа</strong><span>Награды за приглашённых участников</span><small>Реферальные начисления подключаются сервером</small></div></div>
+ <button class="btn gold" style="width:100%" id="invite">Пригласить друга</button>
+</section>
+<section class="page" id="clan"><div class="sectionhead"><h2>КЛАН</h2><span>Командная игра</span></div><div class="hero"><div class="eyebrow">YOUR CREW</div><h1>Сильнее вместе</h1><p>Клановые рейтинги и общие достижения появятся после подключения серверной части.</p><div class="hero-art">♜</div></div></section>
+<section class="page" id="wallet">
+ <div class="sectionhead"><h2>КОШЕЛЁК</h2><span>Баланс аккаунта</span></div>
+ <div class="stat" style="margin-bottom:10px"><small>Монеты</small><strong id="walletCoins">25 000</strong></div>
+ <div class="stat" style="margin-bottom:10px"><small>TON из сундуков</small><strong id="walletTon">0.00 TON</strong></div>
+ <div class="notice">💎 TON отображается как игровой баланс. Реальные выплаты требуют серверной проверки, подключения кошелька и отдельной платёжной логики.</div>
+</section>
+<section class="page" id="tournament"><div class="sectionhead"><h2>ТУРНИР</h2><span>Рейтинг империй</span></div><div class="hero"><div class="eyebrow">TOP EMPIRES</div><h1>Докажи силу своей фермы</h1><p>Турнирная таблица и призовой фонд будут работать после подключения серверного рейтинга.</p><div class="hero-art">🏆</div></div></section>
+</main>
+<nav class="bottomnav">
+ <button class="navbtn active" data-page="farm"><span class="navico">⚒</span>ФЕРМА</button>
+ <button class="navbtn" data-page="store"><span class="navico">▣</span>МАГАЗИН</button>
+ <button class="navbtn" data-page="earn"><span class="navico">▶</span>ЗАРАБОТОК</button>
+ <button class="navbtn" data-page="friends"><span class="navico">♧</span>ДРУЗЬЯ</button>
+ <button class="navbtn" data-page="clan"><span class="navico">⬡</span>КЛАН</button>
+ <button class="navbtn" data-page="wallet"><span class="navico">▤</span>КОШЕЛЁК</button>
+ <button class="navbtn" data-page="tournament"><span class="navico">♜</span>ТУРНИР</button>
 </nav>
+</div>
+<div class="modal" id="wheelModal"><div class="modalcard">
+ <div class="modalhead"><h3>🎡 КОЛЕСО ФОРТУНЫ</h3><button class="x" data-close="wheelModal">×</button></div>
+ <div class="muted" style="text-align:center">Крути один раз в день!</div><div class="pointer">▼</div><div class="wheel" id="wheel"><span>★</span></div>
+ <div class="two"><button class="btn dark" data-close="wheelModal">Закрыть</button><button class="btn orange" id="spinWheel">Крутить</button></div>
+ <p class="muted" id="wheelResult" style="text-align:center"></p>
+ </div></div>
+<div class="modal" id="chestModal"><div class="modalcard">
+ <div class="modalhead"><h3>🎁 СУНДУК</h3><button class="x" data-close="chestModal">×</button></div>
+ <div style="font-size:68px;text-align:center;margin:12px">🎁</div><h2 style="text-align:center">Награда империи</h2>
+ <p class="muted" style="text-align:center">Содержимое определяется случайно: монеты, энергия или от 0.5 до 10 TON. Это демонстрационное открытие без списания средств. Перед запуском нужно задать цену сундука и подключить оплату Telegram Stars.</p>
+ <button class="btn orange" style="width:100%" id="openChest">Открыть сундук</button><p id="chestResult" style="text-align:center;color:var(--gold)"></p>
+ </div></div>
+<div class="toast" id="toast"></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-'use strict';
-const SAVE_KEY='cryptoEmpireDemo_v2';
-const GPU_NAMES=['NEON RTX','CYBER FORCE','VORTEX X','PHANTOM CORE','TITAN G-1','NOVA RTX','QUANTUM X','DARK MATTER','HYPERION','ORBITAL PRO','APEX TITAN','VOID ENGINE','INFINITY X','SINGULARITY','EMPIRE ULTIMATE'];
-const GPU_HUES=[155,175,195,215,235,255,275,295,315,335,15,35,55,75,145];
-const BASE_RATES=[12,28,52,90,145,220,320,455,630,850,1120,1450,1850,2350,3000];
-const MAX_LEVEL=100, UNLOCK_LEVEL=50, ENERGY_REGEN_MS=60000, AD_COOLDOWN_MS=15*60*1000, MINING_DURATION_MS=2*60*60*1000;
-const freshState=()=>({coins:25000,ton:0,energy:100,maxEnergy:100,ads:0,chests:0,selected:0,levels:Array(15).fill(1),lastEnergyAt:Date.now(),lastAdAt:0,miningRuns:Array(15).fill(null),dailyKey:new Date().toISOString().slice(0,10),dailyClaimed:false});
-let state=loadState();
-function loadState(){try{const s=JSON.parse(localStorage.getItem(SAVE_KEY));if(s&&Array.isArray(s.levels)&&s.levels.length===15){const base=freshState();return {...base,...s,miningRuns:Array.isArray(s.miningRuns)&&s.miningRuns.length===15?s.miningRuns:base.miningRuns};}}catch(e){}return freshState();}
-function save(){localStorage.setItem(SAVE_KEY,JSON.stringify(state));}
+const $=id=>document.getElementById(id);
 const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
-const levelOf=i=>state.levels[i]||1;
-const isUnlocked=i=>i===0||levelOf(i-1)>=UNLOCK_LEVEL;
-const income=i=>BASE_RATES[i]*Math.pow(1.085,levelOf(i)-1);
-const totalIncome=()=>state.levels.reduce((sum,l,i)=>sum+(isUnlocked(i)?income(i):0),0);
-const activeIncome=()=>state.levels.reduce((sum,l,i)=>sum+(isUnlocked(i)&&runRemaining(i)>0?income(i):0),0);
-const upgradeCost=i=>Math.min(30,5+Math.floor((levelOf(i)-1)/5));
-function gpuSVG(hue=155,idx=0){const fanCount=idx%3===0?2:(idx%3===1?3:2);const fans=Array.from({length:fanCount},(_,j)=>{const x=105+j*48;return `<circle cx="${x}" cy="61" r="20" fill="#09141a" stroke="hsl(${hue},90%,55%)" stroke-width="3"/><circle cx="${x}" cy="61" r="4" fill="#9dfbe0"/>${[0,60,120,180,240,300].map(a=>`<path d="M${x} 44 Q${x+12} 48 ${x+6} 58 Q${x-3} 55 ${x} 44" fill="hsl(${hue},48%,42%)" transform="rotate(${a} ${x} 61)"/>`).join('')}`}).join('');
-return `<svg class="gpu-art" viewBox="0 0 240 125" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="body${idx}" x2="1" y2="1"><stop stop-color="#263d4a"/><stop offset="1" stop-color="#0a1119"/></linearGradient></defs><path d="M10 18H220L232 30V104H10Z" fill="url(#body${idx})" stroke="hsl(${hue},90%,55%)" stroke-width="4"/><path d="M20 27H211V95H20Z" fill="#101c24" stroke="#42615f"/><rect x="28" y="36" width="43" height="47" rx="4" fill="#162d38" stroke="hsl(${hue},90%,55%)" stroke-width="2"/><text x="49" y="57" fill="#b4e9df" text-anchor="middle" font-size="9">GPU</text><text x="49" y="69" fill="#68b7a4" text-anchor="middle" font-size="7">CORE</text>${fans}<path d="M22 108H218" stroke="hsl(${hue},70%,45%)" stroke-width="4"/></svg>`;}
-function regenEnergy(){const now=Date.now(),elapsed=Math.max(0,now-(state.lastEnergyAt||now)),ticks=Math.floor(elapsed/ENERGY_REGEN_MS);if(ticks>0){state.energy=Math.min(state.maxEnergy,state.energy+ticks);state.lastEnergyAt=(state.lastEnergyAt||now)+ticks*ENERGY_REGEN_MS;save();}}
-function miningRun(i){return state.miningRuns?.[i]||null;}
-function runRemaining(i,now=Date.now()){const r=miningRun(i);return r?Math.max(0,r.endsAt-now):0;}
-function timeText(ms){const sec=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return h+'ч '+String(m).padStart(2,'0')+'м '+String(s).padStart(2,'0')+'с';}
-function accrueMining(now=Date.now()){
- let changed=false;
- for(let i=0;i<15;i++){
-  const r=miningRun(i);if(!r)continue;
-  const from=Math.max(r.lastPaidAt||r.startedAt,r.startedAt),to=Math.min(now,r.endsAt);
-  if(to>from&&isUnlocked(i)){state.coins+=income(i)*(to-from)/1000;r.lastPaidAt=to;changed=true;}
- }
- if(changed)save();return changed;
-}
-function runButton(i){const r=miningRun(i),left=runRemaining(i);if(r&&left>0)return `<button class="btn ghost" style="width:100%" disabled>⛏ РАБОТАЕТ · <span data-timer="${i}">${timeText(left)}</span></button>`;return `<button class="btn" style="width:100%" onclick="startMining(${i})">▶ СТАРТ · 2 ЧАСА</button>`;}
-function updateRunTimers(){let expired=false;document.querySelectorAll('[data-timer]').forEach(el=>{const i=Number(el.dataset.timer),left=runRemaining(i);el.textContent=timeText(left);if(left<=0)expired=true;});if(expired)render('farm');}
-function updateHeader(){document.getElementById('coins').textContent=fmt(state.coins);document.getElementById('ton').textContent=Number(state.ton).toFixed(2);document.getElementById('energy').textContent=fmt(state.energy)+'/'+fmt(state.maxEnergy);document.getElementById('rating').textContent=fmt(Math.floor(totalIncome()*10+state.levels.reduce((a,b)=>a+b,0)*120));}
-function card(title,body){return `<div class="card"><div class="sectionhead" style="margin:0 0 10px"><h2>${title}</h2></div>${body}</div>`;}
-function render(tab='farm'){regenEnergy();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let out='';
-if(tab==='farm'){
- const i=state.selected,l=levelOf(i),open=isUnlocked(i),cost=upgradeCost(i),nextRate=income(i+0),progress=l,running=miningRun(i)&&runRemaining(i)>0;
- out=`<div class="hero"><div class="eyebrow">WELCOME TO YOUR EMPIRE</div><h1>Твоя ферма<br>работает на тебя</h1><p>Прокачивай 15 GPU, накапливай энергию и увеличивай добычу монет.</p></div>
- <div class="sectionhead"><h2>МОЩНОСТЬ МАЙНИНГА</h2><span class="muted">Активный доход · ${fmt(activeIncome())}/сек</span></div>
- ${card('ЭНЕРГИЯ',`<div class="row"><b>⚡ ${fmt(state.energy)} / ${fmt(state.maxEnergy)}</b><span class="muted">+1 каждые 60 сек.</span></div><div class="bar"><span style="width:${state.energy/state.maxEnergy*100}%"></span></div><div class="row"><button class="btn ghost" onclick="buyEnergy()">Купить +50 · 3 000 🪙</button><button class="btn gold" onclick="showAdInfo()">▶ Энергия за рекламу</button></div><div class="mutedline" style="margin-top:8px">Рекламная награда начисляется только после подтверждённого просмотра рекламной сетью.</div>`)}
- <div class="sectionhead"><h2>ВЫБРАННАЯ ВИДЕОКАРТА</h2><span class="muted">${i+1}/15</span></div>
- ${card(`GPU ${String(i+1).padStart(2,'0')} · ${GPU_NAMES[i]}`,`<div class="gpu">${gpuSVG(GPU_HUES[i],i)}<div><h3>Уровень ${l} / 100</h3><div class="rate">+${fmt(income(i))} монет / сек</div><div class="bar"><span style="width:${l}%"></span></div><div class="muted">Следующий уровень: ${cost} ⚡</div><div class="mutedline">Доход растёт на 8,5% за каждый уровень.</div></div></div><div class="row" style="margin-top:12px;align-items:stretch"><div style="flex:1">${runButton(i)}</div><div style="flex:1"><button class="btn gold" style="width:100%" onclick="upgradeGPU(${i})" ${l>=100?'disabled':''}>Улучшить · ${cost} ⚡</button></div></div><div class="mutedline" style="margin-top:8px">${running?'Монеты начисляются автоматически в реальном времени.':'Нажми «Старт», чтобы запустить добычу на 2 часа.'}</div>${l>=50&&i<14?'<div class="notice">Следующая видеокарта разблокирована!</div>':''}`)}
- <div class="sectionhead"><h2>КАТАЛОГ ВИДЕОКАРТ</h2><span class="muted">50 уровень для открытия следующей</span></div>
- ${GPU_NAMES.map((name,j)=>{const unlocked=isUnlocked(j),lv=levelOf(j);return `<div class="card gpu-card ${unlocked?'':'locked'} ${j===i?'selected':''}"><div class="row"><b>GPU ${String(j+1).padStart(2,'0')} · ${name}</b><span class="badge ${unlocked?'':'lock'}">${unlocked?'ОТКРЫТА':'ЗАКРЫТА'}</span></div><div class="gpu"><div>${gpuSVG(GPU_HUES[j],j)}</div><div><div class="row"><b>Уровень ${unlocked?lv:0}/100</b><span class="muted">${unlocked?'':'🔒'}</span></div><div class="bar"><span style="width:${unlocked?lv:0}%"></span></div><div class="rate">${unlocked?'+'+fmt(income(j))+' монет/сек':'Откроется на 50 уровне предыдущей карты'}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><button class="btn ghost" style="width:100%;padding:9px 4px" ${unlocked?'':'disabled'} onclick="selectGPU(${j})">${j===i?'Выбрана':'Выбрать'}</button>${unlocked?runButton(j):'<button class="btn ghost" disabled>🔒 Закрыта</button>'}</div></div></div></div>`}).join('')}
- <div class="notice">⚙️ Это демонстрационный прототип: прогресс хранится в браузере. Для реального заработка, рекламы, защиты от накрутки и TON-выплат нужен сервер.</div>`;
-}
-if(tab==='store'){out=`<div class="hero"><div class="eyebrow">EMPIRE MARKET</div><h1>Магазин империи</h1><p>Пополняй энергию и ускоряй развитие фермы.</p></div><div class="grid2"><div class="item"><div style="font-size:38px">⚡</div><b>+50 энергии</b><small>Стоимость: 3 000 монет</small><button class="btn gold" onclick="buyEnergy()">Купить</button></div><div class="item"><div style="font-size:38px">🔋</div><b>+50 к лимиту</b><small>Стоимость: 20 000 монет</small><button class="btn" onclick="buyCapacity()">Купить</button></div></div><div class="notice">Улучшение видеокарт оплачивается энергией, а не монетами.</div>`;}
-if(tab==='earn'){out=`<div class="hero"><div class="eyebrow">DAILY QUESTS</div><h1>Задания и реклама</h1><p>Для участия в системе сундуков требуется минимум 15 подтверждённых рекламных просмотров в день.</p></div>${card('ЕЖЕДНЕВНАЯ РЕКЛАМА',`<div class="row"><b>Просмотры сегодня</b><div class="big">${state.ads}/15</div></div><div class="bar"><span style="width:${Math.min(100,state.ads/15*100)}%"></span></div><button class="btn gold" style="width:100%" onclick="showAdInfo()">▶ Посмотреть рекламу</button><div class="notice">Реальный счётчик увеличивается только после callback от подключённой rewarded-рекламы. Сейчас рекламный провайдер не подключён, поэтому кнопка не выдаёт фиктивные просмотры.</div>`)}${card('ЕЖЕДНЕВНЫЙ БОНУС',`<div class="row"><div><b>Бонус за вход</b><div class="muted">1 000 игровых монет раз в день</div></div><button class="btn" onclick="daily()">Получить</button></div>`)}`;}
-if(tab==='friends'){out=`<div class="hero"><div class="eyebrow">EMPIRE ALLIANCE</div><h1>Приглашай союзников</h1><p>Развивайте империю вместе. Реферальные бонусы подключаются через Telegram-бота.</p></div>${card('ТВОЯ РЕФЕРАЛЬНАЯ ССЫЛКА',`<div class="muted">Ссылка появится после подключения Telegram Bot API.</div>`)}`;}
-if(tab==='clan'){out=`<div class="hero"><div class="eyebrow">EMPIRE GUILD</div><h1>Кланы и союзы</h1><p>Объединяйся с игроками и поднимай рейтинг.</p></div>${card('ТВОЙ КЛАН',`<div class="center" style="padding:20px"><div style="font-size:45px">🛡️</div><b>Ты пока без клана</b><p class="muted">Клановая система будет подключена отдельно.</p></div>`)}`;}
-if(tab==='wallet'){out=`<div class="hero"><div class="eyebrow">EMPIRE VAULT</div><h1>Сундуки и награды</h1><p>Содержимое сундуков: энергия, игровые монеты или шанс получить TON.</p></div>${card('ДОСТУП К СУНДУКАМ',`<div class="row"><b>Рекламный допуск</b><b class="${state.ads>=15?'rate':''}">${state.ads}/15</b></div><div class="bar"><span style="width:${Math.min(100,state.ads/15*100)}%"></span></div><div class="notice">Нужно 15 подтверждённых рекламных просмотров за день. TON доступен только в сундуках; прямого вывода TON за рекламу или майнинг нет.</div>`)}<div class="notice">Стоимость и вероятности сундуков нужно окончательно утвердить до подключения реальных выплат. В этой версии покупка сундуков отключена.</div>`;}
-if(tab==='tour'){out=`<div class="hero"><div class="eyebrow">EMPIRE CHAMPIONSHIP</div><h1>Турнир империи</h1><p>Соревнуйся по мощности своей фермы.</p></div>${card('ТВОЙ РЕЙТИНГ',`<div class="big">${fmt(Math.floor(totalIncome()*10))}</div><div class="muted">Демонстрационный рейтинг по мощности GPU.</div>`)}`;}
-document.getElementById('app').innerHTML=out;updateHeader();save();}
-function selectGPU(i){if(!isUnlocked(i))return;state.selected=i;render('farm');}
-function upgradeGPU(i){if(!isUnlocked(i))return;const l=levelOf(i);if(l>=MAX_LEVEL){alert('Достигнут максимальный уровень');return;}const cost=upgradeCost(i);regenEnergy();if(state.energy<cost){alert('Недостаточно энергии. Подожди восстановления или пополни запас.');return;}state.energy-=cost;state.levels[i]++;state.selected=i;save();render('farm');}
-function startMining(i){
- if(!isUnlocked(i))return;
- const now=Date.now(),r=miningRun(i);
- if(r&&r.endsAt>now){alert('Эта видеокарта уже работает. Осталось: '+timeText(r.endsAt-now));return;}
- state.miningRuns[i]={startedAt:now,endsAt:now+MINING_DURATION_MS,lastPaidAt:now};save();render('farm');
-}
-function buyEnergy(){if(state.coins<3000){alert('Недостаточно монет');return;}if(state.energy>=state.maxEnergy){alert('Энергия уже заполнена');return;}state.coins-=3000;state.energy=Math.min(state.maxEnergy,state.energy+50);save();render('farm');}
-function buyCapacity(){if(state.coins<20000){alert('Недостаточно монет');return;}state.coins-=20000;state.maxEnergy+=50;save();render('store');}
-function showAdInfo(){const left=Math.max(0,AD_COOLDOWN_MS-(Date.now()-state.lastAdAt));if(left>0){alert('Следующая рекламная награда будет доступна через '+Math.ceil(left/60000)+' мин.');return;}alert('Рекламная сеть ещё не подключена. Чтобы начислять энергию и учитывать 15 просмотров, подключи rewarded-ad провайдера и серверную проверку callback.');}
-function daily(){const today=new Date().toISOString().slice(0,10);if(state.dailyKey!==today){state.dailyKey=today;state.dailyClaimed=false;state.ads=0;}if(state.dailyClaimed){alert('Ежедневный бонус уже получен');return;}state.dailyClaimed=true;state.coins+=1000;save();render('earn');}
-setInterval(()=>{const before=state.energy;regenEnergy();const earned=accrueMining();if(state.energy!==before||earned){updateHeader();save();}updateRunTimers();},1000);
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.tab)));
-if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
+const now=()=>Date.now();
+const GPU_NAMES=['NEON RTX','CYBER GTX','PHANTOM RX','NOVA RTX','TITAN CORE','QUANTUM X','VORTEX PRO','APEX RTX','ORBIT GPU','HYPER CORE','INFINITY X','NEXUS RTX','VOID BREAKER','OMEGA GPU','EMPIRE TITAN'];
+const BASE_RATE=[12,25,48,90,165,290,500,850,1400,2250,3500,5400,8200,12500,19000];
+const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200000,4000000,7200000,13000000,23000000,40000000];
+const ENERGY_COST=[5,8,12,18,25,35,48,64,82,105,135,170,215,270,340];
+const DEFAULT={coins:25000,ton:0,energy:100,maxEnergy:100,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,lastDaily:'',dailyDay:0,turboUntil:0,spinDay:'',rank:120};
+let state;try{state={...DEFAULT,...JSON.parse(localStorage.getItem('cryptoEmpireSave')||'{}')};state.gpus=state.gpus||DEFAULT.gpus}catch(e){state=structuredClone(DEFAULT)}
+function save(){localStorage.setItem('cryptoEmpireSave',JSON.stringify(state))}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function regen(){let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed/60000*2);state.lastEnergy=now()}
+function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1):0),0)}
+function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' TON';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU'}
+function isUnlocked(i){return i===0||state.gpus[i-1].level>=50}
+function gpuHTML(g,i){let unlocked=isUnlocked(i),level=g.level,rate=BASE_RATE[i]*level,progress=level/100*100,working=g.endsAt>now(),left=Math.max(0,g.endsAt-now());let time=working?`${Math.floor(left/3600000)}ч ${Math.floor(left%3600000/60000)}м`:'';let upCost=Math.floor(BASE_COST[i]*Math.pow(1.16,Math.max(0,level-1)));let eCost=ENERGY_COST[i]+Math.floor(level*.8);
+return `<article class="gpu"><div class="gpu-top"><div class="gpu-name">GPU CORE ${i+1}</div><div class="gpu-state">${!unlocked?'ЗАКРЫТА':working?'● MINING · '+time:level>=100?'MAX LEVEL':'ГОТОВА'}</div></div>
+<div class="gpu-body"><div class="gpu-visual"><span class="chip">GPU<br>CORE</span><span class="fan">✺</span><span class="fan">✺</span></div><div><div class="gpu-title">${GPU_NAMES[i]} · Уровень ${level||'—'}</div><div class="rate">${fmt(rate)} монет / сек</div><div class="progress"><span style="width:${progress}%"></span></div><div class="subtle">${unlocked?`Следующее улучшение: ${fmt(upCost)} монет · ⚡ ${eCost}`:`Откроется на 50 уровне GPU ${i}`}</div></div></div>
+${!unlocked?`<button class="btn dark" style="width:100%" disabled>🔒 Открой предыдущую GPU до 50 уровня</button>`:level===0?`<button class="btn gold" style="width:100%" data-upgrade="${i}">Открыть GPU · ${fmt(BASE_COST[i])} монет</button>`:`<div class="gpu-actions"><button class="btn ${working?'dark':'green'}" data-start="${i}" ${working?'disabled':''}>${working?'⏳ РАБОТАЕТ':'▶ СТАРТ · 2 ЧАСА'}</button><button class="btn gold" data-upgrade="${i}" ${level>=100?'disabled':''}>⚡ Улучшить · ${eCost} энергии</button></div>`}
+</article>`}
+function renderGPUs(){$('gpuList').innerHTML=state.gpus.map(gpuHTML).join('')}
+function renderDaily(){let grid=$('dailyGrid');grid.innerHTML=Array.from({length:7},(_,i)=>`<div class="day ${i===state.dailyDay?'today':''} ${i<state.dailyDay?'done':''}"><strong>День ${i+1}</strong><div class="gift">${['🪙','🎁','🔥','💰','🚀','⚡','🏆'][i]}</div><small>${['20K','35K','50K','75K','100K','200K','300K'][i]} монет</small></div>`).join('')}
+function renderEarn(){renderDaily();$('adCoinInfo').textContent=`${state.adCount}/15 сегодня · награда за просмотр`;$('adEnergyInfo').textContent=`${state.adCount}/15 сегодня · перерыв 15 мин`;$('adTurboInfo').textContent=`${state.adCount}/15 сегодня · перерыв 15 мин`;$('task5').textContent=`Прогресс: ${Math.min(state.adCount,5)}/5`;$('task15').textContent=`Прогресс: ${Math.min(state.adCount,15)}/15`}
+function render(){updateHeader();renderGPUs();renderEarn();save()}
+function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#earnTabs .tab').forEach(x=>x.classList.toggle('active',x===b));['bonuses','tasks','achievements'].forEach(k=>$('earn'+k[0].toUpperCase()+k.slice(1)).style.display=k===b.dataset.tab?'block':'none')}));
+document.addEventListener('click',e=>{
+let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;toast('Майнинг запущен на 2 часа');render();return}
+let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 50 уровня');if(g.level===0){let cost=BASE_COST[i];if(state.coins<cost)return toast('Недостаточно монет для открытия GPU');state.coins-=cost;g.level=1;toast('Новая видеокарта открыта!')}else{if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=ENERGY_COST[i]+Math.floor(g.level*.8);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;toast('GPU улучшена до уровня '+g.level)}render();return}
+let ad=e.target.closest('[data-ad]');if(ad){if(state.adCount>=15)return toast('Дневная цель — 15 просмотров. Лимит достигнут');if(now()-state.lastAd<15*60*1000)return toast('Следующий рекламный бонус будет доступен через 15 минут');let kind=ad.dataset.ad;
+ // DEMO ONLY: this simulates a completed rewarded-ad callback.
+ state.adCount++;state.lastAd=now();
+ if(kind==='coins')state.coins+=3000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+150);if(kind==='turbo')state.turboUntil=now()+30*60000;
+ toast('Демо-просмотр засчитан. Награда начислена');render();return}
+let chest=e.target.closest('[data-chest]');if(chest){$('chestModal').classList.add('show');return}
+});
+$('dailyClaim').addEventListener('click',()=>{let d=new Date().toISOString().slice(0,10);if(state.lastDaily===d)return toast('Ежедневный бонус уже получен');let rewards=[20000,35000,50000,75000,100000,200000,300000];state.coins+=rewards[state.dailyDay%7];state.dailyDay=(state.dailyDay+1)%7;state.lastDaily=d;toast('Ежедневный бонус начислен!');render()});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.remove('show')));
+$('wheelOpen').addEventListener('click',()=>$('wheelModal').classList.add('show'));
+$('openChest').addEventListener('click',()=>{let r=Math.random();let msg;if(r<.42){let n=50000+Math.floor(Math.random()*450001);state.coins+=n;msg=`+${fmt(n)} монет`}else if(r<.82){let n=50+Math.floor(Math.random()*151);state.energy=Math.min(state.maxEnergy,state.energy+n);msg=`+${n} энергии`}else{let n=(.5+Math.random()*9.5);state.ton+=n;msg=`${n.toFixed(2)} TON`}$('chestResult').textContent='Твоя награда: '+msg;toast('Сундук открыт');render()});
+$('spinWheel').addEventListener('click',()=>{let d=new Date().toISOString().slice(0,10);if(state.spinDay===d)return toast('Колесо уже крутили сегодня');state.spinDay=d;$('wheel').style.transform=`rotate(${1440+Math.floor(Math.random()*360)}deg)`;setTimeout(()=>{let r=Math.random();let msg;if(r<.5){state.coins+=10000;msg='+10 000 монет'}else if(r<.8){state.energy=Math.min(state.maxEnergy,state.energy+50);msg='+50 энергии'}else{state.coins+=50000;msg='+50 000 монет'}$('wheelResult').textContent='Выпало: '+msg;render()},4100)});
+$('energyStars').addEventListener('click',()=>toast('Telegram Stars Invoice подключается через Bot API'));
+$('turboStars').addEventListener('click',()=>toast('Telegram Stars Invoice подключается через Bot API'));
+$('invite').addEventListener('click',()=>{let link='https://t.me/CryptoEmpireMiningBot/play';if(navigator.share)navigator.share({title:'Crypto Empire',url:link});else if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована'));else toast(link)});
+function tick(){let t=now();regen();let gained=0;state.gpus.forEach(g=>{if(g.level>0&&g.endsAt>t){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,t-1000);let seconds=Math.max(0,(t-from)/1000);gained+=BASE_RATE[state.gpus.indexOf(g)]*g.level*seconds*(state.turboUntil>t?2:1);g.claimedUntil=t}else if(g.level>0&&g.endsAt>0&&g.endsAt<=t){g.endsAt=0;g.claimedUntil=0}});state.coins+=gained;render()}
 render();
+if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}
+setInterval(tick,1000);
 </script>
-</body>
-</html>
+</body></html>
