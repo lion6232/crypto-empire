@@ -152,10 +152,30 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 <section class="page" id="friends">
  <div class="sectionhead"><h2>ДРУЗЬЯ</h2><span>Приглашай команду</span></div>
  <div class="hero"><div class="eyebrow">EMPIRE COMMUNITY</div><h1>Строй империю вместе</h1><p>Приглашай друзей и следи за ростом своей команды.</p><div class="hero-art">♟</div></div>
- <div class="reward"><div class="reward-icon">👥</div><div class="reward-copy"><strong>Реферальная программа</strong><span>Награды за приглашённых участников</span><small>Реферальные начисления подключаются сервером</small></div></div>
+ <div class="reward"><div class="reward-icon">👥</div><div class="reward-copy"><strong>Реферальная программа</strong><span>10% от добычи друзей + 3 000 000 монет, когда друг прокачает GPU до 5 уровня</span><small id="refStatus">Загрузка…</small></div></div>
+ <div class="two" style="margin:10px 0"><div class="stat"><small>Приглашено</small><strong id="refCount">0</strong></div><div class="stat"><small>Дошли до 5 ур.</small><strong id="refQual">0</strong></div></div>
+ <div class="stat" style="margin-bottom:10px"><small>Заработано с друзей</small><strong id="refEarned">0</strong></div>
  <button class="btn gold" style="width:100%" id="invite">Пригласить друга</button>
+ <button class="btn dark" style="width:100%;margin-top:8px" id="copyRef">Копировать ссылку</button>
+ <div class="caption">МОИ РЕФЕРАЛЫ</div><div id="refList" class="muted">Пока никого</div>
 </section>
-<section class="page" id="clan"><div class="sectionhead"><h2>КЛАН</h2><span>Командная игра</span></div><div class="hero"><div class="eyebrow">YOUR CREW</div><h1>Сильнее вместе</h1><p>Клановые рейтинги и общие достижения появятся после подключения серверной части.</p><div class="hero-art">♜</div></div></section>
+<section class="page" id="clan"><div class="sectionhead"><h2>КЛАН</h2><span>Командная игра</span></div>
+ <div class="hero"><div class="eyebrow">YOUR CREW</div><h1>Сильнее вместе</h1><p>Создай клан или вступи в чужой. Рейтинг считается по общей добыче участников.</p><div class="hero-art">♜</div></div>
+ <div id="clanNone">
+  <div class="caption">СОЗДАТЬ КЛАН</div>
+  <input id="clanName" maxlength="20" placeholder="Название (3–20 символов)" style="width:100%;margin-top:8px;padding:11px 12px;border-radius:12px;border:1px solid #3a527d;background:#0a1530;color:#fff;font-size:15px">
+  <button class="btn gold" style="width:100%;margin-top:8px" id="clanCreate">Создать клан</button>
+  <div class="caption">ТОП И ПОИСК КЛАНОВ</div>
+  <input id="clanQ" maxlength="30" placeholder="Найти клан по названию" style="width:100%;margin-top:8px;padding:11px 12px;border-radius:12px;border:1px solid #3a527d;background:#0a1530;color:#fff;font-size:15px">
+  <button class="btn dark" style="width:100%;margin-top:8px" id="clanFind">Найти</button>
+  <div id="clanList" class="muted" style="margin-top:6px">Загрузка…</div>
+ </div>
+ <div id="clanMine" style="display:none">
+  <div class="stat" style="margin-bottom:10px"><small id="clanTitle"></small><strong id="clanTotals"></strong></div>
+  <div class="caption">УЧАСТНИКИ</div><div id="clanMembers"></div>
+  <button class="btn dark" style="width:100%;margin-top:10px" id="clanLeave">Покинуть клан</button>
+ </div>
+</section>
 <section class="page" id="wallet">
  <div class="sectionhead"><h2>GRAM КОШЕЛЁК</h2><span>Подключение и баланс</span></div>
  <div class="wallet-connect-card">
@@ -191,7 +211,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 </div>
 <div class="modal" id="wheelModal"><div class="modalcard">
  <div class="modalhead"><h3>🎡 КОЛЕСО ФОРТУНЫ</h3><button class="x" data-close="wheelModal">×</button></div>
- <div class="muted" style="text-align:center">Призы на секторах соответствуют возможному выигрышу</div><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><div class="wheel-prize p0">🪙<small>100K</small></div><div class="wheel-prize p1">🪙<small>250K</small></div><div class="wheel-prize p2">🪙<small>500K</small></div><div class="wheel-prize p3">⚡<small>200</small></div><div class="wheel-prize p4">⚡<small>500</small></div><div class="wheel-prize p5">💰<small>1M</small></div><div class="wheel-prize p6">💎<small>2M</small></div><div class="wheel-prize p7">🍀<small>Мимо</small></div><span>★</span></div></div>
+ <div class="muted" style="text-align:center">Призы на секторах соответствуют возможному выигрышу</div><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><div class="wheel-prize p0">🪙<small>100K</small></div><div class="wheel-prize p1">🪙<small>250K</small></div><div class="wheel-prize p2">🪙<small>500K</small></div><div class="wheel-prize p3">⚡<small>200</small></div><div class="wheel-prize p4">⚡<small>500</small></div><div class="wheel-prize p5">💰<small>1M</small></div><div class="wheel-prize p6">💎<small>2M</small></div><div class="wheel-prize p7">🍀<small>Мимо</small></div><span></span></div></div>
  <div class="muted" id="wheelStatus" style="text-align:center;margin:8px 0 12px">Бесплатный прокрут: доступен</div>
  <div class="two"><button class="btn dark" data-close="wheelModal">Закрыть</button><button class="btn orange" id="spinWheel">🎡 Бесплатно крутить</button></div>
  <button class="btn" id="wheelAdUnlock" style="width:100%;margin-top:10px">📺 Посмотреть 2 рекламы для второго прокрута</button>
@@ -217,14 +237,14 @@ const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200
 const ENERGY_COST=[20,24,28,32,36,40,44,48,52,56,60,64,68,72,76];
 const upgradeEnergyCost=(level)=>Math.min(300,20+Math.floor(level*2.8));
 const DEFAULT={coins:25000,ton:0,energy:1000,maxEnergy:3500,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:dayKey(),dailyDay:0,turboUntil:0,spinDay:'',rank:120,
-dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,walletFeePaid:false,walletAddress:'',
+dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,walletFeePaid:false,walletAddress:'',minedTotal:0,refCredited:0,
 localTaskClaims:{firstGpu:false,upgrade10:false,open5:false,ads100:false},
 achievementClaims:{firstStart:false,firstUpgrade:false,open5:false,ads15:false,spin10:false},
 totalAds:0,totalMiningStarts:0,totalUpgrades:0,totalSpins:0,
 wheelDate:dayKey(),wheelSpins:0,wheelAdViews:0
 };
 let state;try{state={...DEFAULT,...JSON.parse(localStorage.getItem('cryptoEmpireSave')||'{}')};state.gpus=state.gpus||DEFAULT.gpus;state.adRewards=state.adRewards||structuredClone(DEFAULT.adRewards);
-for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievementClaims','totalAds','totalMiningStarts','totalUpgrades','totalSpins','wheelDate','wheelSpins','wheelAdViews','dailyMiningStarts','dailyAdViews','pendingPrize','walletFeePaid','walletAddress'])if(state[k]===undefined)state[k]=DEFAULT[k];
+for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievementClaims','totalAds','totalMiningStarts','totalUpgrades','totalSpins','wheelDate','wheelSpins','wheelAdViews','dailyMiningStarts','dailyAdViews','pendingPrize','walletFeePaid','walletAddress','minedTotal','refCredited'])if(state[k]===undefined)state[k]=DEFAULT[k];
 state.dailyTaskClaims=state.dailyTaskClaims||structuredClone(DEFAULT.dailyTaskClaims);
 state.localTaskClaims=state.localTaskClaims||structuredClone(DEFAULT.localTaskClaims);
 state.achievementClaims=state.achievementClaims||structuredClone(DEFAULT.achievementClaims);
@@ -389,8 +409,7 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
 });
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
 ['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack','starsCoins'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>toast('Платёжный сценарий появится после подключения Telegram Payments / GRAM.'));});
-$('invite').addEventListener('click',()=>{let link='https://t.me/CryptoEmpireMiningBot/play';if(navigator.share)navigator.share({title:'Crypto Empire',url:link});else if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована'));else toast(link)});
-function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1);g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;updateHeader();updateTimers();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
+function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1);g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
 // ===== Кошелёк: подключение через TON Connect + единоразовый платёж =====
 const FEE_RECEIVER='UQAX72keyBmirp-zfWBQPDNVKHNqNHo0xcaY_4sVPBxDE0bx'; // адрес проекта для приёма платежей
 const FEE_AMOUNT_NANO='100000000'; // 0.1 (в минимальных единицах, 1e-9)
@@ -468,6 +487,94 @@ async function requestWithdraw(){
  withdrawBusy=false;$('withdrawBtn').disabled=false;render();
 }
 $('withdrawBtn').addEventListener('click',requestWithdraw);
+// ===== Рефералы и кланы (сервер: Supabase Edge Function "game") =====
+const GAME_URL='https://duftkzlsfuztquhipixs.supabase.co/functions/v1/game';
+const BOT_LINK='https://t.me/CryptoEmpireMiningBot/play';
+let syncBusy=false,gameMe=null;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tgInit=()=>(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)||'';
+function myTgId(){try{return window.Telegram.WebApp.initDataUnsafe.user.id}catch(e){return null}}
+const ERR={name_taken:'Такое название уже занято',bad_name:'Название: 3–20 символов, буквы, цифры, пробел, - и _',already_in_clan:'Ты уже в клане',clan_full:'В клане нет мест (максимум 50)',not_found:'Клан не найден',no_player:'Профиль ещё не синхронизирован, попробуй через минуту',unauthorized:'Открой игру из Telegram'};
+async function api(action,data){
+ const initData=tgInit();if(!initData)throw new Error('unauthorized');
+ const r=await fetch(GAME_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData,action},data||{}))});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||!j.ok)throw new Error(j.error||'server');
+ return j;
+}
+const apiErr=e=>toast(ERR[e.message]||'Нет связи с сервером. Попробуй позже');
+function maxGpuLevel(){return Math.max(0,...state.gpus.map(g=>g.level||0))}
+function refLink(){const id=myTgId();return id?BOT_LINK+'?startapp=ref_'+id:BOT_LINK}
+function renderFriends(){
+ const m=gameMe;
+ $('refCount').textContent=m?m.referrals:0;$('refQual').textContent=m?m.qualified:0;
+ $('refEarned').textContent=fmt(state.refCredited||0)+' монет';
+ $('refStatus').textContent=tgInit()?(m?'Начисления приходят автоматически':'Синхронизация…'):'Открой игру из Telegram, чтобы приглашать друзей';
+}
+async function syncGame(){
+ if(syncBusy||!tgInit())return;syncBusy=true;
+ try{
+  const j=await api('sync',{mined:Math.floor(state.minedTotal),level:maxGpuLevel()});
+  gameMe=j.me;
+  const total=Number(j.me.ref_income||0)+Number(j.me.ref_bonus||0);
+  if(total>(state.refCredited||0)){const add=total-(state.refCredited||0);state.coins+=add;state.refCredited=total;save();toast('Рефералы: +'+fmt(add)+' монет')}
+  renderFriends();
+ }catch(e){}
+ syncBusy=false;
+}
+async function loadReferrals(){
+ try{
+  const j=await api('referrals');
+  $('refList').innerHTML=j.list.length?j.list.map(p=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong>'+esc(p.name)+'</strong><br><span class="muted">'+(p.qualified?'✅ дошёл до 5 ур.':'⏳ ещё качается')+' · принёс '+fmt(p.contrib)+'</span></div></div>').join(''):'Пока никого. Отправь ссылку другу!';
+ }catch(e){}
+}
+function clanRows(list){
+ return list.length?list.map(c=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong>'+esc(c.name)+'</strong><br><span class="muted">'+c.members+' уч. · добыча '+fmt(c.total)+'</span></div><button class="btn gold" data-join="'+c.id+'" style="padding:9px 14px">Вступить</button></div>').join(''):'Ничего не найдено';
+}
+async function loadClan(){
+ if(!tgInit()){$('clanList').textContent='Открой игру из Telegram';return}
+ try{
+  await syncGame();
+  const j=await api('clan_info');
+  if(!j.clan){
+   $('clanNone').style.display='';$('clanMine').style.display='none';
+   const t=await api('clan_top');$('clanList').innerHTML=clanRows(t.clans);
+  }else{
+   $('clanNone').style.display='none';$('clanMine').style.display='';
+   $('clanTitle').textContent='🛡️ '+j.clan.name+' · '+j.clan.members.length+' уч.';
+   $('clanTotals').textContent='Общая добыча: '+fmt(j.clan.total);
+   $('clanMembers').innerHTML=j.clan.members.map((p,i)=>'<div class="storeitem" style="padding:10px;margin:5px 0"><div style="flex:1"><strong>'+(i+1)+'. '+esc(p.name)+(p.owner?' 👑':'')+(p.me?' (ты)':'')+'</strong></div><span class="muted">'+fmt(p.mined)+'</span></div>').join('');
+  }
+ }catch(e){apiErr(e)}
+}
+$('invite').addEventListener('click',()=>{
+ const link=refLink(),text='Заходи в Crypto Empire — майнинг-ферма в Telegram!';
+ const w=window.Telegram&&window.Telegram.WebApp;
+ if(w&&w.openTelegramLink)w.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(text));
+ else if(navigator.share)navigator.share({title:'Crypto Empire',text,url:link});
+ else if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована'));
+ else toast(link);
+});
+$('copyRef').addEventListener('click',()=>{const l=refLink();if(navigator.clipboard)navigator.clipboard.writeText(l).then(()=>toast('Ссылка скопирована'),()=>toast(l));else toast(l)});
+$('clanCreate').addEventListener('click',async()=>{
+ try{await syncGame();await api('clan_create',{name:$('clanName').value});toast('Клан создан');$('clanName').value='';loadClan()}catch(e){apiErr(e)}
+});
+$('clanFind').addEventListener('click',async()=>{
+ try{const t=await api('clan_search',{q:$('clanQ').value});$('clanList').innerHTML=clanRows(t.clans)}catch(e){apiErr(e)}
+});
+$('clanList').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-join]');if(!b)return;
+ try{await syncGame();await api('clan_join',{clan_id:+b.dataset.join});toast('Ты в клане!');loadClan()}catch(err){apiErr(err)}
+});
+$('clanLeave').addEventListener('click',async()=>{
+ if(!confirm('Покинуть клан?'))return;
+ try{await api('clan_leave');toast('Ты покинул клан');loadClan()}catch(e){apiErr(e)}
+});
+document.querySelector('[data-page="friends"]').addEventListener('click',()=>{renderFriends();syncGame().then(loadReferrals)});
+document.querySelector('[data-page="clan"]').addEventListener('click',loadClan);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)syncGame()});
+setInterval(()=>{if(!document.hidden)syncGame()},120000);
+setTimeout(syncGame,1500);
 applyPendingPrize();
 tick();
 const tg=window.Telegram&&window.Telegram.WebApp;
