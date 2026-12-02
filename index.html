@@ -302,6 +302,14 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 .gpu-visual.gpu-art img{display:block;width:100%;height:100%;object-fit:contain;overflow:visible;filter:drop-shadow(0 5px 7px #000b) drop-shadow(0 0 7px var(--gpu-a,#49cfff55))}
 .gpu-visual.gpu-art .fan,.gpu-visual.gpu-art .chip{display:none!important}
 @media(max-width:390px){.gpu-body{grid-template-columns:108px minmax(0,1fr);gap:8px}.gpu-visual.gpu-art{height:82px!important}}
+
+/* Monthly Empire leaderboard — scoped presentation for the existing tournament placeholder */
+.empire-top-hero{position:relative;overflow:hidden;padding:20px;border:1px solid #bd8c39;border-radius:20px;background:radial-gradient(ellipse at 90% 5%,#7c521e66,transparent 48%),linear-gradient(135deg,#111d30,#080e1a 72%);box-shadow:0 12px 28px #0006;margin-bottom:14px}
+.empire-top-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#e9bd66}.empire-top-hero h1{font-size:25px;line-height:1.12;margin:10px 0;color:#fff0c7}.empire-top-hero p{font-size:13px;line-height:1.5;color:#a9bfd4;margin:0;max-width:95%}
+.empire-top-period{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin-top:16px;padding:10px 12px;border:1px solid #84622e;border-radius:12px;background:#080e1bc9;color:#f5cf79;font-size:10px;font-weight:900}.empire-top-period b{color:#b8cce0}
+.empire-top-podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end;margin:14px 0}.empire-top-prize{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:116px;padding:10px 4px;border:1px solid;border-radius:15px;background:linear-gradient(160deg,#1a2638,#0b1220);box-shadow:0 8px 18px #0005}.empire-top-prize .medal{font-size:25px}.empire-top-prize small{font-size:9px;font-weight:900;letter-spacing:.8px;color:#c0cde0;margin-top:4px}.empire-top-prize strong{font-size:29px;line-height:1.1;margin-top:4px}.empire-top-prize em{font-style:normal;font-size:10px;font-weight:900;letter-spacing:1px}.empire-top-prize.gold{min-height:136px;border-color:#e6b64c;background:linear-gradient(160deg,#4a3518,#111827 75%);color:#ffd875}.empire-top-prize.silver{border-color:#8da7c4;color:#dceaff}.empire-top-prize.bronze{border-color:#b87d50;color:#f1b887}
+.empire-top-panel{overflow:hidden;margin:14px 0;padding:14px;border:1px solid #284b65;border-radius:17px;background:linear-gradient(145deg,#14243a,#0b1423);box-shadow:0 9px 22px #0005}.empire-top-panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.empire-top-panelhead>div{display:flex;flex-direction:column;gap:4px}.empire-top-panelhead b{font-size:13px;letter-spacing:1px;color:#e4f3ff}.empire-top-panelhead small{font-size:10px;color:#91a9c0}.empire-top-live{font-size:9px;font-weight:900;color:#5ce6c1;white-space:nowrap}.empire-top-columns{display:flex;justify-content:space-between;padding:9px 8px;border-radius:8px;background:#08111f;color:#7897b4;font-size:9px;font-weight:900;letter-spacing:.5px}.empire-top-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 12px 20px}.empire-top-empty>div{font-size:32px;margin-bottom:8px}.empire-top-empty b{font-size:14px;color:#e8f2ff}.empire-top-empty span{max-width:290px;margin-top:6px;font-size:11px;line-height:1.5;color:#91a9c0}.empire-top-me{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;padding:11px 10px;border:1px solid #37536b;border-radius:11px;background:#0a1524}.empire-top-me span{font-size:10px;font-weight:900;color:#70e6d1;letter-spacing:.8px}.empire-top-me>b{grid-column:2;grid-row:1/3;color:#d9eaff;font-size:20px}.empire-top-me small{font-size:10px;color:#8fa8c0}.empire-top-rewards .empire-top-panelhead>span{font-size:11px;color:#f2ce7a;font-weight:900}.empire-top-rewardlist{display:grid;grid-template-columns:1fr 1fr;gap:7px}.empire-top-rewardlist>div{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:9px 8px;border:1px solid #263c54;border-radius:9px;background:#0a1524;font-size:11px}.empire-top-rewardlist b{color:#c2d3e5;font-weight:700}.empire-top-rewardlist strong{color:#f3cc75;white-space:nowrap;font-size:11px}.empire-top-total{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(90deg,#453318,#172237);color:#e8c574;font-size:10px;font-weight:900}.empire-top-total b{color:#ffe29a}.empire-top-note{padding:4px 5px 12px;color:#829bb2;font-size:10px;line-height:1.55}
+@media(max-width:360px){.empire-top-hero{padding:16px}.empire-top-hero h1{font-size:22px}.empire-top-prize{min-height:108px}.empire-top-prize.gold{min-height:126px}.empire-top-rewardlist>div{font-size:10px}.empire-top-rewardlist strong{font-size:10px}}
 </style>
 </head>
 <body>
@@ -421,7 +429,37 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="storeitem" style="margin-top:16px"><div class="storeicon">🏆</div><div class="storecopy"><strong>Турнир империй</strong><span>Соревнования и рейтинг игроков</span></div><button class="btn dark" data-open-page="tournament">Открыть</button></div>
 <div class="storeitem" style="margin-top:14px"><div class="storeicon">🌐</div><div class="storecopy"><strong>Язык игры</strong><span>Выбери язык интерфейса</span></div></div><div class="two" style="margin-top:8px"><button class="btn dark" data-lang="ru">🇷🇺 Русский</button><button class="btn dark" data-lang="uk">🇺🇦 Українська</button><button class="btn dark" data-lang="en" style="grid-column:1 / -1">🇬🇧 English</button></div><button class="btn gold" style="width:100%;margin-top:16px" id="tutorialOpen">📖 Как играть</button>
 </section>
-<section class="page" id="tournament"><div class="sectionhead"><h2>ТУРНИР</h2><span>Рейтинг империй</span></div><div class="hero"><div class="eyebrow">TOP EMPIRES</div><h1>Докажи силу своей фермы</h1><p>Турнирная таблица и призовой фонд будут работать после подключения серверного рейтинга.</p><div class="hero-art">🏆</div></div></section>
+<section class="page" id="tournament">
+ <div class="sectionhead"><h2>ТОП ИМПЕРИИ</h2><span>🏆 Ежемесячный рейтинг</span></div>
+ <div class="empire-top-hero">
+  <div class="empire-top-kicker">CRYPTO EMPIRE · MONTHLY CHAMPIONS</div>
+  <h1>Стань императором месяца</h1>
+  <p>Соревнуйся с игроками империи. В рейтинг попадают только монеты, добытые майнингом за текущий месяц.</p>
+  <div class="empire-top-period"><span>🗓️ ТЕКУЩИЙ МЕСЯЦ</span><b>Сброс 1-го числа · 00:00 UTC</b></div>
+ </div>
+ <div class="empire-top-podium">
+  <div class="empire-top-prize silver"><span class="medal">🥈</span><small>2 МЕСТО</small><strong>30</strong><em>GRAM</em></div>
+  <div class="empire-top-prize gold"><span class="medal">🥇</span><small>1 МЕСТО</small><strong>50</strong><em>GRAM</em></div>
+  <div class="empire-top-prize bronze"><span class="medal">🥉</span><small>3 МЕСТО</small><strong>10</strong><em>GRAM</em></div>
+ </div>
+ <div class="empire-top-panel">
+  <div class="empire-top-panelhead"><div><b>ТАБЛИЦА ЛИДЕРОВ</b><small>Только подтверждённая добыча монет</small></div><span class="empire-top-live">● МЕСЯЧНЫЙ ТОП</span></div>
+  <div class="empire-top-columns"><span>МЕСТО / TELEGRAM ID</span><span>ДОБЫТО ЗА МЕСЯЦ</span></div>
+  <div class="empire-top-empty"><div>🏆</div><b>Рейтинг скоро появится</b><span>Подключаем серверный учёт месячной добычи. Здесь появятся участники, их места и количество добытых монет.</span></div>
+  <div class="empire-top-me"><span>ТВОЁ МЕСТО</span><b>—</b><small>Личный результат появится после подключения рейтинга</small></div>
+ </div>
+ <div class="empire-top-panel empire-top-rewards">
+  <div class="empire-top-panelhead"><div><b>ПРИЗОВОЙ ФОНД</b><small>Награды получают первые 10 участников</small></div><span>GRAM 💎</span></div>
+  <div class="empire-top-rewardlist">
+   <div><b>🥇 1 место</b><strong>50 GRAM</strong></div><div><b>🥈 2 место</b><strong>30 GRAM</strong></div><div><b>🥉 3 место</b><strong>10 GRAM</strong></div>
+   <div><b>4 место</b><strong>5 GRAM</strong></div><div><b>5 место</b><strong>3 GRAM</strong></div><div><b>6 место</b><strong>2 GRAM</strong></div>
+   <div><b>7 место</b><strong>1,5 GRAM</strong></div><div><b>8 место</b><strong>1 GRAM</strong></div><div><b>9 место</b><strong>0,5 GRAM</strong></div>
+   <div><b>10 место</b><strong>0,1 GRAM</strong></div>
+  </div>
+  <div class="empire-top-total"><span>ОБЩИЙ ПРИЗОВОЙ ФОНД</span><b>103,1 GRAM / МЕСЯЦ</b></div>
+ </div>
+ <div class="empire-top-note">ℹ️ Telegram ID в таблице будут отображаться частично. Результаты фиксируются сервером, чтобы защитить рейтинг от накрутки. Архив прошлых месяцев будет доступен после запуска рейтинга.</div>
+</section>
 </main>
 <nav class="bottomnav">
  <button class="navbtn active" data-page="farm"><span class="navico">⚒</span>ФЕРМА</button>
