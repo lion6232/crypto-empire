@@ -462,7 +462,7 @@ function dayKey(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d
 function regen(){let today=dayKey();if(state.adDate!==today){state.adDate=today;state.adCount=0;state.dailyAdViews=0;state.adRewards={coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}};}
 if(state.dailyTasksDate!==today){state.dailyTasksDate=today;state.dailyTaskClaims={ads5:false,ads15:false,mining:false};state.dailyMiningStarts=0;}
 if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheelAdViews=0;}
-let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(state.maxEnergy/86400000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
+let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(state.maxEnergy/43200000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
 function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1)*clanMult():0),0)}
 function updateFarmOverview(){
  const owned=state.gpus.filter(g=>g.level>0).length;
