@@ -847,10 +847,11 @@ const ADSGRAM_BLOCK_ID='63199'; // числовой ID рекламного бл
 (function(){
  let ctl=null;
  window.CryptoEmpireAds={showRewarded(){
+  console.log('[Adsgram] Запуск rewarded-рекламы. Block ID:',ADSGRAM_BLOCK_ID);
   if(!/^\d+$/.test(ADSGRAM_BLOCK_ID))return Promise.reject(new Error('not_configured'));
   if(!window.Adsgram)return Promise.reject(new Error('sdk_missing'));
-  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID})}catch(e){return Promise.reject(e)}
-  return ctl.show().then(r=>!r||r.done!==false).catch(r=>{if(r&&r.error===false)return false;throw new Error((r&&r.description)||'no_ad')});
+  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID,debug:true,debugConsole:true,debugBannerType:'RewardedVideo'})}catch(e){console.error('[Adsgram] Ошибка инициализации:',e);return Promise.reject(e)}
+  return ctl.show().then(r=>{console.log('[Adsgram] Результат показа:',r);return !r||r.done!==false}).catch(r=>{console.error('[Adsgram] Ошибка показа:',r);if(r&&r.error===false)return false;throw new Error((r&&r.description)||'no_ad')});
  }};
 })();
 applyPendingPrize();
