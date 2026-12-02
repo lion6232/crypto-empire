@@ -1,0 +1,6 @@
+/tonconnect-manifest*.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+
+/logo*.png
+  Access-Control-Allow-Origin: *
