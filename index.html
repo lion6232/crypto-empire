@@ -842,6 +842,16 @@ function askNotify(){const w=window.Telegram&&window.Telegram.WebApp;if(!w||stat
  try{const u=w.initDataUnsafe&&w.initDataUnsafe.user;if(u&&u.allows_write_to_pm){state.askedNotify=true;save();return}
   w.requestWriteAccess(ok=>{state.askedNotify=true;save();if(ok)setTimeout(syncGame,500)})}catch(e){}}
 setTimeout(askNotify,6000);
+// Capture only Adsgram request status and safe error fields for mobile diagnosis.
+(function(){
+ if(window.__ceAdsgramNetProbe)return;window.__ceAdsgramNetProbe=true;window.__adsgramNetLog=[];
+ const safeSummary=value=>{
+  try{const o=typeof value==='string'?JSON.parse(value):value;if(o&&typeof o==='object'){const s={};['error','message','status','code','description','reason','detail'].forEach(k=>{if(o[k]!==undefined)s[k]=String(o[k]).slice(0,120)});return Object.keys(s).length?JSON.stringify(s):'response fields: '+Object.keys(o).slice(0,12).join(', ')}return String(value).slice(0,120)}catch(_){return String(value).slice(0,120)}
+ };
+ const record=(status,url,body)=>{if(!String(url).includes('adsgram.ai'))return;const item={status,url:String(url).split('?')[0],body:safeSummary(body)};window.__adsgramNetLog.push(item);console.warn('[Adsgram network]',item);toast('Adsgram API HTTP '+status+' · '+item.body.slice(0,125));};
+ if(window.fetch){const original=window.fetch;window.fetch=function(){const args=arguments;return original.apply(this,args).then(response=>{const url=args[0]&&args[0].url||args[0];if(String(url).includes('adsgram.ai'))response.clone().text().then(body=>record(response.status,url,body)).catch(()=>record(response.status,url,'response body unavailable'));return response},error=>{const url=args[0]&&args[0].url||args[0];if(String(url).includes('adsgram.ai'))record('FETCH_ERROR',url,error&&error.message||error);throw error;});};}
+ if(window.XMLHttpRequest){const xo=XMLHttpRequest.prototype.open,xs=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(method,url){this.__ceAdsgramUrl=url;return xo.apply(this,arguments)};XMLHttpRequest.prototype.send=function(){this.addEventListener('loadend',()=>{if(String(this.__ceAdsgramUrl).includes('adsgram.ai'))record(this.status,this.__ceAdsgramUrl,this.responseText||this.statusText||'empty response')});return xs.apply(this,arguments)};}
+})();
 // ===== Реклама за награду (Adsgram diagnostics) =====
 const ADSGRAM_BLOCK_ID='63199'; // Reward block из кабинета Adsgram
 (function(){
