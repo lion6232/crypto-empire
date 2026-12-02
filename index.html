@@ -624,8 +624,8 @@ async function requestWithdraw(){
  try{
   const r=await fetch(WITHDRAW_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,amount,wallet:walletAddr(w),feePaid:!!state.walletFeePaid})});
   const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.ok){state.ton=Math.max(0,state.ton-amount);save();$('withdrawAmount').value='';toast('Заявка #'+j.id+' отправлена. Выплата вручную после проверки')}
-  else toast(j.error==='too_often'?'Заявку можно отправлять раз в 10 минут':'Не удалось отправить заявку. Попробуй позже');
+  if(r.ok&&j.ok){state.ton=(typeof j.balance==='number')?j.balance:Math.max(0,state.ton-amount);save();$('withdrawAmount').value='';toast('Заявка #'+j.id+' отправлена. Выплата вручную после проверки')}
+  else toast(({too_often:'Заявку можно отправлять раз в 10 минут',insufficient:'Недостаточно GRAM на балансе',fee_not_paid:'Сначала оплати подключение кошелька',no_player:'Профиль ещё не синхронизирован, попробуй через минуту'})[j.error]||'Не удалось отправить заявку. Попробуй позже');
  }catch(e){toast('Нет связи с сервером. Попробуй позже')}
  withdrawBusy=false;$('withdrawBtn').disabled=false;render();
 }
@@ -759,7 +759,7 @@ async function syncGame(){
  if(syncBusy||!tgInit())return;syncBusy=true;
  try{
   const j=await api('sync',{mined:Math.floor(state.minedTotal),level:maxGpuLevel(),mining_ends:Math.max(0,...state.gpus.map(g=>g.endsAt>now()?g.endsAt:0))});
-  gameMe=j.me;inClan=!!j.clan;if(j.event&&j.event.until>now()&&(!state.event||state.event.until!==j.event.until)){state.event=j.event;save();toast(j.event.type==='gold'?'💰 Золотое время: x2 монет!':'🔋 Заряд энергии: x5 быстрее!')}updateEventBanner();
+  gameMe=j.me;inClan=!!j.clan;if(typeof j.gram==='number'){state.ton=j.gram;save()}if(j.event&&j.event.until>now()&&(!state.event||state.event.until!==j.event.until)){state.event=j.event;save();toast(j.event.type==='gold'?'💰 Золотое время: x2 монет!':'🔋 Заряд энергии: x5 быстрее!')}updateEventBanner();
   const total=Number(j.me.ref_income||0)+Number(j.me.ref_bonus||0);
   if(total>(state.refCredited||0)){const add=total-(state.refCredited||0);state.coins+=add;state.refCredited=total;save();toast('Рефералы: +'+fmt(add)+' монет')}
   renderFriends();payClaim();
