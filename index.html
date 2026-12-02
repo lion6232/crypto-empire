@@ -283,7 +283,18 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 .gpu[data-gpu-index="15"] .gpu-visual{--gpu-a:#ffe68a;--gpu-b:#b77aff;--gpu-c:#34234f}
 
 .storeitem>.btn{width:108px;min-width:108px;max-width:108px;flex:0 0 108px;box-sizing:border-box;text-align:center;justify-content:center;padding-left:6px;padding-right:6px;white-space:nowrap}.storecopy{min-width:0;overflow-wrap:anywhere}.storeicon{flex:0 0 40px}
-</style>
+/* Store dual payment controls */
+.storeitem{gap:10px;padding:14px 12px;background:linear-gradient(135deg,#192b43,#101b31);border:1px solid #28506a;border-radius:22px;min-height:104px}
+.storecopy{min-width:0;flex:1}.storecopy strong{font-size:clamp(14px,3.8vw,17px);line-height:1.25;color:#f4f8ff;overflow-wrap:anywhere}.storecopy span{font-size:12px;line-height:1.35;color:#b6c8df}
+.storeicon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#173957;border:1px solid #28718a;font-size:27px}
+.store-buy{flex:0 0 132px;min-width:0;min-height:64px;padding:8px 5px;border:1px solid #ffe29a;border-radius:17px;background:linear-gradient(135deg,#ffe69a,#f4a735);color:#171b2a;box-shadow:0 4px 0 #8e5a22,0 5px 15px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.store-buy b{font-size:14px;letter-spacing:.7px;font-weight:1000}.store-buy span{font-size:12px;font-weight:950;white-space:nowrap;color:#20243a}.store-buy span i{font-style:normal;opacity:.65;padding:0 2px}
+.store-buy.green-buy{background:linear-gradient(135deg,#66f2d0,#27b9d8);border-color:#a7fff0;box-shadow:0 4px 0 #176b79,0 5px 15px #0005}
+.store-buy.purple-buy{background:linear-gradient(135deg,#c69aff,#7354ed);border-color:#d9c3ff;color:white;box-shadow:0 4px 0 #44328e,0 5px 15px #0005}
+.buy-choice-card{border-color:#2b7890;background:linear-gradient(160deg,#172b45,#0b1428);padding:20px}.buy-choice-title{text-align:center;color:#f4f8ff;font-size:20px;margin:10px 0}
+.pay-choice{width:100%;display:flex;flex-direction:column;gap:5px;align-items:center;padding:17px 12px;border-radius:16px;margin-top:12px;border:1px solid #6b7f9d;font-size:17px;font-weight:900;cursor:pointer}.pay-choice span{font-size:12px;font-weight:650;opacity:.85}
+.stars-choice{background:linear-gradient(120deg,#ffe6a0,#f3a735);color:#202033;border-color:#ffe5a1}.gram-choice{background:linear-gradient(120deg,#5eeed2,#269ee8);color:#09213a;border-color:#a5fff1}
+@media(max-width:390px){.storeitem{gap:8px;padding:11px 9px}.storeicon{flex-basis:36px;width:36px;height:36px;font-size:23px}.store-buy{flex-basis:118px;min-height:60px}.store-buy b{font-size:12px}.store-buy span{font-size:11px}.storecopy strong{font-size:14px}.storecopy span{font-size:11px}}</style>
 </head>
 <body>
 <div class="app">
@@ -333,14 +344,14 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="caption">ПОКУПКА ЭНЕРГИИ</div>
  <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>+1 000 энергии</strong><span>Стоимость: 5 000 000 монет</span></div><button class="btn green" id="buyEnergyCoins">5 млн 🪙</button></div>
  <div class="caption">ПОПОЛНЕНИЕ МОНЕТ · GRAM</div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack05">37 ⭐</button></div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>450 млн монет</strong><span>Выгоднее на 20%</span></div><button class="btn orange" id="pack1">73 ⭐</button></div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>1 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack2">146 ⭐</button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="store-buy" data-buy-item="pack05"><b>КУПИТЬ</b><span>37 ⭐ <i>/</i> 0.5 GRAM</span></button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>450 млн монет</strong><span>Выгоднее на 20%</span></div><button class="store-buy" data-buy-item="pack1"><b>КУПИТЬ</b><span>73 ⭐ <i>/</i> 1 GRAM</span></button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>1 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="store-buy" data-buy-item="pack2"><b>КУПИТЬ</b><span>146 ⭐ <i>/</i> 2 GRAM</span></button></div>
  <div class="caption">УСИЛЕНИЯ</div>
- <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>x5 энергия · 24 часа</strong><span>Ускоренная регенерация энергии</span></div><button class="btn" id="energyBoost">22 ⭐</button></div>
- <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="btn" id="maxEnergyBoost">37 ⭐</button></div>
- <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="btn purple" id="premiumBoost">365 ⭐</button></div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">1 095 ⭐</button></div>
+ <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>x5 энергия · 24 часа</strong><span>Ускоренная регенерация энергии</span></div><button class="store-buy green-buy" data-buy-item="energyBoost"><b>КУПИТЬ</b><span>22 ⭐ <i>/</i> 0.3 GRAM</span></button></div>
+ <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="store-buy green-buy" data-buy-item="maxEnergyBoost"><b>КУПИТЬ</b><span>37 ⭐ <i>/</i> 0.5 GRAM</span></button></div>
+ <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="store-buy purple-buy" data-buy-item="premiumBoost"><b>КУПИТЬ</b><span>365 ⭐ <i>/</i> 5 GRAM</span></button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="store-buy" data-buy-item="coinPack"><b>КУПИТЬ</b><span>1 095 ⭐ <i>/</i> 15 GRAM</span></button></div>
  <div class="notice">GRAM можно получить в колесе фортуны или при открытии сундука удачи. Награда GRAM составляет от 0.5 до 10 GRAM. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
 </section>
 <section class="page" id="friends">
@@ -428,7 +439,14 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <p class="muted" style="text-align:center">Цена: 350 000 000 монет. Шансы GRAM: 0.5 — 0.01%, 1 — 0.05%, 2 — 0.04%, 5 — 0.009%, 10 — 0.0001%. Остальные награды — монеты или энергия.</p>
  <button class="btn orange" style="width:100%" id="openChest">🎁 Открыть за 350 000 000 монет</button><p id="chestResult" style="text-align:center;color:var(--gold)"></p>
  </div></div>
-<div class="toast" id="toast"></div>
+<div class="modal" id="buyChoiceModal"><div class="modalcard buy-choice-card">
+ <div class="modalhead"><h3>ВЫБЕРИ СПОСОБ ОПЛАТЫ</h3><button class="x" data-close="buyChoiceModal">×</button></div>
+ <h2 id="buyChoiceTitle" class="buy-choice-title">Покупка</h2>
+ <p class="muted" style="text-align:center">Выбери, чем оплатить покупку. Награда одинаковая.</p>
+ <button class="pay-choice stars-choice" id="buyWithStars"><strong>⭐ Telegram Stars</strong><span>Оплата через Telegram</span></button>
+ <button class="pay-choice gram-choice" id="buyWithGram"><strong>💎 GRAM</strong><span>Оплата из подключённого TON-кошелька</span></button>
+ <button class="btn dark" style="width:100%;margin-top:10px" data-close="buyChoiceModal">Отмена</button>
+ </div></div><div class="toast" id="toast"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
@@ -731,7 +749,14 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
  render();save();
 });
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
-['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>buyStars(id));});
+let selectedStoreItem='';
+document.querySelectorAll('[data-buy-item]').forEach(b=>b.addEventListener('click',()=>{
+ selectedStoreItem=b.dataset.buyItem;
+ $('buyChoiceTitle').textContent=b.closest('.storeitem')?.querySelector('.storecopy strong')?.textContent||'Покупка';
+ $('buyChoiceModal').classList.add('show');
+}));
+$('buyWithStars').addEventListener('click',()=>{const id=selectedStoreItem;$('buyChoiceModal').classList.remove('show');if(id)buyStars(id)});
+$('buyWithGram').addEventListener('click',()=>{const id=selectedStoreItem;$('buyChoiceModal').classList.remove('show');if(id)buyGram(id)});
 function tick(){let t=now();if(serverEngine){if(t>=nextEnginePoll)refreshServerGame('state').catch(e=>console.warn('server game sync',e.message));updateHeader();updateTimers();updateEventBanner();renderAdInfo();return}regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*clanMult();g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
 // ===== Кошелёк: подключение через TON Connect + единоразовый платёж =====
 const FEE_RECEIVER='UQAX72keyBmirp-zfWBQPDNVKHNqNHo0xcaY_4sVPBxDE0bx'; // адрес проекта для приёма платежей
