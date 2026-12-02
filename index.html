@@ -860,6 +860,16 @@ async function syncGame(){
  try{
   const j=await api('sync',{mined:Math.floor(state.minedTotal),level:maxGpuLevel(),mining_ends:Math.max(0,...state.gpus.map(g=>g.endsAt>now()?g.endsAt:0))});
   gameMe=j.me;inClan=!!j.clan;if(typeof j.gram==='number'){state.ton=j.gram;save()}if(j.event&&j.event.until>now()&&(!state.event||state.event.until!==j.event.until)){state.event=j.event;save();toast(j.event.type==='gold'?'💰 Золотое время: x2 монет!':'🔋 Заряд энергии: x5 быстрее!')}updateEventBanner();
+  const migrationKey='ceMigrationSnapshotV1_'+myTgId();
+  if(!localStorage.getItem(migrationKey)){
+   try{
+    const snap=JSON.parse(localStorage.getItem('cryptoEmpireSave')||'null');
+    if(snap&&typeof snap==='object'){
+     const mr=await api('migration_snapshot',{snapshot:snap,clientVersion:'legacy-v1'});
+     if(mr.ok){localStorage.setItem(migrationKey,mr.snapshot_sha256);console.info('Legacy save snapshot stored for review',mr.snapshot_sha256)}
+    }
+   }catch(migrationError){console.warn('Legacy save snapshot will retry later')}
+  }
   const total=Number(j.me.ref_income||0)+Number(j.me.ref_bonus||0);
   if(total>(state.refCredited||0)){const add=total-(state.refCredited||0);state.coins+=add;state.refCredited=total;save();toast('Рефералы: +'+fmt(add)+' монет')}
   renderFriends();payClaim();
