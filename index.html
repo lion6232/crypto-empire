@@ -326,6 +326,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
   <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>+2 000 энергии</strong><span>За просмотр рекламы</span><small id="adEnergyInfo">0/2 использовано · перерыв 15 мин</small></div><button class="btn" data-ad="energy">Смотреть</button></div>
   <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>TURBO x2 на 30 минут!</strong><span>x2 mining speed</span><small id="adTurboInfo">0/2 использовано · перерыв 30 мин</small></div><button class="btn" data-ad="turbo">Смотреть</button></div>
   <div class="reward"><div class="reward-icon">🔵</div><div class="reward-copy"><strong>Подписка на Telegram канал</strong><span>+1 000 000 монет</span><small>Единоразово · проверка подписки через бота</small></div><button class="btn" id="subscribeChannelBtn" type="button">Подписаться</button></div>
+  <div class="reward"><div class="reward-icon">🚀</div><div class="reward-copy"><strong>Переход в Telegram канал</strong><span>+1 000 000 монет</span><small id="channelVisitInfo">Раз в 4 часа · только для подписчиков</small></div><button class="btn" id="channelVisitBtn" type="button">Перейти</button></div>
   <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Ежедневный рекламный просмотр</strong><span>+250 000 монет за просмотр</span><small id="adDailyInfo">0/15 просмотров сегодня</small></div><button class="btn" data-ad="daily">Смотреть</button></div>
  </div>
  <div id="earnTasks" style="display:none">
@@ -779,6 +780,43 @@ $('subscribeChannelBtn')?.addEventListener('click',async()=>{
   else if(e.message==='channel_check_unavailable')toast('Бот не может проверить канал. Проверь, что он добавлен в канал администратором');
   else toast('Ошибка проверки подписки. Попробуй позже');
   btn.textContent='Проверить подписку';
+ }finally{btn.disabled=false}
+});
+$('channelVisitBtn')?.addEventListener('click',async()=>{
+ const btn=$('channelVisitBtn');
+ const url='https://t.me/Crypt_Emp';
+ if(btn.dataset.verify!=='1'){
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  try{
+   if(tg&&typeof tg.openTelegramLink==='function')tg.openTelegramLink(url);
+   else if(tg&&typeof tg.openLink==='function')tg.openLink(url);
+   else {const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url}
+   btn.dataset.verify='1';
+   btn.textContent='Забрать бонус';
+   toast('Перейди в канал, вернись в игру и нажми «Забрать бонус»');
+  }catch(e){console.error('Channel visit link open failed',e);toast('Не удалось открыть канал')}
+  return;
+ }
+ btn.disabled=true;btn.textContent='Проверяем…';
+ try{
+  const result=await api('channel_visit_reward');
+  if(result.awarded){
+   toast('Готово! +1 000 000 монет. Следующий бонус через 4 часа');
+   btn.textContent='Получено';
+   const info=$('channelVisitInfo');if(info)info.textContent='Следующая награда через 4 часа';
+  }else{
+   const sec=Math.max(0,Number(result.seconds_left)||0);
+   const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60);
+   toast('Следующая награда через '+h+' ч '+m+' мин');
+   btn.textContent='Перейти';
+   btn.dataset.verify='0';
+   const info=$('channelVisitInfo');if(info)info.textContent='Доступно через '+h+' ч '+m+' мин · только для подписчиков';
+  }
+ }catch(e){
+  if(e.message==='not_subscribed')toast('Бонус доступен только подписчикам канала');
+  else if(e.message==='channel_check_unavailable')toast('Не удалось проверить подписку. Попробуй позже');
+  else toast('Ошибка получения бонуса. Попробуй позже');
+  btn.textContent='Забрать бонус';
  }finally{btn.disabled=false}
 });
 let selectedStoreItem='';
