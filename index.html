@@ -672,7 +672,7 @@ async function spinWheelNow(){
   if(!chosen)return toast('Сервер вернул неизвестный приз');
   state.wheelSpins++;state.totalSpins++;
   state.ton=Number(result.gram_balance??state.ton);
-  state.coins+=chosen.coins;state.energy=Math.min(state.maxEnergy,state.energy+chosen.energy);
+  if(serverEngine && result.game_coins!=null){state.coins=Number(result.game_coins);state.energy=Number(result.energy??state.energy)}else{state.coins+=chosen.coins;state.energy=Math.min(state.maxEnergy,state.energy+chosen.energy)}
   const chosenIndex=Object.keys(prizes).indexOf(result.prize_key);
   const target=chosenIndex*45+22.5+(Math.random()-.5)*24;
   const cur=((wheelRot%360)+360)%360;
