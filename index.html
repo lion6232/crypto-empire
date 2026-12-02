@@ -494,7 +494,33 @@ state.localTaskClaims=state.localTaskClaims||structuredClone(DEFAULT.localTaskCl
 state.achievementClaims=state.achievementClaims||structuredClone(DEFAULT.achievementClaims);
 if(state.maxEnergy<3500)state.maxEnergy=3500;state.energy=Math.min(state.maxEnergy,state.energy)}catch(e){state=structuredClone(DEFAULT)}
 let lastSave=0,adBusy=false,wheelRot=0,wheelSpinning=false,tonUI=null,feeBusy=false;
-function save(){try{localStorage.setItem('cryptoEmpireSave',JSON.stringify(state));lastSave=now()}catch(e){}}
+let cloudSaveTimer=null,cloudSaveBusy=false,cloudSaveAgain=false,cloudRev=0,cloudRestoreDone=false;
+function queueCloudSave(){
+ if(!tgInit()||cloudRestoreDone===false)return;
+ if(cloudSaveBusy){cloudSaveAgain=true;return}
+ if(cloudSaveTimer)return;
+ cloudSaveTimer=setTimeout(async()=>{
+  cloudSaveTimer=null;cloudSaveBusy=true;
+  try{const r=await api('state_save',{state});cloudRev=r.rev||cloudRev}
+  catch(e){console.warn('[Crypto Empire] cloud save failed',e.message)}
+  finally{cloudSaveBusy=false;if(cloudSaveAgain){cloudSaveAgain=false;queueCloudSave()}}
+ },1800);
+}
+function save(){try{localStorage.setItem('cryptoEmpireSave',JSON.stringify(state));lastSave=now();queueCloudSave()}catch(e){}}
+async function bootCloudState(){
+ if(!window.__ceNew||!tgInit()){cloudRestoreDone=true;return}
+ try{
+  const r=await api('state_load');
+  if(r.state&&!localStorage.getItem('cryptoEmpireSave')){
+   state={...DEFAULT,...r.state};
+   state.gpus=Array.isArray(r.state.gpus)&&r.state.gpus.length===15?r.state.gpus:DEFAULT.gpus;
+   state.adRewards=r.state.adRewards||structuredClone(DEFAULT.adRewards);
+   cloudRev=Number(r.rev)||0;
+   console.info('[Crypto Empire] restored cloud save rev',cloudRev);
+  }
+ }catch(e){console.warn('[Crypto Empire] cloud restore unavailable',e.message)}
+ cloudRestoreDone=true;
+}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function dayKey(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 function regen(){let today=dayKey();if(state.adDate!==today){state.adDate=today;state.adCount=0;state.dailyAdViews=0;state.adRewards={coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}};}
@@ -988,8 +1014,7 @@ const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();if(tg.setHeaderColor)tg.setHeaderColor('#070b1b');if(tg.setBackgroundColor)tg.setBackgroundColor('#070b1b')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{tick();payClaim()}});
 window.addEventListener('pagehide',save);
-render();
-setInterval(tick,1000);
+bootCloudState().finally(()=>{render();tick();setInterval(tick,1000)});
 </script>
 <div id="ceTut"><div class="tutcard"><div class="tutico" id="tutIco"></div><h3 id="tutTitle"></h3><p id="tutText"></p><div class="tutdots" id="tutDots"></div><div class="tutbtns" id="tutBtns"><button class="btn dark" id="tutSkip"></button><button class="btn gold" id="tutNext"></button></div></div></div>
 
