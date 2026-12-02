@@ -490,7 +490,7 @@ function initTon(){
  if(!window.TON_CONNECT_UI)return;
  try{
   tonUI=new TON_CONNECT_UI.TonConnectUI({
-   manifestUrl:new URL('tonconnect-manifest.json',location.href).href,
+   manifestUrl:new URL('tonconnect-manifest-v2.json',location.href).href,
    language:(CE_LANG==='ru'?'ru':'en'),
    uiPreferences:{theme:(TON_CONNECT_UI.THEME&&TON_CONNECT_UI.THEME.DARK)||'DARK'},
    actionsConfiguration:{twaReturnUrl:'https://t.me/CryptoEmpireMiningBot/play'}
