@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0d0c19">
 <title>Crypto Empire</title>
+<script>try{window.__ceNew=!localStorage.getItem('cryptoEmpireSave')}catch(e){window.__ceNew=false}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
 <style>
 :root{--bg:#0d0c19;--panel:#141323;--panel2:#19182a;--line:#29263b;--muted:#777486;--text:#f4f1ff;--gold:#ffad19;--green:#20d879;--blue:#22b8ef;--purple:#a66aff;--red:#f34c45}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -87,6 +89,108 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .wheel-wrap{position:relative;width:min(76vw,330px);margin:30px auto 20px}
 .wheel-wrap .wheel{width:100%;height:auto;aspect-ratio:1/1;max-width:none;max-height:none;margin:0}
 .pointer{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:0;height:0;margin:0;z-index:6;font-size:0;color:transparent;text-shadow:none;border-left:16px solid transparent;border-right:16px solid transparent;border-top:36px solid #ffe58a;filter:drop-shadow(0 0 1px #5b3c11) drop-shadow(0 3px 3px #000b) drop-shadow(0 0 8px #ffca4c)}
+
+/* ===== Обучение ===== */
+#ceTut{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,10,50,.78);backdrop-filter:blur(6px)}
+#ceTut.show{display:flex}
+.tutcard{width:min(100%,420px);background:linear-gradient(180deg,#5a74ff,#3a4fd0);border:4px solid #0a1a4a;border-radius:30px;box-shadow:0 8px 0 #0a1a4a,0 22px 50px #000a;padding:26px 22px 20px;text-align:center;color:#fff;animation:tutpop .35s cubic-bezier(.2,1.4,.4,1)}
+.tutico{font-size:76px;line-height:1;margin:2px 0 8px;animation:toonbounce 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 0 #0a1a4a66)}
+.tutcard h3{margin:0 0 10px;font-size:25px;font-weight:700;text-shadow:0 3px 0 #0a1a4a}
+.tutcard p{margin:0 0 16px;font-size:16px;line-height:1.45;color:#eef2ff;min-height:96px}
+.tutdots{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.tutdots i{width:12px;height:12px;border-radius:50%;background:#0a1a4a55;border:2px solid #0a1a4a}
+.tutdots i.on{background:#ffe46b;transform:scale(1.25)}
+.tutbtns{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.tutbtns .btn{padding:14px 10px;font-size:16px}
+.tutbtns.single{grid-template-columns:1fr}
+@keyframes tutpop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes toonbounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+
+
+/* ===== МУЛЬТЯШНЫЙ СТИЛЬ ===== */
+:root{--ink:#0a1a4a;--muted:#cdd8ff;--text:#fff;--gold:#ffe46b;--green:#5dff7a;--blue:#4cc9ff;--purple:#b98cff;--red:#ff5a5a}
+html,body{font-family:'Fredoka','Baloo 2',Nunito,ui-rounded,'Trebuchet MS',system-ui,sans-serif;font-weight:500}
+body{background:#171a63}
+.app{background:
+ radial-gradient(circle at 12% 4%,#7a4dff 0,transparent 36%),
+ radial-gradient(circle at 96% 22%,#12b5f0 0,transparent 34%),
+ radial-gradient(circle at 20% 70%,#ff5aa5 0,transparent 30%),
+ linear-gradient(180deg,#2c33a8 0%,#1d2280 55%,#141862 100%)}
+.top{background:linear-gradient(180deg,#4350d6,#2f38b0);border-bottom:4px solid var(--ink);box-shadow:0 5px 0 #0a1a4a55}
+.brand{font-weight:700;letter-spacing:1.5px;color:#fff;text-shadow:0 3px 0 var(--ink),0 0 14px #ffffff55}.brand b{color:var(--gold)}
+.rank{font-weight:700;color:var(--gold);text-shadow:0 2px 0 var(--ink)}
+.stat{background:linear-gradient(180deg,#5b8cff,#3a56dc);border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);transform:none}
+.stat:before,.stat:after{display:none}
+.stat small{color:#e4ecff;font-weight:600}
+.stat strong{color:#fff;font-weight:700;text-shadow:0 2px 0 var(--ink)}
+.energybar{height:16px;border:3px solid var(--ink);background:#10166b;border-radius:20px}
+.energybar span{background:linear-gradient(180deg,#fff08a,#ffa31a);border-radius:20px}
+.energyline{color:var(--gold);font-weight:700}
+.hero{background:linear-gradient(135deg,#ff9440,#ff4f9a 55%,#8b5cff);border:4px solid var(--ink);border-radius:30px;box-shadow:0 7px 0 var(--ink)}
+.hero:before,.hero:after{opacity:.35}
+.hero h1{color:#fff;font-weight:700;text-shadow:0 4px 0 var(--ink)}
+.hero p{color:#fff;font-weight:500;text-shadow:0 2px 0 #0a1a4a99}
+.hero .eyebrow{color:#fff7b8;font-weight:700;text-shadow:0 2px 0 var(--ink)}
+.hero-art{animation:toonbounce 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 0 #0a1a4a66)}
+.sectionhead h2{color:#fff;font-weight:700;text-shadow:0 3px 0 var(--ink);letter-spacing:1px}
+.sectionhead span{color:#ffe9a8;font-weight:600}
+.caption{color:#e1e9ff;font-weight:700;text-shadow:0 2px 0 #0a1a4a99}
+.muted,small{color:#d6e0ff}
+.gpu,.reward,.storeitem,.day,.wheelbox,.notice,.modalcard{background:linear-gradient(180deg,#5873f2,#3a4fcb);border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink)}
+.gpu:before,.gpu:after,.reward:before,.storeitem:before,.day:before{opacity:.25}
+.reward-copy strong{color:#fff7a6;text-shadow:0 2px 0 var(--ink)}.reward-copy span,.reward-copy small{color:#e4ecff}
+.storecopy strong{color:#fff7a6;text-shadow:0 2px 0 var(--ink)}.storecopy span{color:#e4ecff}
+.day strong{color:#fff7a6;text-shadow:0 2px 0 var(--ink)}
+.notice{color:#fff;font-weight:500}
+.btn{border:3px solid var(--ink);border-radius:999px;background:linear-gradient(180deg,#9bff8a,#2fd652);color:#073a14;font-weight:700;box-shadow:0 5px 0 var(--ink);text-shadow:0 1px 0 #ffffff99;transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:before,.btn:after{display:none}
+.btn.gold,.btn.orange{background:linear-gradient(180deg,#fff08a,#ffa31a);color:#4a2600}
+.btn.dark{background:linear-gradient(180deg,#9db0ff,#5b70f0);color:#fff;text-shadow:0 2px 0 var(--ink)}
+.btn.purple{background:linear-gradient(180deg,#d9b3ff,#9a5cff);color:#2a0a5e}
+.btn:disabled{opacity:.55;filter:saturate(.6)}
+.tab{background:#3a4fcb;border:3px solid var(--ink);color:#e4ecff;border-radius:16px;font-weight:700;box-shadow:0 4px 0 var(--ink)}
+.tab.active{background:linear-gradient(180deg,#fff08a,#ffa31a);color:#4a2600;border-color:var(--ink)}
+.bottomnav{background:linear-gradient(180deg,#4350d6,#262d9c);border-top:4px solid var(--ink);box-shadow:0 -5px 0 #0a1a4a44}
+.navbtn{color:#d8e1ff;font-weight:700;text-shadow:0 2px 0 var(--ink)}
+.navbtn .navico{filter:drop-shadow(0 3px 0 #0a1a4a88)}
+.navbtn.active{color:var(--gold)}
+.navbtn.active .navico{animation:toonbounce 1.4s ease-in-out infinite}
+.navbtn.nav-ton{border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.modal{background:rgba(8,10,50,.78)}
+.modalcard .modalhead h3{text-shadow:0 2px 0 var(--ink)}
+.toast,#toast{border:3px solid var(--ink);border-radius:999px;font-weight:700}
+input{font-family:inherit}
+#clanName,#clanQ{border:3px solid var(--ink)!important;border-radius:16px!important;background:#16208a!important;color:#fff!important;font-weight:600}
+#clanName::placeholder,#clanQ::placeholder{color:#a9b9f5}
+/* кнопки с эмодзи чуть «подпрыгивают» */
+.btn.gold{animation:toonpulse 2.2s ease-in-out infinite}
+.btn.gold:disabled,.btn.gold:active{animation:none}
+@keyframes toonpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+
+/* ===== доводка мультяшного стиля ===== */
+.tabs .tab{background:linear-gradient(180deg,#6f86ff,#3d52d2);border:3px solid var(--ink);color:#fff;text-shadow:0 2px 0 var(--ink);box-shadow:0 4px 0 var(--ink)}
+.tabs .tab.active{background:linear-gradient(180deg,#fff08a,#ffa31a);border-color:var(--ink);color:#4a2600;text-shadow:0 1px 0 #ffffff99;box-shadow:0 4px 0 var(--ink)}
+.day{background:linear-gradient(180deg,#5873f2,#3a4fcb);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);color:#e4ecff}
+.day.done{background:linear-gradient(180deg,#59e58b,#1fae5d);border-color:var(--ink)}
+.day.today{background:linear-gradient(180deg,#fff08a,#ffa31a);border-color:var(--ink);box-shadow:0 5px 0 var(--ink);color:#4a2600}
+.day.today strong,.day.today small{color:#4a2600;text-shadow:none}
+.day small{color:#e4ecff}
+.subtle{color:#dbe5ff}
+.rate{color:#9bff8a;text-shadow:0 2px 0 var(--ink)}
+.gpu-title{text-shadow:0 2px 0 var(--ink)}
+.progress{background:#10166b;border:3px solid var(--ink);box-shadow:none;height:14px}
+.progress span{background:linear-gradient(180deg,#9bff8a,#2fd652);box-shadow:none}
+.notice{background:linear-gradient(180deg,#27c5b0,#128f98);border:3px solid var(--ink);color:#fff;text-shadow:0 1px 0 #0a1a4a99}
+.hero{overflow:hidden}
+/* ===== блок «Что даёт клан» ===== */
+.clanperks{background:linear-gradient(180deg,#ffcf4d,#ff9a2e);border:4px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:16px 14px 10px;margin:4px 0 18px;color:#3a1c00}
+.perks-title{font-size:21px;font-weight:700;color:#fff;text-shadow:0 3px 0 var(--ink);margin:0 0 10px;text-align:center}
+.perk{display:flex;align-items:center;gap:12px;background:#fff8dd;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;margin:8px 0;box-shadow:0 3px 0 var(--ink)}
+.perk-ico{font-size:30px;flex-shrink:0;width:42px;text-align:center;filter:drop-shadow(0 3px 0 #0a1a4a44)}
+.perk b{display:block;font-size:16px;font-weight:700;color:#3a1c00}
+.perk i{display:block;font-style:normal;font-size:13px;line-height:1.3;color:#6a3a10;font-weight:500}
+
 </style>
 </head>
 <body>
@@ -161,7 +265,14 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  <div class="caption">МОИ РЕФЕРАЛЫ</div><div id="refList" class="muted">Пока никого</div>
 </section>
 <section class="page" id="clan"><div class="sectionhead"><h2>КЛАН</h2><span>Командная игра</span></div>
- <div class="hero"><div class="eyebrow">YOUR CREW</div><h1>Сильнее вместе</h1><p>Создай клан или вступи в чужой. Рейтинг считается по общей добыче участников.</p><div class="hero-art">♜</div></div>
+ <div class="hero"><div class="eyebrow">YOUR CREW</div><h1>Сильнее вместе</h1><p>Создай клан или вступи в чужой. Рейтинг считается по общей добыче участников. Все участники клана получают +10% к добыче.</p><div class="hero-art">♜</div></div>
+ <div class="clanperks" id="clanPerks">
+  <div class="perks-title">🎁 Что даёт клан</div>
+  <div class="perk"><span class="perk-ico">⚡</span><div><b>+10% к добыче</b><i>Все участники клана добывают на 10% больше монет</i></div></div>
+  <div class="perk"><span class="perk-ico">🏆</span><div><b>Рейтинг кланов</b><i>Клан попадает в топ по общей добыче всех участников</i></div></div>
+  <div class="perk"><span class="perk-ico">👥</span><div><b>Команда до 50 игроков</b><i>Видишь участников клана и их вклад в добычу</i></div></div>
+  <div class="perk"><span class="perk-ico">👑</span><div><b>Свой клан</b><i>Создатель получает корону; если он выходит, клан возглавляет старейший участник</i></div></div>
+ </div>
  <div id="clanNone">
   <div class="caption">СОЗДАТЬ КЛАН</div>
   <input id="clanName" maxlength="20" placeholder="Название (3–20 символов)" style="width:100%;margin-top:8px;padding:11px 12px;border-radius:12px;border:1px solid #3a527d;background:#0a1530;color:#fff;font-size:15px">
@@ -198,6 +309,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  <div class="hero"><div class="eyebrow">CRYPTO EMPIRE PLAYER</div><h1>Твоя империя</h1><p>Следи за прогрессом, мощностью и местом в рейтинге.</p><div class="hero-art">👑</div></div>
  <div class="stats profile-stats"><div class="stat"><small>Ранг</small><strong id="profileRank">120</strong></div><div class="stat"><small>Видеокарты</small><strong id="profileGpu">1 / 15</strong></div><div class="stat"><small>GRAM</small><strong id="profileTon">0.00</strong></div></div>
  <div class="storeitem" style="margin-top:16px"><div class="storeicon">🏆</div><div class="storecopy"><strong>Турнир империй</strong><span>Соревнования и рейтинг игроков</span></div><button class="btn dark" data-open-page="tournament">Открыть</button></div>
+<button class="btn gold" style="width:100%;margin-top:16px" id="tutorialOpen">📖 Как играть</button>
 </section>
 <section class="page" id="tournament"><div class="sectionhead"><h2>ТУРНИР</h2><span>Рейтинг империй</span></div><div class="hero"><div class="eyebrow">TOP EMPIRES</div><h1>Докажи силу своей фермы</h1><p>Турнирная таблица и призовой фонд будут работать после подключения серверного рейтинга.</p><div class="hero-art">🏆</div></div></section>
 </main>
@@ -233,6 +345,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 <script>
 /* ===== i18n: ru / en / uk ===== */
 var CE_I18N={"Монеты":["Coins","Монети"],"Энергия":["Energy","Енергія"],"ЭНЕРГИЯ":["ENERGY","ЕНЕРГІЯ"],"Твоя ферма работает на тебя":["Your farm works for you","Твоя ферма працює на тебе"],"Развивай GPU-мощность, добывай монеты и открывай новые уровни.":["Grow your GPU power, mine coins and unlock new levels.","Розвивай потужність GPU, видобувай монети та відкривай нові рівні."],"МОЩНОСТЬ МАЙНИНГА":["MINING POWER","ПОТУЖНІСТЬ МАЙНІНГУ"],"ЗАРАБОТОК":["EARNINGS","ЗАРОБІТОК"],"Бонусы и задания":["Bonuses & tasks","Бонуси та завдання"],"Бонусы":["Bonuses","Бонуси"],"Дневные задания":["Daily tasks","Щоденні завдання"],"Достижения":["Achievements","Досягнення"],"ЕЖЕДНЕВНЫЙ БОНУС":["DAILY BONUS","ЩОДЕННИЙ БОНУС"],"🎁 Получить бонус":["🎁 Claim bonus","🎁 Отримати бонус"],"РЕКЛАМА — ОСОБЫЕ БОНУСЫ ·":["ADS — SPECIAL BONUSES ·","РЕКЛАМА — ОСОБЛИВІ БОНУСИ ·"],"+3 000 000 монет":["+3,000,000 coins","+3 000 000 монет"],"За просмотр рекламы":["For watching an ad","За перегляд реклами"],"Смотреть":["Watch","Дивитися"],"+2 000 энергии":["+2,000 energy","+2 000 енергії"],"TURBO x2 на 30 минут!":["TURBO x2 for 30 minutes!","TURBO x2 на 30 хвилин!"],"Подписка на Telegram канал":["Subscribe to Telegram channel","Підписка на Telegram-канал"],"+1 000 000 монет":["+1,000,000 coins","+1 000 000 монет"],"Единоразово · проверка подписки через бота":["One-time · subscription checked by the bot","Одноразово · перевірка підписки через бота"],"Получить":["Claim","Отримати"],"Ежедневный рекламный просмотр":["Daily ad view","Щоденний перегляд реклами"],"+250 000 монет за просмотр":["+250,000 coins per view","+250 000 монет за перегляд"],"ЕЖЕДНЕВНЫЕ ЗАДАНИЯ":["DAILY TASKS","ЩОДЕННІ ЗАВДАННЯ"],"ДОСТИЖЕНИЯ ИМПЕРИИ":["EMPIRE ACHIEVEMENTS","ДОСЯГНЕННЯ ІМПЕРІЇ"],"МАГАЗИН":["SHOP","МАГАЗИН"],"Усиления и сундуки":["Boosts & chests","Підсилення та скрині"],"СУНДУКИ — ЕДИНСТВЕННЫЙ ИСТОЧНИК GRAM":["CHESTS — THE ONLY SOURCE OF GRAM","СКРИНІ — ЄДИНЕ ДЖЕРЕЛО GRAM"],"Базовый сундук":["Basic chest","Базова скриня"],"Монеты · энергия · шанс получить 0.5–10 GRAM":["Coins · energy · a chance to get 0.5–10 GRAM","Монети · енергія · шанс отримати 0.5–10 GRAM"],"350 млн":["350M","350 млн"],"ПОКУПКА ЭНЕРГИИ":["BUY ENERGY","КУПІВЛЯ ЕНЕРГІЇ"],"+1 000 энергии":["+1,000 energy","+1 000 енергії"],"Стоимость: 5 000 000 монет":["Cost: 5,000,000 coins","Вартість: 5 000 000 монет"],"5 млн 🪙":["5M 🪙","5 млн 🪙"],"ПОПОЛНЕНИЕ МОНЕТ · GRAM":["COIN TOP-UP · GRAM","ПОПОВНЕННЯ МОНЕТ · GRAM"],"200 млн монет":["200M coins","200 млн монет"],"450 млн монет":["450M coins","450 млн монет"],"1 млрд монет":["1B coins","1 млрд монет"],"10 млрд монет":["10B coins","10 млрд монет"],"Мгновенное пополнение":["Instant top-up","Миттєве поповнення"],"Выгоднее на 20%":["20% better value","Вигідніше на 20%"],"УСИЛЕНИЯ":["BOOSTS","ПІДСИЛЕННЯ"],"x5 энергия · 24 часа":["x5 energy · 24 hours","x5 енергія · 24 години"],"Ускоренная регенерация энергии":["Faster energy regeneration","Прискорене відновлення енергії"],"+500 макс. энергия":["+500 max energy","+500 макс. енергії"],"Навсегда":["Permanent","Назавжди"],"Премиум 30 дней":["Premium 30 days","Преміум 30 днів"],"x1.5 добыча + x3 энергия":["x1.5 mining + x3 energy","x1.5 видобуток + x3 енергія"],"⭐ МАГАЗИН ЗВЁЗД":["⭐ STARS SHOP","⭐ МАГАЗИН ЗІРОК"],"Оплата через Telegram Stars":["Pay with Telegram Stars","Оплата через Telegram Stars"],"ДРУЗЬЯ":["FRIENDS","ДРУЗІ"],"Приглашай команду":["Invite your team","Запрошуй команду"],"Строй империю вместе":["Build an empire together","Будуй імперію разом"],"Приглашай друзей и следи за ростом своей команды.":["Invite friends and watch your team grow.","Запрошуй друзів і стеж за зростанням своєї команди."],"Реферальная программа":["Referral program","Реферальна програма"],"10% от добычи друзей + 3 000 000 монет, когда друг прокачает GPU до 5 уровня":["10% of friends' mining + 3,000,000 coins when a friend upgrades a GPU to level 5","10% від видобутку друзів + 3 000 000 монет, коли друг прокачає GPU до 5 рівня"],"Загрузка…":["Loading…","Завантаження…"],"Приглашено":["Invited","Запрошено"],"Дошли до 5 ур.":["Reached lvl 5","Дійшли до 5 рів."],"Заработано с друзей":["Earned from friends","Зароблено з друзів"],"Пригласить друга":["Invite a friend","Запросити друга"],"Копировать ссылку":["Copy link","Копіювати посилання"],"МОИ РЕФЕРАЛЫ":["MY REFERRALS","МОЇ РЕФЕРАЛИ"],"Пока никого":["No one yet","Поки нікого"],"КЛАН":["CLAN","КЛАН"],"Командная игра":["Team play","Командна гра"],"Сильнее вместе":["Stronger together","Сильніші разом"],"Создай клан или вступи в чужой. Рейтинг считается по общей добыче участников.":["Create a clan or join another. Ranking is based on total member mining.","Створи клан або вступи до чужого. Рейтинг рахується за загальним видобутком учасників."],"СОЗДАТЬ КЛАН":["CREATE A CLAN","СТВОРИТИ КЛАН"],"Создать клан":["Create clan","Створити клан"],"ТОП И ПОИСК КЛАНОВ":["TOP & CLAN SEARCH","ТОП І ПОШУК КЛАНІВ"],"Найти":["Search","Знайти"],"УЧАСТНИКИ":["MEMBERS","УЧАСНИКИ"],"Покинуть клан":["Leave clan","Покинути клан"],"GRAM КОШЕЛЁК":["GRAM WALLET","GRAM ГАМАНЕЦЬ"],"Подключение и баланс":["Connection & balance","Підключення та баланс"],"Подключи кошелёк":["Connect your wallet","Підключи гаманець"],"Через TON Connect · единоразовый платёж 0.1 GRAM":["Via TON Connect · one-time payment of 0.1 GRAM","Через TON Connect · одноразовий платіж 0.1 GRAM"],"Подключить кошелёк":["Connect wallet","Підключити гаманець"],"Оплатить 0.1 GRAM":["Pay 0.1 GRAM","Сплатити 0.1 GRAM"],"Отключить кошелёк":["Disconnect wallet","Відключити гаманець"],"Кошелёк не подключён":["Wallet not connected","Гаманець не підключено"],"Игровые монеты":["Game coins","Ігрові монети"],"GRAM из сундуков":["GRAM from chests","GRAM зі скринь"],"ВЫВОД GRAM":["WITHDRAW GRAM","ВИВІД GRAM"],"Заявка на вывод":["Withdrawal request","Заявка на вивід"],"Минимум 1 GRAM · нужен активированный кошелёк · выплата вручную":["Minimum 1 GRAM · activated wallet required · manual payout","Мінімум 1 GRAM · потрібен активований гаманець · виплата вручну"],"Вывести":["Withdraw","Вивести"],"ЛИЧНЫЙ КАБИНЕТ":["PERSONAL ACCOUNT","ОСОБИСТИЙ КАБІНЕТ"],"Твой аккаунт":["Your account","Твій акаунт"],"Твоя империя":["Your empire","Твоя імперія"],"Следи за прогрессом, мощностью и местом в рейтинге.":["Track your progress, power and rank.","Стеж за прогресом, потужністю та місцем у рейтингу."],"Ранг":["Rank","Ранг"],"Видеокарты":["Graphics cards","Відеокарти"],"Турнир империй":["Empire tournament","Турнір імперій"],"Соревнования и рейтинг игроков":["Competitions and player ranking","Змагання та рейтинг гравців"],"Открыть":["Open","Відкрити"],"ТУРНИР":["TOURNAMENT","ТУРНІР"],"Рейтинг империй":["Empire ranking","Рейтинг імперій"],"Докажи силу своей фермы":["Prove the strength of your farm","Доведи силу своєї ферми"],"ФЕРМА":["FARM","ФЕРМА"],"НАГРАДЫ":["REWARDS","НАГОРОДИ"],"ПРОФИЛЬ":["PROFILE","ПРОФІЛЬ"],"🎡 КОЛЕСО ФОРТУНЫ":["🎡 WHEEL OF FORTUNE","🎡 КОЛЕСО ФОРТУНИ"],"Мимо":["Miss","Повз"],"Закрыть":["Close","Закрити"],"Бесплатный прокрут: доступен":["Free spin: available","Безкоштовне обертання: доступне"],"🎡 Бесплатно крутить":["🎡 Spin for free","🎡 Крутити безкоштовно"],"📺 Посмотреть 2 рекламы для второго прокрута":["📺 Watch 2 ads for a second spin","📺 Переглянути 2 реклами для другого обертання"],"🎁 СУНДУК":["🎁 CHEST","🎁 СКРИНЯ"],"Награда империи":["Empire reward","Нагорода імперії"],"Оплата ещё не подключена":["Payment not connected yet","Оплату ще не підключено"]};
+Object.assign(CE_I18N,{"🎁 Что даёт клан": ["🎁 What a clan gives", "🎁 Що дає клан"], "+10% к добыче": ["+10% mining", "+10% до видобутку"], "Все участники клана добывают на 10% больше монет": ["All clan members mine 10% more coins", "Усі учасники клану видобувають на 10% більше монет"], "Рейтинг кланов": ["Clan ranking", "Рейтинг кланів"], "Клан попадает в топ по общей добыче всех участников": ["Your clan climbs the top by total member mining", "Клан потрапляє в топ за загальним видобутком усіх учасників"], "Команда до 50 игроков": ["Team of up to 50 players", "Команда до 50 гравців"], "Видишь участников клана и их вклад в добычу": ["See clan members and their mining contribution", "Бачиш учасників клану та їхній внесок у видобуток"], "Свой клан": ["Your own clan", "Власний клан"], "Создатель получает корону; если он выходит, клан возглавляет старейший участник": ["The creator gets the crown; if they leave, the oldest member takes over", "Засновник отримує корону; якщо він виходить, клан очолює найстаріший учасник"], "ТОП КЛАНОВ": ["TOP CLANS", "ТОП КЛАНІВ"], "Кланов пока нет. Создай первый!": ["No clans yet. Create the first one!", "Кланів поки немає. Створи перший!"], "Повторить": ["Retry", "Повторити"], "📖 Как играть": ["📖 How to play", "📖 Як грати"], "Все участники клана получают +10% к добыче.": ["All clan members get +10% mining.", "Усі учасники клану отримують +10% до видобутку."]});
 var CE_FRAG=[[/ использовано/g,' used',' використано'],[/перерыв/g,'cooldown','перерва'],[/повтор через/g,'repeat in','повтор через'],[/ мин(?![а-яё])/g,' min',' хв'],[/доступно(?![а-яё])/g,'available','доступно'],[/ просмотров сегодня/g,' views today',' переглядів сьогодні'],[/Осталось/g,'Left','Залишилось'],[/Просмотрено/g,'Watched','Переглянуто']];
 var CE_LANG='ru';try{CE_LANG=localStorage.getItem('ceLang')||'ru'}catch(e){}
 function tr(s){
@@ -298,7 +411,7 @@ function regen(){let today=dayKey();if(state.adDate!==today){state.adDate=today;
 if(state.dailyTasksDate!==today){state.dailyTasksDate=today;state.dailyTaskClaims={ads5:false,ads15:false,mining:false};state.dailyMiningStarts=0;}
 if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheelAdViews=0;}
 let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(state.maxEnergy/86400000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
-function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1):0),0)}
+function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1)*clanMult():0),0)}
 function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=state.rank;if($('profileGpu'))$('profileGpu').textContent=state.gpus.filter(g=>g.level>0).length+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2)}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=50}
 function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
@@ -451,7 +564,7 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
 ['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>buyGram(id));});
 if($('starsCoins'))$('starsCoins').addEventListener('click',()=>buyStars('stars_coins200'));
-function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1);g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
+function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*clanMult();g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
 // ===== Кошелёк: подключение через TON Connect + единоразовый платёж =====
 const FEE_RECEIVER='UQAX72keyBmirp-zfWBQPDNVKHNqNHo0xcaY_4sVPBxDE0bx'; // адрес проекта для приёма платежей
 const FEE_AMOUNT_NANO='100000000'; // 0.1 (в минимальных единицах, 1e-9)
@@ -649,7 +762,7 @@ async function syncGame(){
  if(syncBusy||!tgInit())return;syncBusy=true;
  try{
   const j=await api('sync',{mined:Math.floor(state.minedTotal),level:maxGpuLevel(),mining_ends:Math.max(0,...state.gpus.map(g=>g.endsAt>now()?g.endsAt:0))});
-  gameMe=j.me;if(j.event&&j.event.until>now()&&(!state.event||state.event.until!==j.event.until)){state.event=j.event;save();toast(j.event.type==='gold'?'💰 Золотое время: x2 монет!':'🔋 Заряд энергии: x5 быстрее!')}updateEventBanner();
+  gameMe=j.me;inClan=!!j.clan;if(j.event&&j.event.until>now()&&(!state.event||state.event.until!==j.event.until)){state.event=j.event;save();toast(j.event.type==='gold'?'💰 Золотое время: x2 монет!':'🔋 Заряд энергии: x5 быстрее!')}updateEventBanner();
   const total=Number(j.me.ref_income||0)+Number(j.me.ref_bonus||0);
   if(total>(state.refCredited||0)){const add=total-(state.refCredited||0);state.coins+=add;state.refCredited=total;save();toast('Рефералы: +'+fmt(add)+' монет')}
   renderFriends();payClaim();
@@ -663,7 +776,7 @@ async function loadReferrals(){
  }catch(e){}
 }
 function clanRows(list,canJoin){
- return list&&list.length?list.map((c,i)=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong>'+(i+1)+'. 🛡️ '+esc(c.name)+'</strong><br><span class="muted">'+(Number(c.members)||0)+' уч. · добыча '+fmt(Number(c.total)||0)+'</span></div>'+(canJoin?'<button class="btn gold" data-join="'+c.id+'" style="padding:9px 14px">Вступить</button>':'')+'</div>').join(''):'Кланов пока нет. Создай первый!';
+ return list&&list.length?list.map((c,i)=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong style="color:#fff;font-size:16px">'+(i+1)+'. 🛡️ '+esc(c.name)+'</strong><br><span style="color:#cfe0ff">'+(Number(c.members)||0)+' уч. · добыча '+fmt(Number(c.total)||0)+'</span></div>'+(canJoin?'<button class="btn gold" data-join="'+c.id+'" style="padding:9px 14px">Вступить</button>':'')+'</div>').join(''):'Кланов пока нет. Создай первый!';
 }
 function clanFail(e){
  return '<span style="color:#ff9b9b">⚠ Кланы не загрузились ('+esc(e.code||e.message||'?')+')</span><br><button class="btn dark" data-retry="1" style="margin-top:8px;padding:9px 14px">Повторить</button>';
@@ -680,11 +793,13 @@ async function loadClan(){
  try{clan=(await api('clan_info')).clan}
  catch(e){if(e.message!=='no_player')toast(ERR[e.message]||'Не удалось загрузить твой клан')}
  if(!clan){
+  inClan=false;
   $('clanNone').style.display='';$('clanMine').style.display='none';
   loadTopClans('clanList',true);
  }else{
+  inClan=true;
   $('clanNone').style.display='none';$('clanMine').style.display='';
-  $('clanTitle').textContent='🛡️ '+clan.name+' · '+clan.members.length+' уч.';
+  $('clanTitle').textContent='🛡️ '+clan.name+' · '+clan.members.length+' уч. · +10% к добыче';
   $('clanTotals').textContent='Общая добыча: '+fmt(Number(clan.total)||0);
   $('clanMembers').innerHTML=clan.members.map((p,i)=>'<div class="storeitem" style="padding:10px;margin:5px 0"><div style="flex:1"><strong>'+(i+1)+'. '+esc(p.name)+(p.owner?' 👑':'')+(p.me?' (ты)':'')+'</strong></div><span class="muted">'+fmt(Number(p.mined)||0)+'</span></div>').join('');
   loadTopClans('clanTop',false);
@@ -700,7 +815,7 @@ $('invite').addEventListener('click',()=>{
 });
 $('copyRef').addEventListener('click',()=>{const l=refLink();if(navigator.clipboard)navigator.clipboard.writeText(l).then(()=>toast('Ссылка скопирована'),()=>toast(l));else toast(l)});
 $('clanCreate').addEventListener('click',async()=>{
- try{await syncGame();await api('clan_create',{name:$('clanName').value});toast('Клан создан');$('clanName').value='';loadClan()}catch(e){apiErr(e)}
+ try{await syncGame();await api('clan_create',{name:$('clanName').value});inClan=true;toast('Клан создан · +10% к добыче');$('clanName').value='';loadClan()}catch(e){apiErr(e)}
 });
 $('clanFind').addEventListener('click',async()=>{
  try{const t=await api('clan_search',{q:$('clanQ').value});$('clanList').innerHTML=clanRows(t.clans,true)}catch(e){$('clanList').innerHTML=clanFail(e)}
@@ -708,11 +823,11 @@ $('clanFind').addEventListener('click',async()=>{
 document.addEventListener('click',e=>{if(e.target.closest('[data-retry]'))loadClan()});
 $('clanList').addEventListener('click',async e=>{
  const b=e.target.closest('[data-join]');if(!b)return;
- try{await syncGame();await api('clan_join',{clan_id:+b.dataset.join});toast('Ты в клане!');loadClan()}catch(err){apiErr(err)}
+ try{await syncGame();await api('clan_join',{clan_id:+b.dataset.join});inClan=true;toast('Ты в клане! +10% к добыче');loadClan()}catch(err){apiErr(err)}
 });
 $('clanLeave').addEventListener('click',async()=>{
  if(!confirm('Покинуть клан?'))return;
- try{await api('clan_leave');toast('Ты покинул клан');loadClan()}catch(e){apiErr(e)}
+ try{await api('clan_leave');inClan=false;toast('Ты покинул клан');loadClan()}catch(e){apiErr(e)}
 });
 document.querySelector('[data-page="friends"]').addEventListener('click',()=>{renderFriends();syncGame().then(loadReferrals)});
 document.querySelector('[data-page="clan"]').addEventListener('click',loadClan);
@@ -721,6 +836,8 @@ setInterval(()=>{if(!document.hidden)syncGame()},120000);
 setTimeout(syncGame,1500);
 setTimeout(payClaim,2500);
 function premOn(){return (state.premiumUntil||0)>now()}
+let inClan=false;
+function clanMult(){return inClan?1.1:1}
 function evOn(t){return !!(state.event&&state.event.type===t&&state.event.until>now())}
 function updateEventBanner(){const b=$('eventBanner');if(!b)return;const e=state.event;
  if(e&&e.until>now()){b.style.display='';$('eventIcon').textContent=e.type==='gold'?'💰':'🔋';$('eventTitle').textContent=e.type==='gold'?'Золотое время: x2 монет за всё':'Заряд энергии: x5 быстрее';$('eventLeft').textContent='Осталось '+Math.ceil((e.until-now())/60000)+' мин'}else b.style.display='none'}
@@ -747,5 +864,63 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else
 window.addEventListener('pagehide',save);
 render();
 setInterval(tick,1000);
+</script>
+<div id="ceTut"><div class="tutcard"><div class="tutico" id="tutIco"></div><h3 id="tutTitle"></h3><p id="tutText"></p><div class="tutdots" id="tutDots"></div><div class="tutbtns" id="tutBtns"><button class="btn dark" id="tutSkip"></button><button class="btn gold" id="tutNext"></button></div></div></div>
+
+<script>
+/* ===== Обучение при первом запуске ===== */
+(function(){
+ var KEY='ceTutorialDone';
+ var TXT={
+  ru:{skip:'Пропустить',next:'Далее ▶',go:'🚀 Начать игру!',steps:[
+   ['👋','Добро пожаловать!','Ты строишь майнинг-империю: видеокарты добывают монеты, а ты их прокачиваешь и становишься богаче.'],
+   ['⚒','Ферма','Нажми «▶ СТАРТ · 2 ЧАСА» — видеокарта работает 2 часа, монеты капают прямо в реальном времени. Закончилась сессия — запусти новую.'],
+   ['⚡','Энергия и улучшения','Кнопка «Улучшить» тратит энергию и повышает уровень GPU, а значит и добычу. Энергия восстанавливается со временем. Следующая GPU открывается, когда предыдущая достигнет 50 уровня.'],
+   ['🎁','Награды и магазин','Забирай ежедневный бонус, выполняй задания и крути колесо фортуны 🎡. В магазине есть усиления и сундуки — сундуки единственный источник GRAM.'],
+   ['🛡️','Друзья и клан','Приглашай друзей: 10% от их добычи твои, плюс 3 000 000 монет, когда друг прокачает GPU до 5 уровня. А в клане все получают +10% к добыче!']
+  ]},
+  en:{skip:'Skip',next:'Next ▶',go:'🚀 Start playing!',steps:[
+   ['👋','Welcome!','You are building a mining empire: graphics cards mine coins, and you upgrade them to get richer.'],
+   ['⚒','The farm','Tap “▶ START · 2 HOURS” — the card works for 2 hours and coins drip in real time. When the session ends, start a new one.'],
+   ['⚡','Energy and upgrades','“Upgrade” spends energy and raises the GPU level, which raises mining. Energy recovers over time. The next GPU unlocks when the previous one reaches level 50.'],
+   ['🎁','Rewards and shop','Claim the daily bonus, complete tasks and spin the wheel of fortune 🎡. The shop has boosts and chests — chests are the only source of GRAM.'],
+   ['🛡️','Friends and clan','Invite friends: you get 10% of their mining plus 3,000,000 coins when a friend upgrades a GPU to level 5. And in a clan everyone gets +10% mining!']
+  ]},
+  uk:{skip:'Пропустити',next:'Далі ▶',go:'🚀 Почати гру!',steps:[
+   ['👋','Ласкаво просимо!','Ти будуєш майнінг-імперію: відеокарти видобувають монети, а ти їх прокачуєш і стаєш багатшим.'],
+   ['⚒','Ферма','Натисни «▶ СТАРТ · 2 ГОДИНИ» — відеокарта працює 2 години, монети капають у реальному часі. Сесія закінчилась — запусти нову.'],
+   ['⚡','Енергія та покращення','Кнопка «Покращити» витрачає енергію і підвищує рівень GPU, а отже й видобуток. Енергія відновлюється з часом. Наступна GPU відкривається, коли попередня досягне 50 рівня.'],
+   ['🎁','Нагороди та магазин','Забирай щоденний бонус, виконуй завдання та крути колесо фортуни 🎡. У магазині є підсилення та скрині — скрині єдине джерело GRAM.'],
+   ['🛡️','Друзі та клан','Запрошуй друзів: 10% від їхнього видобутку твої, плюс 3 000 000 монет, коли друг прокачає GPU до 5 рівня. А в клані всі отримують +10% до видобутку!']
+  ]}
+ };
+ var i=0,box;
+ function T(){return TXT[(typeof CE_LANG!=='undefined'&&TXT[CE_LANG])?CE_LANG:'ru']}
+ function draw(){
+  var t=T(),s=t.steps[i],last=i===t.steps.length-1;
+  document.getElementById('tutIco').textContent=s[0];
+  document.getElementById('tutTitle').textContent=s[1];
+  document.getElementById('tutText').textContent=s[2];
+  document.getElementById('tutDots').innerHTML=t.steps.map(function(_,k){return '<i class="'+(k===i?'on':'')+'"></i>'}).join('');
+  var sk=document.getElementById('tutSkip'),nx=document.getElementById('tutNext');
+  sk.textContent=t.skip;nx.textContent=last?t.go:t.next;
+  sk.style.display=last?'none':'';
+  document.getElementById('tutBtns').className='tutbtns'+(last?' single':'');
+ }
+ function close(){box.classList.remove('show');try{localStorage.setItem(KEY,'1')}catch(e){}}
+ function open(){box=box||document.getElementById('ceTut');if(!box)return;i=0;draw();box.classList.add('show')}
+ function init(){
+  var nx=document.getElementById('tutNext'),sk=document.getElementById('tutSkip');
+  if(!nx)return;
+  nx.addEventListener('click',function(){if(i>=T().steps.length-1)close();else{i++;draw()}});
+  sk.addEventListener('click',close);
+  var b=document.getElementById('tutorialOpen');if(b)b.addEventListener('click',open);
+  var done=false;try{done=!!localStorage.getItem(KEY)}catch(e){}
+  if(!done&&window.__ceNew){
+   var w=setInterval(function(){if(!document.getElementById('ceLangBox')){clearInterval(w);setTimeout(open,600)}},400);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script>
 </body></html>
