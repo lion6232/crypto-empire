@@ -333,14 +333,14 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="caption">ПОКУПКА ЭНЕРГИИ</div>
  <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>+1 000 энергии</strong><span>Стоимость: 5 000 000 монет</span></div><button class="btn green" id="buyEnergyCoins">5 млн 🪙</button></div>
  <div class="caption">ПОПОЛНЕНИЕ МОНЕТ · GRAM</div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack05">0.5 GRAM</button></div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>450 млн монет</strong><span>Выгоднее на 20%</span></div><button class="btn orange" id="pack1">1 GRAM</button></div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>1 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack2">2 GRAM</button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack05">37 ⭐</button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>450 млн монет</strong><span>Выгоднее на 20%</span></div><button class="btn orange" id="pack1">73 ⭐</button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>1 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="pack2">146 ⭐</button></div>
  <div class="caption">УСИЛЕНИЯ</div>
- <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>x5 энергия · 24 часа</strong><span>Ускоренная регенерация энергии</span></div><button class="btn" id="energyBoost">0.3 GRAM</button></div>
- <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="btn" id="maxEnergyBoost">0.5 GRAM</button></div>
- <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="btn purple" id="premiumBoost">5 GRAM</button></div>
- <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">15 GRAM</button></div>
+ <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>x5 энергия · 24 часа</strong><span>Ускоренная регенерация энергии</span></div><button class="btn" id="energyBoost">22 ⭐</button></div>
+ <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="btn" id="maxEnergyBoost">37 ⭐</button></div>
+ <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="btn purple" id="premiumBoost">365 ⭐</button></div>
+ <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">1 095 ⭐</button></div>
  <div class="notice">GRAM можно получить в колесе фортуны или при открытии сундука удачи. Награда GRAM составляет от 0.5 до 10 GRAM. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
 </section>
 <section class="page" id="friends">
@@ -731,7 +731,7 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
  render();save();
 });
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
-['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>buyGram(id));});
+['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>buyStars(id));});
 function tick(){let t=now();if(serverEngine){if(t>=nextEnginePoll)refreshServerGame('state').catch(e=>console.warn('server game sync',e.message));updateHeader();updateTimers();updateEventBanner();renderAdInfo();return}regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*clanMult();g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
 // ===== Кошелёк: подключение через TON Connect + единоразовый платёж =====
 const FEE_RECEIVER='UQAX72keyBmirp-zfWBQPDNVKHNqNHo0xcaY_4sVPBxDE0bx'; // адрес проекта для приёма платежей
