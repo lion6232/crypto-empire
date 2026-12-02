@@ -260,6 +260,28 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 .wallet-connect-card,.clanperks{padding:16px!important}.wallet-orb{filter:drop-shadow(0 0 18px #55dff0)}.wallet-status{color:#8be9dc!important}.toast{background:#17364a!important;border:1px solid #63f5df88!important;color:#eaffff!important;box-shadow:0 0 25px #2be8d955}.refcode,.codebox{background:#0a1c30!important;border:1px dashed #55dfd8!important;color:#aafff0}
 @media(max-width:390px){.stats{gap:6px}.stat{padding:10px 8px}.stat strong{font-size:17px}.gpu-body{grid-template-columns:86px 1fr;gap:9px}.gpu-visual{height:82px!important}.gpu-visual .fan{width:29px!important;height:29px!important}.navbtn{font-size:9px}}
 @media(prefers-reduced-motion:no-preference){.hero{animation:ceGlow 7s ease-in-out infinite alternate}@keyframes ceGlow{to{box-shadow:inset 0 1px #ffffff20,0 12px 32px #020817aa,0 0 34px #26e6d32b}}}
+
+/* 15 уникальных премиальных дизайнов видеокарт */
+.gpu[data-gpu-index] .gpu-visual{--gpu-a:#39f5d0;--gpu-b:#2388ff;--gpu-c:#14264b;border-color:var(--gpu-a)!important;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--gpu-a) 28%,transparent),transparent 45%),linear-gradient(145deg,var(--gpu-c),#091326 72%)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--gpu-a) 40%,transparent),0 7px 0 #050b19,0 0 22px color-mix(in srgb,var(--gpu-a) 24%,transparent),inset 0 2px 10px #ffffff25!important}
+.gpu[data-gpu-index] .gpu-visual:after{border-color:var(--gpu-a)!important;box-shadow:inset 0 0 12px color-mix(in srgb,var(--gpu-a) 22%,transparent),0 0 10px color-mix(in srgb,var(--gpu-a) 20%,transparent)}
+.gpu[data-gpu-index] .gpu-visual .fan{border-color:var(--gpu-a)!important;background:radial-gradient(circle,var(--gpu-a) 0 8%,#10223c 20% 48%,var(--gpu-b) 52% 58%,#071326 62%)!important;box-shadow:0 0 13px var(--gpu-a),inset 0 0 9px #000!important}
+.gpu[data-gpu-index] .gpu-visual .chip{background:linear-gradient(145deg,var(--gpu-a),var(--gpu-b))!important;color:#061326!important;border-color:#ffffffaa!important}
+.gpu[data-gpu-index="1"] .gpu-visual{--gpu-a:#42ffe0;--gpu-b:#168bff;--gpu-c:#123d55}
+.gpu[data-gpu-index="2"] .gpu-visual{--gpu-a:#ffb84d;--gpu-b:#ff5c35;--gpu-c:#49241f}
+.gpu[data-gpu-index="3"] .gpu-visual{--gpu-a:#c48bff;--gpu-b:#713cff;--gpu-c:#2d2057}
+.gpu[data-gpu-index="4"] .gpu-visual{--gpu-a:#ff5d9e;--gpu-b:#ff315d;--gpu-c:#4a193d}
+.gpu[data-gpu-index="5"] .gpu-visual{--gpu-a:#ffe36a;--gpu-b:#e68b24;--gpu-c:#49351b}
+.gpu[data-gpu-index="6"] .gpu-visual{--gpu-a:#6ce7ff;--gpu-b:#3976ff;--gpu-c:#142d59}
+.gpu[data-gpu-index="7"] .gpu-visual{--gpu-a:#a5ff62;--gpu-b:#21c879;--gpu-c:#163e32}
+.gpu[data-gpu-index="8"] .gpu-visual{--gpu-a:#ff9d55;--gpu-b:#e64b35;--gpu-c:#48251d}
+.gpu[data-gpu-index="9"] .gpu-visual{--gpu-a:#b3a0ff;--gpu-b:#6b59ff;--gpu-c:#292653}
+.gpu[data-gpu-index="10"] .gpu-visual{--gpu-a:#55f5ff;--gpu-b:#00a6c9;--gpu-c:#123c50}
+.gpu[data-gpu-index="11"] .gpu-visual{--gpu-a:#ff79e1;--gpu-b:#a83cff;--gpu-c:#3c1e56}
+.gpu[data-gpu-index="12"] .gpu-visual{--gpu-a:#8dffbd;--gpu-b:#22b78c;--gpu-c:#143e3a}
+.gpu[data-gpu-index="13"] .gpu-visual{--gpu-a:#ff6b75;--gpu-b:#a51d50;--gpu-c:#431a35}
+.gpu[data-gpu-index="14"] .gpu-visual{--gpu-a:#d2e2ff;--gpu-b:#7198d9;--gpu-c:#263b5e}
+.gpu[data-gpu-index="15"] .gpu-visual{--gpu-a:#ffe68a;--gpu-b:#b77aff;--gpu-c:#34234f}
+
 </style>
 </head>
 <body>
@@ -481,12 +503,12 @@ let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEn
 function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1)*clanMult():0),0)}
 function empireRank(){const opened=state.gpus.filter(g=>g.level>0).length;const steps=[1,2,4,6,8,10,12,13,14,15];const names=['НОВИЧОК','СТАЖЁР','МАЙНЕР','ОПЕРАТОР','ИНЖЕНЕР','ТЕХНИК','АРХИТЕКТОР','ДИРЕКТОР','МАГНАТ','ИМПЕРАТОР'];let rank=1;for(let i=0;i<steps.length;i++)if(opened>=steps[i])rank=i+1;return {rank,name:names[rank-1],opened,next:steps[rank]||15,progress:rank===10?100:Math.min(100,opened/(steps[rank]||15)*100)}}
 function updateHeader(){regen();const er=empireRank();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=Math.floor(state.energy)+'/'+state.maxEnergy;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent='★ '+er.name+' · '+er.rank+'/10';$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=er.opened+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=er.name+' · '+er.rank+'/10';if($('profileGpu'))$('profileGpu').textContent=er.opened+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2);const bar=$('empireRankProgress');if(bar)bar.style.width=er.progress+'%';const next=$('empireRankNext');if(next)next.textContent=er.rank===10?'МАКСИМАЛЬНЫЙ РАНГ':'До следующего ранга: '+er.opened+'/'+er.next+' GPU'}
-function isUnlocked(i){return i===0||state.gpus[i-1].level>=50}
+function isUnlocked(i){return i===0||state.gpus[i-1].level>=25}
 function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
 function gpuHTML(g,i){let unlocked=isUnlocked(i),level=g.level,rate=BASE_RATE[i]*level,progress=level/100*100,working=g.endsAt>now(),left=Math.max(0,g.endsAt-now());let time=working?`${Math.floor(left/3600000)}ч ${Math.floor(left%3600000/60000)}м`:'';let upCost=Math.floor(BASE_COST[i]*Math.pow(1.16,Math.max(0,level-1)));let eCost=upgradeEnergyCost(level);
 return `<article class="gpu" data-gpu-index="${i+1}" data-gpu-tier="${empireRank().rank}"><div class="gpu-top"><div class="gpu-name">GPU CORE ${i+1}</div><div class="gpu-state" data-gstate="${i}">${!unlocked?'ЗАКРЫТА':working?'● MINING · '+time:level>=100?'MAX LEVEL':'ГОТОВА'}</div></div>
-<div class="gpu-body"><div class="gpu-visual" data-tier="${empireRank().rank}"><span class="chip">GPU<br>CORE</span><span class="fan">✺</span><span class="fan">✺</span></div><div><div class="gpu-title">${GPU_NAMES[i]} · Уровень ${level||'—'}</div><div class="rate">${fmt(rate)} монет / сек</div><div class="progress"><span style="width:${progress}%"></span></div><div class="subtle">${unlocked?`Следующее улучшение: ⚡ ${eCost} энергии`:`Откроется на 50 уровне GPU ${i}`}</div></div></div>
-${!unlocked?`<button class="btn dark" style="width:100%" disabled>🔒 Открой предыдущую GPU до 50 уровня</button>`:`<div class="gpu-actions"><button class="btn ${working?'dark':'green'}" data-start="${i}" ${working?'disabled':''}>${working?'⏳ РАБОТАЕТ':'▶ СТАРТ · 2 ЧАСА'}</button><button class="btn gold" data-upgrade="${i}" ${level>=100?'disabled':''}>⚡ Улучшить · ${eCost} энергии</button></div>`}
+<div class="gpu-body"><div class="gpu-visual" data-tier="${empireRank().rank}"><span class="chip">GPU<br>CORE</span><span class="fan">✺</span><span class="fan">✺</span></div><div><div class="gpu-title">${GPU_NAMES[i]} · Уровень ${level||'—'}</div><div class="rate">${fmt(rate)} монет / сек</div><div class="progress"><span style="width:${progress}%"></span></div><div class="subtle">${unlocked?`Следующее улучшение: ⚡ ${eCost} энергии`:`Откроется на 25 уровне GPU ${i}`}</div></div></div>
+${!unlocked?`<button class="btn dark" style="width:100%" disabled>🔒 Открой предыдущую GPU до 25 уровня</button>`:`<div class="gpu-actions"><button class="btn ${working?'dark':'green'}" data-start="${i}" ${working?'disabled':''}>${working?'⏳ РАБОТАЕТ':'▶ СТАРТ · 2 ЧАСА'}</button><button class="btn gold" data-upgrade="${i}" ${level>=100?'disabled':''}>⚡ Улучшить · ${eCost} энергии</button></div>`}
 </article>`}
 function renderGPUs(){$('gpuList').innerHTML=state.gpus.map(gpuHTML).join('')}
 const DAILY_REWARDS=[200000,350000,500000,750000,1000000,2000000,3000000];
@@ -558,7 +580,7 @@ document.querySelectorAll('[data-open-page]').forEach(b=>b.addEventListener('cli
 document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#earnTabs .tab').forEach(x=>x.classList.toggle('active',x===b));['bonuses','tasks','achievements'].forEach(k=>$('earn'+k[0].toUpperCase()+k.slice(1)).style.display=k===b.dataset.tab?'block':'none')}));
 document.addEventListener('click',e=>{
 let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;g.claimedUntil=0;state.totalMiningStarts++;state.dailyMiningStarts++;toast('Майнинг запущен на 2 часа');render();return}
-let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 50 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=upgradeEnergyCost(g.level);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;state.totalUpgrades++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
+let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 25 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=upgradeEnergyCost(g.level);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;state.totalUpgrades++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
 let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(kind==='daily'&&state.dailyAdViews>=15)return toast('Лимит ежедневных рекламных просмотров на сегодня — 15');let limits={coins:10,energy:15,turbo:30},r=state.adRewards[kind];if(kind!=='daily'){if(r.uses>=2)return toast('Эта рекламная награда сегодня уже использована 2 раза');if(now()-r.last<limits[kind]*60000)return toast('Награда будет доступна через '+Math.ceil((limits[kind]*60000-(now()-r.last))/60000)+' мин')}if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');if(adBusy)return;adBusy=true;window.CryptoEmpireAds.showRewarded(kind).then(ok=>{if(!ok)return toast('Просмотр не подтверждён');state.adCount++;state.totalAds++;if(kind==='daily'){state.coins+=250000;state.dailyAdViews++}else{r.uses++;r.last=now();if(kind==='coins')state.coins+=3000000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+2000);if(kind==='turbo')state.turboUntil=Math.max(now(),state.turboUntil)+1800000}toast('Награда начислена');render()}).catch(()=>toast('Не удалось загрузить рекламу')).finally(()=>{adBusy=false});return}
  let claimDaily=e.target.closest('[data-claim-daily]');
  if(claimDaily){let id=claimDaily.dataset.claimDaily;if(state.dailyTaskClaims[id])return;const rewards={ads5:500000,ads15:3000000,mining:300000};const ready={ads5:state.adCount>=5,ads15:state.adCount>=15,mining:state.dailyMiningStarts>0};if(!ready[id])return toast('Задание ещё не выполнено');state.dailyTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за ежедневное задание получена');render();return}
@@ -961,14 +983,14 @@ setInterval(tick,1000);
   ru:{skip:'Пропустить',next:'Далее ▶',go:'🚀 Начать игру!',steps:[
    ['👋','Добро пожаловать!','Ты строишь майнинг-империю: видеокарты добывают монеты, а ты их прокачиваешь и становишься богаче.'],
    ['⚒','Ферма','Нажми «▶ СТАРТ · 2 ЧАСА» — видеокарта работает 2 часа, монеты капают прямо в реальном времени. Закончилась сессия — запусти новую.'],
-   ['⚡','Энергия и улучшения','Кнопка «Улучшить» тратит энергию и повышает уровень GPU, а значит и добычу. Энергия восстанавливается со временем. Следующая GPU открывается, когда предыдущая достигнет 50 уровня.'],
+   ['⚡','Энергия и улучшения','Кнопка «Улучшить» тратит энергию и повышает уровень GPU, а значит и добычу. Энергия восстанавливается со временем. Следующая GPU открывается, когда предыдущая достигнет 25 уровня.'],
    ['🎁','Награды и магазин','Забирай ежедневный бонус, выполняй задания и крути колесо фортуны 🎡. В магазине есть усиления и сундуки — сундуки единственный источник GRAM.'],
    ['🛡️','Друзья и клан','Приглашай друзей: 10% от их добычи твои, плюс 3 000 000 монет, когда друг прокачает GPU до 5 уровня. А в клане все получают +10% к добыче!']
   ]},
   en:{skip:'Skip',next:'Next ▶',go:'🚀 Start playing!',steps:[
    ['👋','Welcome!','You are building a mining empire: graphics cards mine coins, and you upgrade them to get richer.'],
    ['⚒','The farm','Tap “▶ START · 2 HOURS” — the card works for 2 hours and coins drip in real time. When the session ends, start a new one.'],
-   ['⚡','Energy and upgrades','“Upgrade” spends energy and raises the GPU level, which raises mining. Energy recovers over time. The next GPU unlocks when the previous one reaches level 50.'],
+   ['⚡','Energy and upgrades','“Upgrade” spends energy and raises the GPU level, which raises mining. Energy recovers over time. The next GPU unlocks when the previous one reaches level 25.'],
    ['🎁','Rewards and shop','Claim the daily bonus, complete tasks and spin the wheel of fortune 🎡. The shop has boosts and chests — chests are the only source of GRAM.'],
    ['🛡️','Friends and clan','Invite friends: you get 10% of their mining plus 3,000,000 coins when a friend upgrades a GPU to level 5. And in a clan everyone gets +10% mining!']
   ]},
