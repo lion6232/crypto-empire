@@ -174,6 +174,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  <div id="clanMine" style="display:none">
   <div class="stat" style="margin-bottom:10px"><small id="clanTitle"></small><strong id="clanTotals"></strong></div>
   <div class="caption">УЧАСТНИКИ</div><div id="clanMembers"></div>
+  <div class="caption">ТОП КЛАНОВ</div><div id="clanTop" class="muted">Загрузка…</div>
   <button class="btn dark" style="width:100%;margin-top:10px" id="clanLeave">Покинуть клан</button>
  </div>
 </section>
@@ -531,7 +532,7 @@ async function api(action,data){
  const initData=tgInit();if(!initData)throw new Error('unauthorized');
  const r=await fetch(GAME_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData,action},data||{}))});
  const j=await r.json().catch(()=>({}));
- if(!r.ok||!j.ok)throw new Error(j.error||'server');
+ if(!r.ok||!j.ok){const er=new Error(j.error||'server');er.code=j.code||'';throw er}
  return j;
 }
 const apiErr=e=>toast(ERR[e.message]||'Нет связи с сервером. Попробуй позже');
@@ -661,24 +662,33 @@ async function loadReferrals(){
   $('refList').innerHTML=j.list.length?j.list.map(p=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong>'+esc(p.name)+'</strong><br><span class="muted">'+(p.qualified?'✅ дошёл до 5 ур.':'⏳ ещё качается')+' · принёс '+fmt(p.contrib)+'</span></div></div>').join(''):'Пока никого. Отправь ссылку другу!';
  }catch(e){}
 }
-function clanRows(list){
- return list.length?list.map(c=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong>'+esc(c.name)+'</strong><br><span class="muted">'+c.members+' уч. · добыча '+fmt(c.total)+'</span></div><button class="btn gold" data-join="'+c.id+'" style="padding:9px 14px">Вступить</button></div>').join(''):'Ничего не найдено';
+function clanRows(list,canJoin){
+ return list&&list.length?list.map((c,i)=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong>'+(i+1)+'. 🛡️ '+esc(c.name)+'</strong><br><span class="muted">'+(Number(c.members)||0)+' уч. · добыча '+fmt(Number(c.total)||0)+'</span></div>'+(canJoin?'<button class="btn gold" data-join="'+c.id+'" style="padding:9px 14px">Вступить</button>':'')+'</div>').join(''):'Кланов пока нет. Создай первый!';
+}
+function clanFail(e){
+ return '<span style="color:#ff9b9b">⚠ Кланы не загрузились ('+esc(e.code||e.message||'?')+')</span><br><button class="btn dark" data-retry="1" style="margin-top:8px;padding:9px 14px">Повторить</button>';
+}
+async function loadTopClans(target,canJoin){
+ $(target).textContent='Загрузка…';
+ try{const t=await api('clan_top');$(target).innerHTML=clanRows(t.clans,canJoin)}
+ catch(e){$(target).innerHTML=clanFail(e)}
 }
 async function loadClan(){
  if(!tgInit()){$('clanList').textContent='Открой игру из Telegram';return}
- try{
-  await syncGame();
-  const j=await api('clan_info');
-  if(!j.clan){
-   $('clanNone').style.display='';$('clanMine').style.display='none';
-   const t=await api('clan_top');$('clanList').innerHTML=clanRows(t.clans);
-  }else{
-   $('clanNone').style.display='none';$('clanMine').style.display='';
-   $('clanTitle').textContent='🛡️ '+j.clan.name+' · '+j.clan.members.length+' уч.';
-   $('clanTotals').textContent='Общая добыча: '+fmt(j.clan.total);
-   $('clanMembers').innerHTML=j.clan.members.map((p,i)=>'<div class="storeitem" style="padding:10px;margin:5px 0"><div style="flex:1"><strong>'+(i+1)+'. '+esc(p.name)+(p.owner?' 👑':'')+(p.me?' (ты)':'')+'</strong></div><span class="muted">'+fmt(p.mined)+'</span></div>').join('');
-  }
- }catch(e){apiErr(e)}
+ await syncGame();
+ let clan=null;
+ try{clan=(await api('clan_info')).clan}
+ catch(e){if(e.message!=='no_player')toast(ERR[e.message]||'Не удалось загрузить твой клан')}
+ if(!clan){
+  $('clanNone').style.display='';$('clanMine').style.display='none';
+  loadTopClans('clanList',true);
+ }else{
+  $('clanNone').style.display='none';$('clanMine').style.display='';
+  $('clanTitle').textContent='🛡️ '+clan.name+' · '+clan.members.length+' уч.';
+  $('clanTotals').textContent='Общая добыча: '+fmt(Number(clan.total)||0);
+  $('clanMembers').innerHTML=clan.members.map((p,i)=>'<div class="storeitem" style="padding:10px;margin:5px 0"><div style="flex:1"><strong>'+(i+1)+'. '+esc(p.name)+(p.owner?' 👑':'')+(p.me?' (ты)':'')+'</strong></div><span class="muted">'+fmt(Number(p.mined)||0)+'</span></div>').join('');
+  loadTopClans('clanTop',false);
+ }
 }
 $('invite').addEventListener('click',()=>{
  const link=refLink(),text='Заходи в Crypto Empire — майнинг-ферма в Telegram!';
@@ -693,8 +703,9 @@ $('clanCreate').addEventListener('click',async()=>{
  try{await syncGame();await api('clan_create',{name:$('clanName').value});toast('Клан создан');$('clanName').value='';loadClan()}catch(e){apiErr(e)}
 });
 $('clanFind').addEventListener('click',async()=>{
- try{const t=await api('clan_search',{q:$('clanQ').value});$('clanList').innerHTML=clanRows(t.clans)}catch(e){apiErr(e)}
+ try{const t=await api('clan_search',{q:$('clanQ').value});$('clanList').innerHTML=clanRows(t.clans,true)}catch(e){$('clanList').innerHTML=clanFail(e)}
 });
+document.addEventListener('click',e=>{if(e.target.closest('[data-retry]'))loadClan()});
 $('clanList').addEventListener('click',async e=>{
  const b=e.target.closest('[data-join]');if(!b)return;
  try{await syncGame();await api('clan_join',{clan_id:+b.dataset.join});toast('Ты в клане!');loadClan()}catch(err){apiErr(err)}
