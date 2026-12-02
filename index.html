@@ -508,17 +508,12 @@ function queueCloudSave(){
 }
 function save(){try{localStorage.setItem('cryptoEmpireSave',JSON.stringify(state));lastSave=now();queueCloudSave()}catch(e){}}
 async function bootCloudState(){
- if(!window.__ceNew||!tgInit()){cloudRestoreDone=true;return}
- try{
-  const r=await api('state_load');
-  if(r.state&&!localStorage.getItem('cryptoEmpireSave')){
-   state={...DEFAULT,...r.state};
-   state.gpus=Array.isArray(r.state.gpus)&&r.state.gpus.length===15?r.state.gpus:DEFAULT.gpus;
-   state.adRewards=r.state.adRewards||structuredClone(DEFAULT.adRewards);
-   cloudRev=Number(r.rev)||0;
-   console.info('[Crypto Empire] restored cloud save rev',cloudRev);
-  }
- }catch(e){console.warn('[Crypto Empire] cloud restore unavailable',e.message)}
+ // Cloud copy is retained for reconciliation; never overwrite a local save
+ // until coins, GPU state, claims and paid flags have authoritative server records.
+ if(window.__ceNew&&tgInit()){
+  try{const r=await api('state_load');cloudRev=Number(r.rev)||0}
+  catch(e){console.warn('[Crypto Empire] cloud backup lookup unavailable',e.message)}
+ }
  cloudRestoreDone=true;
 }
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
