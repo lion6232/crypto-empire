@@ -553,7 +553,7 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
  adBusy=true;$('wheelAdUnlock').disabled=true;
  for(let i=state.wheelAdViews;i<2;i++){
   try{const ok=await window.CryptoEmpireAds.showRewarded('wheel');if(!ok){toast('Просмотр рекламы не подтверждён');break;}state.wheelAdViews++;state.adCount++;state.totalAds++;render();save();}
-  catch(e){toast('Не удалось загрузить рекламу');break;}
+  catch(e){toast('Adsgram: '+((e&& (e.description||e.message))||'ошибка показа'));break;}
  }
  adBusy=false;
  if(state.wheelAdViews===2)toast('Готово! Второй прокрут разблокирован');
@@ -850,8 +850,14 @@ const ADSGRAM_BLOCK_ID='63199'; // числовой ID рекламного бл
   console.log('[Adsgram] Запуск rewarded-рекламы. Block ID:',ADSGRAM_BLOCK_ID);
   if(!/^\d+$/.test(ADSGRAM_BLOCK_ID))return Promise.reject(new Error('not_configured'));
   if(!window.Adsgram)return Promise.reject(new Error('sdk_missing'));
-  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID,debug:true,debugConsole:true,debugBannerType:'RewardedVideo'})}catch(e){console.error('[Adsgram] Ошибка инициализации:',e);return Promise.reject(e)}
-  return ctl.show().then(r=>{console.log('[Adsgram] Результат показа:',r);return !r||r.done!==false}).catch(r=>{console.error('[Adsgram] Ошибка показа:',r);if(r&&r.error===false)return false;throw new Error((r&&r.description)||'no_ad')});
+  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID,debug:true,debugConsole:true,debugBannerType:'RewardedVideo'});
+   if(!ctl.__ceDebugEvents){ctl.__ceDebugEvents=true;
+    ctl.addEventListener('onBannerNotFound',()=>{console.warn('[Adsgram] onBannerNotFound');toast('Adsgram: тестовый баннер не найден (onBannerNotFound)')});
+    ctl.addEventListener('onError',()=>{console.error('[Adsgram] onError');toast('Adsgram: ошибка загрузки или показа (onError)')});
+    ctl.addEventListener('onTooLongSession',()=>toast('Adsgram: сессия слишком длинная — перезапусти игру'));
+   }
+  }catch(e){console.error('[Adsgram] Ошибка инициализации:',e);return Promise.reject(e)}
+  return ctl.show().then(r=>{console.log('[Adsgram] Результат показа:',r);return !r||r.done!==false}).catch(r=>{console.error('[Adsgram] Ошибка показа:',r);if(r&&r.error===false)return false;const e=new Error((r&&r.description)||'no_ad');e.description=r&&r.description;e.state=r&&r.state;return Promise.reject(e)});
  }};
 })();
 applyPendingPrize();
