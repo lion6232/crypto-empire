@@ -325,7 +325,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
   <div class="reward"><div class="reward-icon">💰</div><div class="reward-copy"><strong>+3 000 000 монет</strong><span>За просмотр рекламы</span><small id="adCoinInfo">0/2 использовано · перерыв 10 мин</small></div><button class="btn" data-ad="coins">Смотреть</button></div>
   <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>+2 000 энергии</strong><span>За просмотр рекламы</span><small id="adEnergyInfo">0/2 использовано · перерыв 15 мин</small></div><button class="btn" data-ad="energy">Смотреть</button></div>
   <div class="reward"><div class="reward-icon">⚡</div><div class="reward-copy"><strong>TURBO x2 на 30 минут!</strong><span>x2 mining speed</span><small id="adTurboInfo">0/2 использовано · перерыв 30 мин</small></div><button class="btn" data-ad="turbo">Смотреть</button></div>
-  <div class="reward"><div class="reward-icon">🔵</div><div class="reward-copy"><strong>Подписка на Telegram канал</strong><span>+1 000 000 монет</span><small>Единоразово · проверка подписки через бота</small></div><button class="btn dark" disabled>Получить</button></div>
+  <div class="reward"><div class="reward-icon">🔵</div><div class="reward-copy"><strong>Подписка на Telegram канал</strong><span>+1 000 000 монет</span><small>Единоразово · проверка подписки через бота</small></div><button class="btn" id="subscribeChannelBtn" type="button">Подписаться</button></div>
   <div class="reward"><div class="reward-icon">📺</div><div class="reward-copy"><strong>Ежедневный рекламный просмотр</strong><span>+250 000 монет за просмотр</span><small id="adDailyInfo">0/15 просмотров сегодня</small></div><button class="btn" data-ad="daily">Смотреть</button></div>
  </div>
  <div id="earnTasks" style="display:none">
@@ -749,6 +749,11 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
  render();save();
 });
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
+$('subscribeChannelBtn')?.addEventListener('click',()=>{
+ const url='https://t.imem.me/Crypt_Emp';
+ if(window.Telegram?.WebApp?.openTelegramLink) window.Telegram.WebApp.openTelegramLink(url);
+ else window.open(url,'_blank','noopener');
+});
 let selectedStoreItem='';
 document.querySelectorAll('[data-buy-item]').forEach(b=>b.addEventListener('click',()=>{
  selectedStoreItem=b.dataset.buyItem;
