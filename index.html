@@ -282,6 +282,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 .gpu[data-gpu-index="14"] .gpu-visual{--gpu-a:#d2e2ff;--gpu-b:#7198d9;--gpu-c:#263b5e}
 .gpu[data-gpu-index="15"] .gpu-visual{--gpu-a:#ffe68a;--gpu-b:#b77aff;--gpu-c:#34234f}
 
+.storeitem>.btn{width:108px;min-width:108px;max-width:108px;flex:0 0 108px;box-sizing:border-box;text-align:center;justify-content:center;padding-left:6px;padding-right:6px;white-space:nowrap}.storecopy{min-width:0;overflow-wrap:anywhere}.storeicon{flex:0 0 40px}
 </style>
 </head>
 <body>
@@ -328,7 +329,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 <section class="page" id="store">
  <div class="sectionhead"><h2>МАГАЗИН</h2><span>Усиления и сундуки</span></div>
  <div class="caption">СУНДУК УДАЧИ · РЕДКАЯ НАГРАДА GRAM</div>
- <div class="storeitem chest"><div class="storeicon">🎁</div><div class="storecopy"><strong>Сундук удачи</strong><span>Монеты · энергия · крайне редкий шанс получить 0.5–10 GRAM</span></div><button class="btn orange price" data-chest="basic">350 млн</button></div>
+ <div class="storeitem chest"><div class="storeicon">🎁</div><div class="storecopy"><strong>Сундук удачи</strong><span>Монеты · энергия · награда 0.5–10 GRAM</span></div><button class="btn orange price" data-chest="basic">350 млн</button></div>
  <div class="caption">ПОКУПКА ЭНЕРГИИ</div>
  <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>+1 000 энергии</strong><span>Стоимость: 5 000 000 монет</span></div><button class="btn green" id="buyEnergyCoins">5 млн 🪙</button></div>
  <div class="caption">ПОПОЛНЕНИЕ МОНЕТ · GRAM</div>
@@ -340,7 +341,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="btn" id="maxEnergyBoost">0.5 GRAM</button></div>
  <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="btn purple" id="premiumBoost">5 GRAM</button></div>
  <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">15 GRAM</button></div>
- <div class="notice">GRAM можно получить в колесе фортуны или при открытии сундука удачи. Награда GRAM составляет от 0.5 до 10 GRAM. Шанс получить GRAM из сундука — 0.001%. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
+ <div class="notice">GRAM можно получить в колесе фортуны или при открытии сундука удачи. Награда GRAM составляет от 0.5 до 10 GRAM. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
 </section>
 <section class="page" id="friends">
  <div class="sectionhead"><h2>ДРУЗЬЯ</h2><span>Приглашай команду</span></div>
@@ -424,7 +425,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 <div class="modal" id="chestModal"><div class="modalcard">
  <div class="modalhead"><h3>🎁 СУНДУК УДАЧИ</h3><button class="x" data-close="chestModal">×</button></div>
  <div style="font-size:68px;text-align:center;margin:12px">🎁</div><h2 style="text-align:center">Награда империи</h2>
- <p class="muted" style="text-align:center">Цена: 350 000 000 монет. Внутри — монеты, энергия или крайне редкая награда 0.5–10 GRAM. Вероятность GRAM из сундука — 0.001%.</p>
+ <p class="muted" style="text-align:center">Цена: 350 000 000 монет. Внутри — монеты, энергия или крайне редкая награда 0.5–10 GRAM. </p>
  <button class="btn orange" style="width:100%" id="openChest" disabled>Оплата ещё не подключена</button><p id="chestResult" style="text-align:center;color:var(--gold)"></p>
  </div></div>
 <div class="toast" id="toast"></div>
