@@ -414,7 +414,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 </div>
 <div class="modal" id="wheelModal"><div class="modalcard">
  <div class="modalhead"><h3>🎡 КОЛЕСО ФОРТУНЫ</h3><button class="x" data-close="wheelModal">×</button></div>
- <div class="muted" style="text-align:center">Призы на секторах соответствуют возможному выигрышу</div><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><div class="wheel-prize p0">🪙<small>100K</small></div><div class="wheel-prize p1">🪙<small>250K</small></div><div class="wheel-prize p2">🪙<small>500K</small></div><div class="wheel-prize p3">⚡<small>200</small></div><div class="wheel-prize p4">⚡<small>500</small></div><div class="wheel-prize p5">💰<small>1M</small></div><div class="wheel-prize p6">💎<small>2M</small></div><div class="wheel-prize p7">🍀<small>Мимо</small></div><span></span></div></div>
+ <div class="muted" style="text-align:center">Призы на секторах соответствуют возможному выигрышу</div><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><div class="wheel-prize p0">🪙<small>100K</small></div><div class="wheel-prize p1">🪙<small>250K</small></div><div class="wheel-prize p2">🪙<small>500K</small></div><div class="wheel-prize p3">⚡<small>200</small></div><div class="wheel-prize p4">⚡<small>500</small></div><div class="wheel-prize p5">💰<small>1M</small></div><div class="wheel-prize p6">💎<small>2M</small></div><div class="wheel-prize p7">💎<small>0.1 GRAM</small></div><span></span></div></div>
  <div class="muted" id="wheelStatus" style="text-align:center;margin:8px 0 12px">Бесплатный прокрут: доступен</div>
  <div class="two"><button class="btn dark" data-close="wheelModal">Закрыть</button><button class="btn orange" id="spinWheel">🎡 Бесплатно крутить</button></div>
  <button class="btn" id="wheelAdUnlock" style="width:100%;margin-top:10px">📺 Посмотреть 2 рекламы для второго прокрута</button>
@@ -599,42 +599,49 @@ function applyPendingPrize(){
  state.coins+=p.coins||0;state.energy=Math.min(state.maxEnergy,state.energy+(p.energy||0));
  state.pendingPrize=null;save();
 }
-function spinWheelNow(){
+async function spinWheelNow(){
  if(wheelSpinning)return;
  if(state.wheelSpins>=2)return toast('Оба прокрута уже использованы сегодня');
  if(state.wheelSpins===1 && state.wheelAdViews<2)return toast('Для второго прокрута нужно посмотреть 2 рекламы');
- const prizes=[
-  {w:25,coins:100000,energy:0,label:'+100 000 монет',icon:'🪙'},
-  {w:20,coins:250000,energy:0,label:'+250 000 монет',icon:'🪙'},
-  {w:15,coins:500000,energy:0,label:'+500 000 монет',icon:'🪙'},
-  {w:12,coins:0,energy:200,label:'+200 энергии',icon:'⚡'},
-  {w:10,coins:0,energy:500,label:'+500 энергии',icon:'⚡'},
-  {w:8,coins:1000000,energy:0,label:'+1 000 000 монет',icon:'💰'},
-  {w:7,coins:2000000,energy:0,label:'+2 000 000 монет',icon:'💎'},
-  {w:3,coins:0,energy:0,label:'Удача в следующий раз',icon:'🍀'}
- ];
- let roll=Math.random()*100,chosenIndex=prizes.length-1;
- for(let i=0;i<prizes.length;i++){roll-=prizes[i].w;if(roll<=0){chosenIndex=i;break}}
- const chosen=prizes[chosenIndex];
- state.wheelSpins++;state.totalSpins++;
- // приз фиксируется сразу: если закрыть приложение во время вращения, он начислится при следующем запуске
- state.pendingPrize={coins:chosen.coins||0,energy:chosen.energy||0,label:chosen.label,icon:chosen.icon};
- save();
- // сектор i занимает углы [i*45, i*45+45) по часовой стрелке от верха; стрелка стоит вверху
- const target=chosenIndex*45+22.5+(Math.random()-.5)*30;
- const cur=((wheelRot%360)+360)%360;
- const delta=(((-target-cur)%360)+360)%360;
- wheelRot+=delta+(5+Math.floor(Math.random()*3))*360;
- wheelSpinning=true;
- $('wheelResult').textContent='';
- $('wheel').style.transition='transform 4s cubic-bezier(.12,.75,.12,1)';
- $('wheel').style.transform=`rotate(${wheelRot}deg)`;
- renderWheelStatus();
- setTimeout(()=>{
-  wheelSpinning=false;applyPendingPrize();
-  $('wheelResult').textContent=`Выпало: ${chosen.icon} ${chosen.label}`;
-  render();
- },4100);
+ const initData=(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)||'';
+ if(!initData)return toast('Открой игру из Telegram для серверной проверки');
+ const spinNumber=state.wheelSpins+1;
+ $('spinWheel').disabled=true;
+ try{
+  const response=await fetch(GAME_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,action:'wheel_spin',spinNumber})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok){
+   if(result.error==='already_spun')return toast('Этот прокрут уже был использован сегодня');
+   if(result.error==='first_spin_required')return toast('Сначала используй первый прокрут');
+   return toast(result.error==='no_player'?'Профиль ещё не синхронизирован':'Сервер не подтвердил прокрут. Попробуй позже');
+  }
+  const prizes={
+   coins100k:{coins:100000,energy:0,label:'+100 000 монет',icon:'🪙'},
+   coins250k:{coins:250000,energy:0,label:'+250 000 монет',icon:'🪙'},
+   coins500k:{coins:500000,energy:0,label:'+500 000 монет',icon:'🪙'},
+   energy200:{coins:0,energy:200,label:'+200 энергии',icon:'⚡'},
+   energy500:{coins:0,energy:500,label:'+500 энергии',icon:'⚡'},
+   coins1m:{coins:1000000,energy:0,label:'+1 000 000 монет',icon:'💰'},
+   coins2m:{coins:2000000,energy:0,label:'+2 000 000 монет',icon:'💎'},
+   gram01:{coins:0,energy:0,label:'+0.1 GRAM',icon:'💎'}
+  };
+  const chosen=prizes[result.prize_key];
+  if(!chosen)return toast('Сервер вернул неизвестный приз');
+  state.wheelSpins++;state.totalSpins++;
+  state.ton=Number(result.gram_balance??state.ton);
+  state.coins+=chosen.coins;state.energy=Math.min(state.maxEnergy,state.energy+chosen.energy);
+  const chosenIndex=Object.keys(prizes).indexOf(result.prize_key);
+  const target=chosenIndex*45+22.5+(Math.random()-.5)*24;
+  const cur=((wheelRot%360)+360)%360;
+  const delta=(((-target-cur)%360)+360)%360;
+  wheelRot+=delta+(5+Math.floor(Math.random()*3))*360;
+  wheelSpinning=true;$('wheelResult').textContent='';
+  $('wheel').style.transition='transform 4s cubic-bezier(.12,.75,.12,1)';
+  $('wheel').style.transform=`rotate(${wheelRot}deg)`;
+  renderWheelStatus();render();
+  setTimeout(()=>{wheelSpinning=false;$('wheelResult').textContent=`Выпало: ${chosen.icon} ${chosen.label}`;render()},4100);
+ }catch(e){toast('Нет связи с сервером. Награда не начислена')}
+ finally{renderWheelStatus()}
 }
 $('spinWheel').addEventListener('click',spinWheelNow);
 $('wheelAdUnlock').addEventListener('click',async()=>{
