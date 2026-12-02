@@ -392,9 +392,9 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 <section class="page" id="wallet">
  <div class="sectionhead"><h2>GRAM КОШЕЛЁК</h2><span>Подключение и баланс</span></div>
  <div class="wallet-connect-card">
-  <div class="wallet-orb">💎</div><div class="wallet-connect-copy"><strong>Подключи кошелёк</strong><span>Через TON Connect · единоразовый платёж 0.1 GRAM</span></div>
+  <div class="wallet-orb">💎</div><div class="wallet-connect-copy"><strong>Подключи кошелёк</strong><span>Через TON Connect · подтвердите, что вы не бот · единоразово 0.1 GRAM</span></div>
   <button class="btn wallet-connect-btn" id="connectTonWallet">Подключить кошелёк</button>
-  <button class="btn orange wallet-connect-btn" id="payWalletFee" style="display:none">Оплатить 0.1 GRAM</button>
+  <button class="btn orange wallet-connect-btn" id="payWalletFee" style="display:none">Подтвердите, что вы не бот · 0.1 GRAM</button>
   <button class="btn dark wallet-connect-btn" id="disconnectWallet" style="display:none">Отключить кошелёк</button>
   <div class="wallet-status" id="tonWalletStatus">Кошелёк не подключён</div>
  </div>
@@ -402,7 +402,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="stat" style="margin-bottom:10px"><small>GRAM из сундуков</small><strong id="walletTon">0.00 GRAM</strong></div>
  <div class="caption">ВЫВОД GRAM</div>
  <div class="storeitem"><div class="storeicon">💸</div><div class="storecopy"><strong>Заявка на вывод</strong><span id="withdrawInfo">Минимум 1 GRAM · нужен активированный кошелёк · выплата вручную</span><input id="withdrawAmount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Сумма, GRAM" style="width:100%;margin-top:9px;padding:10px 12px;border-radius:11px;border:1px solid #3a527d;background:#0a1530;color:#fff;font-size:15px"></div><button class="btn gold" id="withdrawBtn">Вывести</button></div>
- <div class="notice">💎 Подключение кошелька — единоразовый платёж 0.1 GRAM. Кошелёк и игровой баланс GRAM — разные вещи: выплаты появятся после серверной проверки транзакций.</div>
+ <div class="notice">💎 Для подтверждения, что вы не бот, требуется единоразовый платёж 0.1 GRAM. Кошелёк и игровой баланс GRAM — разные вещи: выплаты появятся после серверной проверки транзакций.</div>
 </section>
 <section class="page" id="profile">
  <div class="sectionhead"><h2>ЛИЧНЫЙ КАБИНЕТ</h2><span>Твой аккаунт</span></div>
@@ -781,12 +781,12 @@ function renderWallet(){
  const w=tonUI&&tonUI.wallet,connected=!!w,paid=!!state.walletFeePaid,mainnet=!w||w.account.chain===MAINNET;
  const show=(id,v)=>{const el=$(id);if(el)el.style.display=v?'':'none'};
  show('connectTonWallet',!connected);show('payWalletFee',connected&&!paid&&mainnet);show('disconnectWallet',connected);
- const pay=$('payWalletFee');if(pay){pay.disabled=feeBusy;pay.textContent=feeBusy?'Ожидаю подтверждения…':'Оплатить '+FEE_LABEL}
+ const pay=$('payWalletFee');if(pay){pay.disabled=feeBusy;pay.textContent=feeBusy?'Ожидаю подтверждения…':'Подтвердить, что вы не бот · '+FEE_LABEL}
  let t;
  if(!tonUI)t='Модуль кошелька не загрузился. Проверь интернет и перезапусти игру';
- else if(!connected)t=paid?'Кошелёк не подключён · '+FEE_LABEL+' уже оплачено':'Кошелёк не подключён · подключение '+FEE_LABEL+' (единоразово)';
+ else if(!connected)t=paid?'Кошелёк не подключён · '+FEE_LABEL+' уже оплачено':'Подключите кошелёк, затем подтвердите, что вы не бот · '+FEE_LABEL+' (один раз)';
  else if(!mainnet)t='Нужен кошелёк в основной сети (mainnet)';
- else if(!paid)t='Подключён '+shortAddr(walletAddr(w))+' · осталось оплатить '+FEE_LABEL;
+ else if(!paid)t='Подтвердите, что вы не бот · единоразово '+FEE_LABEL;
  else t='✅ Кошелёк активирован · '+shortAddr(walletAddr(w));
  $('tonWalletStatus').textContent=t;
 }
