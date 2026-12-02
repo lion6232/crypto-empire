@@ -751,11 +751,12 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
 $('subscribeChannelBtn')?.addEventListener('click',async()=>{
  const btn=$('subscribeChannelBtn');
- const url='https://t.imem.me/Crypt_Emp';
+ const url='https://t.me/Crypt_Emp';
  if(btn.dataset.verify!=='1'){
   const tg=window.Telegram&&window.Telegram.WebApp;
   try{
-   if(tg&&typeof tg.openLink==='function'){tg.openLink(url)}
+   if(tg&&typeof tg.openTelegramLink==='function'){tg.openTelegramLink(url)}
+   else if(tg&&typeof tg.openLink==='function'){tg.openLink(url)}
    else {const opened=window.open(url,'_blank','noopener,noreferrer');if(!opened)window.location.href=url}
    btn.dataset.verify='1';
    btn.textContent='Проверить подписку';
