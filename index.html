@@ -649,7 +649,7 @@ document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click
 document.addEventListener('click',async e=>{
 let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(serverEngine){if(serverEngineBusy)return;refreshServerGame('start',i).then(()=>{state.dailyMiningStarts++;toast('Майнинг запущен на сервере на 2 часа');render()}).catch(e=>toast(e.message==='migration_review_required'?'Сохранение ожидает проверки перед запуском серверной фермы':'Не удалось запустить GPU: '+e.message));return}if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;g.claimedUntil=0;state.totalMiningStarts++;state.dailyMiningStarts++;toast('Майнинг запущен на 2 часа');render();return}
 let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(serverEngine){if(serverEngineBusy)return;refreshServerGame('upgrade',i).then(()=>{toast('GPU улучшена на сервере');render()}).catch(e=>toast(e.message==='not_enough_energy'?'Недостаточно энергии':e.message==='gpu_locked'?'Сначала прокачай предыдущую GPU до 25 уровня':'Не удалось улучшить GPU: '+e.message));return}if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 25 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=upgradeEnergyCost(g.level);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;state.totalUpgrades++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
-let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(kind==='daily'&&state.dailyAdViews>=15)return toast('Лимит ежедневных рекламных просмотров на сегодня — 15');let limits={coins:10,energy:15,turbo:30},r=state.adRewards[kind];if(kind!=='daily'){if(r.uses>=2)return toast('Эта рекламная награда сегодня уже использована 2 раза');if(now()-r.last<limits[kind]*60000)return toast('Награда будет доступна через '+Math.ceil((limits[kind]*60000-(now()-r.last))/60000)+' мин')}if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');if(adBusy)return;adBusy=true;window.CryptoEmpireAds.showRewarded(kind).then(ok=>{if(!ok)return toast('Просмотр не подтверждён');state.adCount++;state.totalAds++;if(kind==='daily'){state.coins+=250000;state.dailyAdViews++}else{r.uses++;r.last=now();if(kind==='coins')state.coins+=3000000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+2000);if(kind==='turbo')state.turboUntil=Math.max(now(),state.turboUntil)+1800000}toast('Награда начислена');render()}).catch(()=>toast('Не удалось загрузить рекламу')).finally(()=>{adBusy=false});return}
+let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(kind==='daily'&&state.dailyAdViews>=15)return toast('Лимит ежедневных рекламных просмотров на сегодня — 15');let limits={coins:10,energy:15,turbo:30},r=state.adRewards[kind];if(kind!=='daily'){if(r.uses>=2)return toast('Эта рекламная награда сегодня уже использована 2 раза');if(now()-r.last<limits[kind]*60000)return toast('Награда будет доступна через '+Math.ceil((limits[kind]*60000-(now()-r.last))/60000)+' мин')}if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');if(adBusy)return;adBusy=true;window.CryptoEmpireAds.showRewarded(kind).then(ok=>{if(!ok)return toast('Просмотр не подтверждён');state.adCount++;state.totalAds++;if(kind==='daily'){state.coins+=250000;state.dailyAdViews++}else{r.uses++;r.last=now();if(kind==='coins')state.coins+=3000000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+2000);if(kind==='turbo')state.turboUntil=Math.max(now(),state.turboUntil)+1800000}toast('Награда начислена');render()}).catch(error=>toast(error&&error.message?error.message:'Не удалось загрузить рекламу')).finally(()=>{adBusy=false});return}
  let claimDaily=e.target.closest('[data-claim-daily]');
  if(claimDaily){let id=claimDaily.dataset.claimDaily;if(state.dailyTaskClaims[id])return;if(serverEngine){if(id!=='mining')return toast('Подтверждение рекламных заданий подключается отдельно');try{const r=await api('game_claim',{claimKey:'mining'});state.coins=Number(r.coins);state.dailyTaskClaims[id]=true;toast('Награда за майнинг начислена сервером');render()}catch(e){toast(e.message==='already_claimed'?'Задание уже получено':e.message==='not_ready'?'Сначала запусти майнинг':'Не удалось получить награду')}return}const rewards={ads5:500000,ads15:3000000,mining:300000};const ready={ads5:state.adCount>=5,ads15:state.adCount>=15,mining:state.dailyMiningStarts>0};if(!ready[id])return toast('Задание ещё не выполнено');state.dailyTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за ежедневное задание получена');render();return}
  let claimLocal=e.target.closest('[data-claim-local]');
@@ -1129,34 +1129,54 @@ function askNotify(){const w=window.Telegram&&window.Telegram.WebApp;if(!w||stat
  try{const u=w.initDataUnsafe&&w.initDataUnsafe.user;if(u&&u.allows_write_to_pm){state.askedNotify=true;save();return}
   w.requestWriteAccess(ok=>{state.askedNotify=true;save();if(ok)setTimeout(syncGame,500)})}catch(e){}}
 setTimeout(askNotify,6000);
-// ===== Реклама за награду (Adsgram) =====
-const ADSGRAM_BLOCK_ID='63199'; // числовой ID рекламного блока (Reward) из кабинета adsgram.ai
+// ===== AdsGram Rewarded Video — production integration =====
+const ADSGRAM_BLOCK_ID='63199'; // Reward block ID from the AdsGram publisher dashboard
 (function(){
- let ctl=null;
- window.CryptoEmpireAds={showRewarded(){
-  if(!/^\d+$/.test(ADSGRAM_BLOCK_ID))return Promise.reject(new Error('not_configured'));
-  if(!window.Adsgram)return Promise.reject(new Error('sdk_missing'));
-  try{
-   if(!ctl){
-    ctl=window.Adsgram.init({
-     blockId:ADSGRAM_BLOCK_ID,
-     debug:true,
-     debugConsole:true,
-     debugBannerType:'RewardedVideo'
-    });
-    ['onStart','onReward','onSkip','onComplete','onError','onBannerNotFound','onNonStopShow','onTooLongSession']
-     .forEach(eventName=>ctl.addEventListener(eventName,()=>console.info('[Crypto Empire / AdsGram]',eventName)));
+ let controller=null;
+ let lastAdsgramError='';
+ const eventNames=['onStart','onReward','onSkip','onComplete','onError','onBannerNotFound','onNonStopShow','onTooLongSession'];
+ function describeAdsgramError(value){
+  if(typeof value==='string')return value;
+  if(value&&typeof value.description==='string'&&value.description)return value.description;
+  if(value&&typeof value.message==='string'&&value.message)return value.message;
+  if(value&&value.error&&typeof value.error==='string')return value.error;
+  return 'AdsGram could not load an ad. Check block status and available inventory.';
+ }
+ window.CryptoEmpireAds={
+  showRewarded(){
+   if(!/^\d+$/.test(ADSGRAM_BLOCK_ID))return Promise.reject(new Error('Invalid AdsGram Reward block ID'));
+   if(!window.Adsgram||typeof window.Adsgram.init!=='function')return Promise.reject(new Error('AdsGram SDK did not load. Refresh the Telegram Mini App.'));
+   try{
+    if(!controller){
+     // Production mode: debug must be false so real impressions and Reward URL callbacks are counted.
+     controller=window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID,debug:false});
+     if(!controller||typeof controller.show!=='function')throw new Error('AdsGram controller initialization failed');
+     eventNames.forEach(name=>controller.addEventListener(name,(event)=>{
+      if(name==='onError'||name==='onBannerNotFound'||name==='onNonStopShow'||name==='onTooLongSession'){
+       lastAdsgramError=describeAdsgramError(event||name);
+       console.warn('[Crypto Empire / AdsGram]',name,lastAdsgramError);
+      }else{
+       console.info('[Crypto Empire / AdsGram]',name);
+      }
+     }));
+    }
+   }catch(error){
+    controller=null;
+    console.error('[Crypto Empire / AdsGram] initialization failed:',error);
+    return Promise.reject(new Error(describeAdsgramError(error)));
    }
-  }catch(e){console.error('[Crypto Empire / AdsGram] init error:',e);return Promise.reject(e)}
-  return ctl.show().then(r=>{
-   console.info('[Crypto Empire / AdsGram] show result:',r);
-   return !r||r.done!==false;
-  }).catch(r=>{
-   console.error('[Crypto Empire / AdsGram] show error:',r);
-   if(r&&r.error===false)return false;
-   throw new Error((r&&r.description)||'no_ad');
-  });
- }};
+   lastAdsgramError='';
+   return controller.show().then(result=>{
+    console.info('[Crypto Empire / AdsGram] show result:',result);
+    return !!(result&&result.done===true&&result.error!==true);
+   }).catch(error=>{
+    const message=describeAdsgramError(error)||lastAdsgramError;
+    console.error('[Crypto Empire / AdsGram] show failed:',error);
+    throw new Error(message);
+   });
+  },
+  getLastError(){return lastAdsgramError;}
+ };
 })();
 applyPendingPrize();
 tick();
