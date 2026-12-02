@@ -148,7 +148,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">15 GRAM</button></div>
  <div class="caption">⭐ МАГАЗИН ЗВЁЗД</div><p class="muted" style="text-align:center">Оплата через Telegram Stars</p>
  <div class="storeitem"><div class="storeicon">🪙</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="btn gold" id="starsCoins">⭐ 40</button></div>
- <div class="notice">GRAM в игровом балансе можно получить только из сундуков. Энергию можно получить за рекламу или купить за монеты. Покупки за ⭐ Telegram Stars работают, оплата GRAM из кошелька скоро появится.</div>
+ <div class="notice">GRAM в игровом балансе можно получить только из сундуков. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM), за ⭐ — через Telegram Stars. Награда приходит после подтверждения платежа.</div>
 </section>
 <section class="page" id="friends">
  <div class="sectionhead"><h2>ДРУЗЬЯ</h2><span>Приглашай команду</span></div>
@@ -277,14 +277,14 @@ const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200
 const ENERGY_COST=[20,24,28,32,36,40,44,48,52,56,60,64,68,72,76];
 const upgradeEnergyCost=(level)=>Math.min(300,20+Math.floor(level*2.8));
 const DEFAULT={coins:25000,ton:0,energy:1000,maxEnergy:3500,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:dayKey(),dailyDay:0,turboUntil:0,spinDay:'',rank:120,
-dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,walletFeePaid:false,walletAddress:'',energyBoostUntil:0,premiumUntil:0,appliedOrders:[],minedTotal:0,refCredited:0,event:null,askedNotify:false,
+dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,walletFeePaid:false,walletAddress:'',energyBoostUntil:0,premiumUntil:0,appliedOrders:[],gramPendAt:0,minedTotal:0,refCredited:0,event:null,askedNotify:false,
 localTaskClaims:{firstGpu:false,upgrade10:false,open5:false,ads100:false},
 achievementClaims:{firstStart:false,firstUpgrade:false,open5:false,ads15:false,spin10:false},
 totalAds:0,totalMiningStarts:0,totalUpgrades:0,totalSpins:0,
 wheelDate:dayKey(),wheelSpins:0,wheelAdViews:0
 };
 let state;try{state={...DEFAULT,...JSON.parse(localStorage.getItem('cryptoEmpireSave')||'{}')};state.gpus=state.gpus||DEFAULT.gpus;state.adRewards=state.adRewards||structuredClone(DEFAULT.adRewards);
-for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievementClaims','totalAds','totalMiningStarts','totalUpgrades','totalSpins','wheelDate','wheelSpins','wheelAdViews','dailyMiningStarts','dailyAdViews','pendingPrize','walletFeePaid','walletAddress','energyBoostUntil','premiumUntil','appliedOrders','minedTotal','refCredited','event','askedNotify'])if(state[k]===undefined)state[k]=DEFAULT[k];
+for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievementClaims','totalAds','totalMiningStarts','totalUpgrades','totalSpins','wheelDate','wheelSpins','wheelAdViews','dailyMiningStarts','dailyAdViews','pendingPrize','walletFeePaid','walletAddress','energyBoostUntil','premiumUntil','appliedOrders','gramPendAt','minedTotal','refCredited','event','askedNotify'])if(state[k]===undefined)state[k]=DEFAULT[k];
 state.dailyTaskClaims=state.dailyTaskClaims||structuredClone(DEFAULT.dailyTaskClaims);
 state.localTaskClaims=state.localTaskClaims||structuredClone(DEFAULT.localTaskClaims);
 state.achievementClaims=state.achievementClaims||structuredClone(DEFAULT.achievementClaims);
@@ -448,7 +448,7 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
  render();save();
 });
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
-['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>toast('Оплата GRAM из кошелька скоро появится.'));});
+['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>buyGram(id));});
 if($('starsCoins'))$('starsCoins').addEventListener('click',()=>buyStars('stars_coins200'));
 function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1);g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
 // ===== Кошелёк: подключение через TON Connect + единоразовый платёж =====
@@ -475,17 +475,8 @@ function renderWallet(){
 async function payWalletFee(){
  if(state.walletFeePaid)return toast('Подключение уже оплачено');
  if(feeBusy)return;
- const w=tonUI&&tonUI.wallet;
- if(!w)return toast('Сначала подключи кошелёк');
- if(w.account.chain!==MAINNET)return toast('Нужен кошелёк в основной сети (mainnet)');
- if(!feeReceiverOk())return toast('В игре не указан адрес для оплаты. Сообщи администратору.');
  feeBusy=true;renderWallet();
- try{
-  await tonUI.sendTransaction({validUntil:Math.floor(Date.now()/1000)+300,messages:[{address:FEE_RECEIVER,amount:FEE_AMOUNT_NANO}]});
-  state.walletFeePaid=true;state.walletFeePaidAt=now();save();
-  toast('Платёж отправлен. Кошелёк активирован');
- }catch(e){toast('Оплата отменена или не прошла. Попробуй ещё раз')}
- feeBusy=false;render();
+ try{await buyGram('walletFee')}finally{feeBusy=false;renderWallet()}
 }
 function initTon(){
  if(!window.TON_CONNECT_UI)return;
@@ -561,6 +552,7 @@ function applyReward(rw){
  if(rw.coins>0){state.coins+=rw.coins;m.push('+'+fmt(rw.coins)+' монет')}
  if(rw.energyBoostHours>0){state.energyBoostUntil=Math.max(now(),state.energyBoostUntil||0)+rw.energyBoostHours*3600000;m.push('x5 энергия')}
  if(rw.maxEnergy>0){state.maxEnergy+=rw.maxEnergy;m.push('+'+rw.maxEnergy+' макс. энергии')}
+ if(rw.walletFee>0){state.walletFeePaid=true;state.walletFeePaidAt=now();m.push('Кошелёк активирован')}
  if(rw.premiumDays>0){state.premiumUntil=Math.max(now(),state.premiumUntil||0)+rw.premiumDays*86400000;m.push('Премиум')}
  return m.join(', ');
 }
@@ -568,6 +560,7 @@ async function payClaim(){
  if(payBusy||!tgInit())return 0;
  payBusy=true;let n=0;
  try{
+  if(state.gramPendAt&&now()-state.gramPendAt<7200000){try{const v=await payApi('gram_verify');if(!v.pending&&!v.retry){state.gramPendAt=0;save()}}catch(e){}}
   const j=await payApi('orders');const ids=[];
   if(!Array.isArray(state.appliedOrders))state.appliedOrders=[];
   for(const o of (j.list||[])){
@@ -580,7 +573,7 @@ async function payClaim(){
    ids.push(o.id);
   }
   if(ids.length)await payApi('ack',{ids});
-  if(n)render();
+  if(n){render();if(typeof renderWallet==='function')renderWallet()}
  }catch(e){}
  payBusy=false;return n;
 }
@@ -603,6 +596,45 @@ async function buyStars(item){
    }finally{starsBusy=false}
   });
  }catch(e){starsBusy=false;toast(PAY_ERR[e.message]||'Не удалось создать счёт. Попробуй позже')}
+}
+
+// ===== Оплата GRAM из кошелька игрока (TON Connect) =====
+// Комментарий к переводу: ячейка TON с 32 нулевыми битами и текстом заказа, упакованная в BOC (base64)
+function commentBoc(text){
+ const t=new TextEncoder().encode(text),data=new Uint8Array(4+t.length);data.set(t,4);
+ if(data.length>127)throw new Error('long');
+ const cell=[0,data.length*2,...data];
+ const boc=[0xb5,0xee,0x9c,0x72,1,1,1,1,0,cell.length,0,...cell];
+ let b='';boc.forEach(x=>{b+=String.fromCharCode(x)});return btoa(b);
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let gramBusy=false;
+async function buyGram(item){
+ if(gramBusy)return;
+ if(!tgInit())return toast('Открой игру из Telegram');
+ const w=tonUI&&tonUI.wallet;
+ if(!w)return toast('Сначала подключи кошелёк на вкладке GRAM');
+ if(w.account.chain!==MAINNET)return toast('Нужен кошелёк в основной сети (mainnet)');
+ gramBusy=true;
+ try{
+  let o;
+  try{o=await payApi('gram_order',{item})}
+  catch(e){
+   if(e.message==='already_paid'&&item==='walletFee'){state.walletFeePaid=true;save();render();renderWallet();toast('Подключение уже оплачено')}
+   else toast(PAY_ERR[e.message]||'Не удалось создать заказ. Попробуй позже');
+   return;
+  }
+  state.gramPendAt=now();save();
+  try{await tonUI.sendTransaction({validUntil:Math.floor(Date.now()/1000)+600,messages:[{address:o.to,amount:o.nano,payload:commentBoc(o.payload)}]})}
+  catch(e){toast('Оплата отменена или не прошла');return}
+  toast('Платёж отправлен. Жду подтверждения сети…');
+  let got=0;
+  for(let i=0;i<24&&!got;i++){
+   await sleep(5000);
+   try{const v=await payApi('gram_verify');if(v.paid)got=await payClaim();else if(!v.pending&&!v.retry){got=await payClaim();break}}catch(e){}
+  }
+  if(!got)toast('Платёж обрабатывается. Награда придёт автоматически');
+ }finally{gramBusy=false;if(typeof renderWallet==='function')renderWallet()}
 }
 function maxGpuLevel(){return Math.max(0,...state.gpus.map(g=>g.level||0))}
 function refLink(){const id=myTgId();return id?BOT_LINK+'?startapp=ref_'+id:BOT_LINK}
