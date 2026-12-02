@@ -507,12 +507,33 @@ function queueCloudSave(){
  },1800);
 }
 function save(){try{localStorage.setItem('cryptoEmpireSave',JSON.stringify(state));lastSave=now();queueCloudSave()}catch(e){}}
+let serverEngine=false,serverEngineBusy=false,nextEnginePoll=0;
+function applyServerGame(r){
+ state.coins=Number(r.coins)||0;state.energy=Number(r.energy)||0;state.maxEnergy=Number(r.max_energy)||3500;
+ state.minedTotal=Number(r.mined_total)||0;state.totalUpgrades=Number(r.total_upgrades)||0;state.totalMiningStarts=Number(r.total_mining_starts)||0;
+ state.gpus=Array.from({length:15},(_,i)=>({level:0,startedAt:0,endsAt:0,claimedUntil:0}));
+ (r.gpus||[]).forEach(x=>{const i=Number(x.index);if(i>=0&&i<15)state.gpus[i]={level:Number(x.level)||0,startedAt:x.started_at?Date.parse(x.started_at):0,endsAt:x.ends_at?Date.parse(x.ends_at):0,claimedUntil:x.claimed_until?Date.parse(x.claimed_until):0}});
+ state.lastEnergy=now();cloudRev=Number(r.rev)||cloudRev;save();renderGPUs();updateHeader();updateTimers();
+}
+async function refreshServerGame(action='state',gpu=null){
+ if(serverEngineBusy)return;
+ serverEngineBusy=true;
+ try{const r=await api('game_engine',{gameAction:action,gpu,newInstall:window.__ceNew===true});if(r.migration_status==='approved'){serverEngine=true;applyServerGame(r);nextEnginePoll=now()+5000;return r}return r}
+ finally{serverEngineBusy=false}
+}
 async function bootCloudState(){
- // Cloud copy is retained for reconciliation; never overwrite a local save
- // until coins, GPU state, claims and paid flags have authoritative server records.
- if(window.__ceNew&&tgInit()){
-  try{const r=await api('state_load');cloudRev=Number(r.rev)||0}
-  catch(e){console.warn('[Crypto Empire] cloud backup lookup unavailable',e.message)}
+ if(tgInit()){
+  try{
+   await api('sync',{mined:0,level:0,mining_ends:0});
+   if(window.__ceNew){
+    const r=await refreshServerGame('state');
+    if(r&&r.migration_status==='approved')toast('Серверная ферма активирована · прогресс сохраняется в облаке');
+   }else{
+    const r=await api('game_engine',{gameAction:'state',newInstall:false});
+    if(r.migration_status!=='approved')console.info('[Crypto Empire] legacy save awaits review');
+   }
+   const backup=await api('state_load');cloudRev=Number(backup.rev)||cloudRev;
+  }catch(e){console.warn('[Crypto Empire] server engine not activated:',e.message)}
  }
  cloudRestoreDone=true;
 }
@@ -601,8 +622,8 @@ document.querySelectorAll('[data-open-page]').forEach(b=>b.addEventListener('cli
 
 document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#earnTabs .tab').forEach(x=>x.classList.toggle('active',x===b));['bonuses','tasks','achievements'].forEach(k=>$('earn'+k[0].toUpperCase()+k.slice(1)).style.display=k===b.dataset.tab?'block':'none')}));
 document.addEventListener('click',e=>{
-let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;g.claimedUntil=0;state.totalMiningStarts++;state.dailyMiningStarts++;toast('Майнинг запущен на 2 часа');render();return}
-let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 25 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=upgradeEnergyCost(g.level);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;state.totalUpgrades++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
+let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(serverEngine){if(serverEngineBusy)return;refreshServerGame('start',i).then(()=>{state.dailyMiningStarts++;toast('Майнинг запущен на сервере на 2 часа');render()}).catch(e=>toast(e.message==='migration_review_required'?'Сохранение ожидает проверки перед запуском серверной фермы':'Не удалось запустить GPU: '+e.message));return}if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;g.claimedUntil=0;state.totalMiningStarts++;state.dailyMiningStarts++;toast('Майнинг запущен на 2 часа');render();return}
+let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(serverEngine){if(serverEngineBusy)return;refreshServerGame('upgrade',i).then(()=>{toast('GPU улучшена на сервере');render()}).catch(e=>toast(e.message==='not_enough_energy'?'Недостаточно энергии':e.message==='gpu_locked'?'Сначала прокачай предыдущую GPU до 25 уровня':'Не удалось улучшить GPU: '+e.message));return}if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 25 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=upgradeEnergyCost(g.level);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;state.totalUpgrades++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
 let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(kind==='daily'&&state.dailyAdViews>=15)return toast('Лимит ежедневных рекламных просмотров на сегодня — 15');let limits={coins:10,energy:15,turbo:30},r=state.adRewards[kind];if(kind!=='daily'){if(r.uses>=2)return toast('Эта рекламная награда сегодня уже использована 2 раза');if(now()-r.last<limits[kind]*60000)return toast('Награда будет доступна через '+Math.ceil((limits[kind]*60000-(now()-r.last))/60000)+' мин')}if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');if(adBusy)return;adBusy=true;window.CryptoEmpireAds.showRewarded(kind).then(ok=>{if(!ok)return toast('Просмотр не подтверждён');state.adCount++;state.totalAds++;if(kind==='daily'){state.coins+=250000;state.dailyAdViews++}else{r.uses++;r.last=now();if(kind==='coins')state.coins+=3000000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+2000);if(kind==='turbo')state.turboUntil=Math.max(now(),state.turboUntil)+1800000}toast('Награда начислена');render()}).catch(()=>toast('Не удалось загрузить рекламу')).finally(()=>{adBusy=false});return}
  let claimDaily=e.target.closest('[data-claim-daily]');
  if(claimDaily){let id=claimDaily.dataset.claimDaily;if(state.dailyTaskClaims[id])return;const rewards={ads5:500000,ads15:3000000,mining:300000};const ready={ads5:state.adCount>=5,ads15:state.adCount>=15,mining:state.dailyMiningStarts>0};if(!ready[id])return toast('Задание ещё не выполнено');state.dailyTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за ежедневное задание получена');render();return}
@@ -683,7 +704,7 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
 });
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
 ['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>buyGram(id));});
-function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*clanMult();g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
+function tick(){let t=now();if(serverEngine){if(t>=nextEnginePoll)refreshServerGame('state').catch(e=>console.warn('server game sync',e.message));updateHeader();updateTimers();updateEventBanner();renderAdInfo();return}regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*clanMult();g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
 // ===== Кошелёк: подключение через TON Connect + единоразовый платёж =====
 const FEE_RECEIVER='UQAX72keyBmirp-zfWBQPDNVKHNqNHo0xcaY_4sVPBxDE0bx'; // адрес проекта для приёма платежей
 const FEE_AMOUNT_NANO='100000000'; // 0.1 (в минимальных единицах, 1e-9)
