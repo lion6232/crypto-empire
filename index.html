@@ -842,22 +842,29 @@ function askNotify(){const w=window.Telegram&&window.Telegram.WebApp;if(!w||stat
  try{const u=w.initDataUnsafe&&w.initDataUnsafe.user;if(u&&u.allows_write_to_pm){state.askedNotify=true;save();return}
   w.requestWriteAccess(ok=>{state.askedNotify=true;save();if(ok)setTimeout(syncGame,500)})}catch(e){}}
 setTimeout(askNotify,6000);
-// ===== Реклама за награду (Adsgram) =====
-const ADSGRAM_BLOCK_ID='63199'; // числовой ID рекламного блока (Reward) из кабинета adsgram.ai
+// ===== Реклама за награду (Adsgram diagnostics) =====
+const ADSGRAM_BLOCK_ID='63199'; // Reward block из кабинета Adsgram
 (function(){
  let ctl=null;
+ const details=x=>{try{return typeof x==='string'?x:JSON.stringify(x)}catch(_){return String(x)}};
  window.CryptoEmpireAds={showRewarded(){
-  console.log('[Adsgram] Запуск rewarded-рекламы. Block ID:',ADSGRAM_BLOCK_ID);
+  console.log('[Adsgram] DIAGNOSTIC START', {blockId:ADSGRAM_BLOCK_ID, url:location.href, inTelegram:!!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)});
   if(!/^\d+$/.test(ADSGRAM_BLOCK_ID))return Promise.reject(new Error('not_configured'));
-  if(!window.Adsgram)return Promise.reject(new Error('sdk_missing'));
-  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID});
-   if(!ctl.__ceDebugEvents){ctl.__ceDebugEvents=true;
-    ctl.addEventListener('onBannerNotFound',()=>{console.warn('[Adsgram] onBannerNotFound');toast('Adsgram: тестовый баннер не найден (onBannerNotFound)')});
-    ctl.addEventListener('onError',()=>{console.error('[Adsgram] onError');toast('Adsgram: ошибка загрузки или показа (onError)')});
-    ctl.addEventListener('onTooLongSession',()=>toast('Adsgram: сессия слишком длинная — перезапусти игру'));
+  if(!window.Adsgram)return Promise.reject(new Error('sdk_missing: window.Adsgram отсутствует'));
+  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID,debug:true,debugConsole:true,debugBannerType:'RewardedVideo'});
+   if(!ctl.__ceDiagnosticEvents){ctl.__ceDiagnosticEvents=true;
+    ['onStart','onReward','onSkip','onComplete','onError','onBannerNotFound','onNonStopShow','onTooLongSession'].forEach(name=>{
+     ctl.addEventListener(name,event=>{console.warn('[Adsgram event]',name,details(event));if(name==='onBannerNotFound'||name==='onError')toast('Adsgram '+name+': '+details(event).slice(0,140));});
+    });
    }
-  }catch(e){console.error('[Adsgram] Ошибка инициализации:',e);return Promise.reject(e)}
-  return ctl.show().then(r=>{console.log('[Adsgram] Результат показа:',r);return !r||r.done!==false}).catch(r=>{console.error('[Adsgram] Ошибка показа:',r);if(r&&r.error===false)return false;const e=new Error((r&&r.description)||'no_ad');e.description=r&&r.description;e.state=r&&r.state;return Promise.reject(e)});
+  }catch(e){console.error('[Adsgram] INIT ERROR',e);toast('Adsgram init: '+(e.message||String(e)));return Promise.reject(e)}
+  return ctl.show().then(r=>{console.log('[Adsgram] SHOW RESOLVED',r);toast('Adsgram ответ: '+details(r).slice(0,150));return !!(r&&r.done===true)}).catch(r=>{
+   console.error('[Adsgram] SHOW REJECTED',r,'details=',details(r));
+   const msg='Adsgram отказ: '+(r&&r.description||r&&r.message||details(r)||'без описания')+'; state='+(r&&r.state||'?')+'; error='+(r&&r.error===true?'true':r&&r.error===false?'false':'?');
+   toast(msg.slice(0,190));
+   if(r&&r.error===false)return false;
+   const e=new Error(msg);e.description=r&&r.description;e.state=r&&r.state;e.details=details(r);return Promise.reject(e);
+  });
  }};
 })();
 applyPendingPrize();
