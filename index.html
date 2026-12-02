@@ -408,7 +408,7 @@ function dayKey(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d
 function regen(){let today=dayKey();if(state.adDate!==today){state.adDate=today;state.adCount=0;state.dailyAdViews=0;state.adRewards={coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}};}
 if(state.dailyTasksDate!==today){state.dailyTasksDate=today;state.dailyTaskClaims={ads5:false,ads15:false,mining:false};state.dailyMiningStarts=0;}
 if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheelAdViews=0;}
-let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(state.maxEnergy/43200000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
+let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(state.maxEnergy/86400000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
 function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1)*clanMult():0),0)}
 function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=state.rank;if($('profileGpu'))$('profileGpu').textContent=state.gpus.filter(g=>g.level>0).length+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2)}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=50}
@@ -553,7 +553,7 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
  adBusy=true;$('wheelAdUnlock').disabled=true;
  for(let i=state.wheelAdViews;i<2;i++){
   try{const ok=await window.CryptoEmpireAds.showRewarded('wheel');if(!ok){toast('Просмотр рекламы не подтверждён');break;}state.wheelAdViews++;state.adCount++;state.totalAds++;render();save();}
-  catch(e){toast('Adsgram: '+((e&& (e.description||e.message))||'ошибка показа'));break;}
+  catch(e){toast('Не удалось загрузить рекламу');break;}
  }
  adBusy=false;
  if(state.wheelAdViews===2)toast('Готово! Второй прокрут разблокирован');
@@ -842,38 +842,32 @@ function askNotify(){const w=window.Telegram&&window.Telegram.WebApp;if(!w||stat
  try{const u=w.initDataUnsafe&&w.initDataUnsafe.user;if(u&&u.allows_write_to_pm){state.askedNotify=true;save();return}
   w.requestWriteAccess(ok=>{state.askedNotify=true;save();if(ok)setTimeout(syncGame,500)})}catch(e){}}
 setTimeout(askNotify,6000);
-// Capture only Adsgram request status and safe error fields for mobile diagnosis.
-(function(){
- if(window.__ceAdsgramNetProbe)return;window.__ceAdsgramNetProbe=true;window.__adsgramNetLog=[];
- const safeSummary=value=>{
-  try{const o=typeof value==='string'?JSON.parse(value):value;if(o&&typeof o==='object'){const s={};['error','message','status','code','description','reason','detail'].forEach(k=>{if(o[k]!==undefined)s[k]=String(o[k]).slice(0,120)});return Object.keys(s).length?JSON.stringify(s):'response fields: '+Object.keys(o).slice(0,12).join(', ')}return String(value).slice(0,120)}catch(_){return String(value).slice(0,120)}
- };
- const record=(status,url,body)=>{if(!String(url).includes('adsgram.ai'))return;const item={status,url:String(url).split('?')[0],body:safeSummary(body)};window.__adsgramNetLog.push(item);console.warn('[Adsgram network]',item);toast('Adsgram API HTTP '+status+' · '+item.body.slice(0,125));};
- if(window.fetch){const original=window.fetch;window.fetch=function(){const args=arguments;return original.apply(this,args).then(response=>{const url=args[0]&&args[0].url||args[0];if(String(url).includes('adsgram.ai'))response.clone().text().then(body=>record(response.status,url,body)).catch(()=>record(response.status,url,'response body unavailable'));return response},error=>{const url=args[0]&&args[0].url||args[0];if(String(url).includes('adsgram.ai'))record('FETCH_ERROR',url,error&&error.message||error);throw error;});};}
- if(window.XMLHttpRequest){const xo=XMLHttpRequest.prototype.open,xs=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(method,url){this.__ceAdsgramUrl=url;return xo.apply(this,arguments)};XMLHttpRequest.prototype.send=function(){this.addEventListener('loadend',()=>{if(String(this.__ceAdsgramUrl).includes('adsgram.ai'))record(this.status,this.__ceAdsgramUrl,this.responseText||this.statusText||'empty response')});return xs.apply(this,arguments)};}
-})();
-// ===== Реклама за награду (Adsgram diagnostics) =====
-const ADSGRAM_BLOCK_ID='63199'; // Reward block из кабинета Adsgram
+// ===== Реклама за награду (Adsgram) =====
+const ADSGRAM_BLOCK_ID='63199'; // числовой ID рекламного блока (Reward) из кабинета adsgram.ai
 (function(){
  let ctl=null;
- const details=x=>{try{return typeof x==='string'?x:JSON.stringify(x)}catch(_){return String(x)}};
  window.CryptoEmpireAds={showRewarded(){
-  console.log('[Adsgram] DIAGNOSTIC START', {blockId:ADSGRAM_BLOCK_ID, url:location.href, inTelegram:!!(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)});
   if(!/^\d+$/.test(ADSGRAM_BLOCK_ID))return Promise.reject(new Error('not_configured'));
-  if(!window.Adsgram)return Promise.reject(new Error('sdk_missing: window.Adsgram отсутствует'));
-  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID,debug:true,debugConsole:true,debugBannerType:'RewardedVideo'});
-   if(!ctl.__ceDiagnosticEvents){ctl.__ceDiagnosticEvents=true;
-    ['onStart','onReward','onSkip','onComplete','onError','onBannerNotFound','onNonStopShow','onTooLongSession'].forEach(name=>{
-     ctl.addEventListener(name,event=>{console.warn('[Adsgram event]',name,details(event));if(name==='onBannerNotFound'||name==='onError')toast('Adsgram '+name+': '+details(event).slice(0,140));});
+  if(!window.Adsgram)return Promise.reject(new Error('sdk_missing'));
+  try{
+   if(!ctl){
+    ctl=window.Adsgram.init({
+     blockId:ADSGRAM_BLOCK_ID,
+     debug:true,
+     debugConsole:true,
+     debugBannerType:'RewardedVideo'
     });
+    ['onStart','onReward','onSkip','onComplete','onError','onBannerNotFound','onNonStopShow','onTooLongSession']
+     .forEach(eventName=>ctl.addEventListener(eventName,()=>console.info('[Crypto Empire / AdsGram]',eventName)));
    }
-  }catch(e){console.error('[Adsgram] INIT ERROR',e);toast('Adsgram init: '+(e.message||String(e)));return Promise.reject(e)}
-  return ctl.show().then(r=>{console.log('[Adsgram] SHOW RESOLVED',r);toast('Adsgram ответ: '+details(r).slice(0,150));return !!(r&&r.done===true)}).catch(r=>{
-   console.error('[Adsgram] SHOW REJECTED',r,'details=',details(r));
-   const msg='Adsgram отказ: '+(r&&r.description||r&&r.message||details(r)||'без описания')+'; state='+(r&&r.state||'?')+'; error='+(r&&r.error===true?'true':r&&r.error===false?'false':'?');
-   toast(msg.slice(0,190));
+  }catch(e){console.error('[Crypto Empire / AdsGram] init error:',e);return Promise.reject(e)}
+  return ctl.show().then(r=>{
+   console.info('[Crypto Empire / AdsGram] show result:',r);
+   return !r||r.done!==false;
+  }).catch(r=>{
+   console.error('[Crypto Empire / AdsGram] show error:',r);
    if(r&&r.error===false)return false;
-   const e=new Error(msg);e.description=r&&r.description;e.state=r&&r.state;e.details=details(r);return Promise.reject(e);
+   throw new Error((r&&r.description)||'no_ad');
   });
  }};
 })();
