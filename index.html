@@ -327,8 +327,8 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 </section>
 <section class="page" id="store">
  <div class="sectionhead"><h2>МАГАЗИН</h2><span>Усиления и сундуки</span></div>
- <div class="caption">СУНДУКИ — ЕДИНСТВЕННЫЙ ИСТОЧНИК GRAM</div>
- <div class="storeitem chest"><div class="storeicon">🎁</div><div class="storecopy"><strong>Базовый сундук</strong><span>Монеты · энергия · шанс получить 0.5–10 GRAM</span></div><button class="btn orange price" data-chest="basic">350 млн</button></div>
+ <div class="caption">СУНДУК УДАЧИ · РЕДКАЯ НАГРАДА GRAM</div>
+ <div class="storeitem chest"><div class="storeicon">🎁</div><div class="storecopy"><strong>Сундук удачи</strong><span>Монеты · энергия · крайне редкий шанс получить 0.5–10 GRAM</span></div><button class="btn orange price" data-chest="basic">350 млн</button></div>
  <div class="caption">ПОКУПКА ЭНЕРГИИ</div>
  <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>+1 000 энергии</strong><span>Стоимость: 5 000 000 монет</span></div><button class="btn green" id="buyEnergyCoins">5 млн 🪙</button></div>
  <div class="caption">ПОПОЛНЕНИЕ МОНЕТ · GRAM</div>
@@ -340,7 +340,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="btn" id="maxEnergyBoost">0.5 GRAM</button></div>
  <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="btn purple" id="premiumBoost">5 GRAM</button></div>
  <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">15 GRAM</button></div>
- <div class="notice">GRAM в игровом балансе можно получить только из сундуков. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
+ <div class="notice">GRAM можно получить в колесе фортуны или при открытии сундука удачи. Награда GRAM составляет от 0.5 до 10 GRAM. Шанс получить GRAM из сундука — 0.001%. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
 </section>
 <section class="page" id="friends">
  <div class="sectionhead"><h2>ДРУЗЬЯ</h2><span>Приглашай команду</span></div>
@@ -414,7 +414,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 </div>
 <div class="modal" id="wheelModal"><div class="modalcard">
  <div class="modalhead"><h3>🎡 КОЛЕСО ФОРТУНЫ</h3><button class="x" data-close="wheelModal">×</button></div>
- <div class="muted" style="text-align:center">Призы на секторах соответствуют возможному выигрышу</div><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><div class="wheel-prize p0">🪙<small>100K</small></div><div class="wheel-prize p1">🪙<small>250K</small></div><div class="wheel-prize p2">🪙<small>500K</small></div><div class="wheel-prize p3">⚡<small>200</small></div><div class="wheel-prize p4">⚡<small>500</small></div><div class="wheel-prize p5">💰<small>1M</small></div><div class="wheel-prize p6">💎<small>2M</small></div><div class="wheel-prize p7">💎<small>0.1 GRAM</small></div><span></span></div></div>
+ <div class="muted" style="text-align:center">Призы на секторах соответствуют возможному выигрышу</div><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><div class="wheel-prize p0">🪙<small>100K</small></div><div class="wheel-prize p1">🪙<small>250K</small></div><div class="wheel-prize p2">🪙<small>500K</small></div><div class="wheel-prize p3">⚡<small>200</small></div><div class="wheel-prize p4">⚡<small>500</small></div><div class="wheel-prize p5">💰<small>1M</small></div><div class="wheel-prize p6">💎<small>2M</small></div><div class="wheel-prize p7">💎<small>0.5–10 GRAM</small></div><span></span></div></div>
  <div class="muted" id="wheelStatus" style="text-align:center;margin:8px 0 12px">Бесплатный прокрут: доступен</div>
  <div class="two"><button class="btn dark" data-close="wheelModal">Закрыть</button><button class="btn orange" id="spinWheel">🎡 Бесплатно крутить</button></div>
  <button class="btn" id="wheelAdUnlock" style="width:100%;margin-top:10px">📺 Посмотреть 2 рекламы для второго прокрута</button>
@@ -422,9 +422,9 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <p class="muted" id="wheelResult" style="text-align:center"></p>
  </div></div>
 <div class="modal" id="chestModal"><div class="modalcard">
- <div class="modalhead"><h3>🎁 СУНДУК</h3><button class="x" data-close="chestModal">×</button></div>
+ <div class="modalhead"><h3>🎁 СУНДУК УДАЧИ</h3><button class="x" data-close="chestModal">×</button></div>
  <div style="font-size:68px;text-align:center;margin:12px">🎁</div><h2 style="text-align:center">Награда империи</h2>
- <p class="muted" style="text-align:center">Цена: 350 000 000 монет. Внутри может быть энергия, монеты для развития или от 0.5 до 10 GRAM. GRAM выпадает только из сундуков. Реальная оплата и выдача требуют серверной проверки.</p>
+ <p class="muted" style="text-align:center">Цена: 350 000 000 монет. Внутри — монеты, энергия или крайне редкая награда 0.5–10 GRAM. Вероятность GRAM из сундука — 0.001%.</p>
  <button class="btn orange" style="width:100%" id="openChest" disabled>Оплата ещё не подключена</button><p id="chestResult" style="text-align:center;color:var(--gold)"></p>
  </div></div>
 <div class="toast" id="toast"></div>
@@ -623,7 +623,7 @@ async function spinWheelNow(){
    energy500:{coins:0,energy:500,label:'+500 энергии',icon:'⚡'},
    coins1m:{coins:1000000,energy:0,label:'+1 000 000 монет',icon:'💰'},
    coins2m:{coins:2000000,energy:0,label:'+2 000 000 монет',icon:'💎'},
-   gram01:{coins:0,energy:0,label:'+0.1 GRAM',icon:'💎'}
+   gram01:{coins:0,energy:0,label:'+'+Number(result.gram_awarded||0).toFixed(2)+' GRAM',icon:'💎'}
   };
   const chosen=prizes[result.prize_key];
   if(!chosen)return toast('Сервер вернул неизвестный приз');
@@ -991,7 +991,7 @@ setInterval(tick,1000);
    ['👋','Добро пожаловать!','Ты строишь майнинг-империю: видеокарты добывают монеты, а ты их прокачиваешь и становишься богаче.'],
    ['⚒','Ферма','Нажми «▶ СТАРТ · 2 ЧАСА» — видеокарта работает 2 часа, монеты капают прямо в реальном времени. Закончилась сессия — запусти новую.'],
    ['⚡','Энергия и улучшения','Кнопка «Улучшить» тратит энергию и повышает уровень GPU, а значит и добычу. Энергия восстанавливается со временем. Следующая GPU открывается, когда предыдущая достигнет 25 уровня.'],
-   ['🎁','Награды и магазин','Забирай ежедневный бонус, выполняй задания и крути колесо фортуны 🎡. В магазине есть усиления и сундуки — сундуки единственный источник GRAM.'],
+   ['🎁','Награды и магазин','Забирай ежедневный бонус, выполняй задания и крути колесо фортуны 🎡. В магазине есть усиления и сундуки — GRAM можно получить в рулетке или из сундука удачи.'],
    ['🛡️','Друзья и клан','Приглашай друзей: 10% от их добычи твои, плюс 3 000 000 монет, когда друг прокачает GPU до 5 уровня. А в клане все получают +10% к добыче!']
   ]},
   en:{skip:'Skip',next:'Next ▶',go:'🚀 Start playing!',steps:[
