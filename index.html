@@ -513,7 +513,16 @@ function applyServerGame(r){
  state.minedTotal=Number(r.mined_total)||0;state.totalUpgrades=Number(r.total_upgrades)||0;state.totalMiningStarts=Number(r.total_mining_starts)||0;
  state.gpus=Array.from({length:15},(_,i)=>({level:0,startedAt:0,endsAt:0,claimedUntil:0}));
  (r.gpus||[]).forEach(x=>{const i=Number(x.index);if(i>=0&&i<15)state.gpus[i]={level:Number(x.level)||0,startedAt:x.started_at?Date.parse(x.started_at):0,endsAt:x.ends_at?Date.parse(x.ends_at):0,claimedUntil:x.claimed_until?Date.parse(x.claimed_until):0}});
- state.lastEnergy=now();cloudRev=Number(r.rev)||cloudRev;save();renderGPUs();updateHeader();updateTimers();
+ state.lastEnergy=now();cloudRev=Number(r.rev)||cloudRev;
+ const resetKey='ceResetRewardFlagsV1_'+myTgId();
+ if(tgInit()&&!localStorage.getItem(resetKey)){
+  state.achievementClaims={firstStart:false,firstUpgrade:false,open5:false,ads15:false,spin10:false};
+  state.localTaskClaims={firstGpu:false,upgrade10:false,open5:false,ads100:false};
+  state.dailyTaskClaims={ads5:false,ads15:false,mining:false};
+  state.dailyMiningStarts=0;state.totalMiningStarts=Number(r.total_mining_starts)||0;state.totalUpgrades=Number(r.total_upgrades)||0;
+  localStorage.setItem(resetKey,'1');
+ }
+ save();renderGPUs();updateHeader();updateTimers();
 }
 async function refreshServerGame(action='state',gpu=null){
  if(serverEngineBusy)return;
@@ -526,9 +535,7 @@ async function bootCloudState(){
   try{
    await api('sync',{mined:0,level:0,mining_ends:0});
    const r=await refreshServerGame('state');
-   if(r&&r.migration_status==='approved'){
-    toast('Серверная ферма активирована · прогресс загружен из облака');
-   }else{
+   if(!r||r.migration_status!=='approved'){
     console.info('[Crypto Empire] legacy save awaits review');
    }
    const backup=await api('state_load');cloudRev=Number(backup.rev)||cloudRev;
