@@ -294,7 +294,15 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 .buy-choice-card{border-color:#2b7890;background:linear-gradient(160deg,#172b45,#0b1428);padding:20px}.buy-choice-title{text-align:center;color:#f4f8ff;font-size:20px;margin:10px 0}
 .pay-choice{width:100%;display:flex;flex-direction:column;gap:5px;align-items:center;padding:17px 12px;border-radius:16px;margin-top:12px;border:1px solid #6b7f9d;font-size:17px;font-weight:900;cursor:pointer}.pay-choice span{font-size:12px;font-weight:650;opacity:.85}
 .stars-choice{background:linear-gradient(120deg,#ffe6a0,#f3a735);color:#202033;border-color:#ffe5a1}.gram-choice{background:linear-gradient(120deg,#5eeed2,#269ee8);color:#09213a;border-color:#a5fff1}
-@media(max-width:390px){.storeitem{gap:8px;padding:11px 9px}.storeicon{flex-basis:36px;width:36px;height:36px;font-size:23px}.store-buy{flex-basis:118px;min-height:60px}.store-buy b{font-size:12px}.store-buy span{font-size:11px}.storecopy strong{font-size:14px}.storecopy span{font-size:11px}}</style>
+@media(max-width:390px){.storeitem{gap:8px;padding:11px 9px}.storeicon{flex-basis:36px;width:36px;height:36px;font-size:23px}.store-buy{flex-basis:118px;min-height:60px}.store-buy b{font-size:12px}.store-buy span{font-size:11px}.storecopy strong{font-size:14px}.storecopy span{font-size:11px}}
+/* Premium rendered GPU artwork — visual-only layer; gameplay markup and handlers stay unchanged */
+.gpu-body{grid-template-columns:138px minmax(0,1fr);gap:12px}
+.gpu-visual.gpu-art{height:108px!important;min-width:0;overflow:visible!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center;padding:0!important}
+.gpu-visual.gpu-art:before,.gpu-visual.gpu-art:after{display:none!important;content:none!important}
+.gpu-visual.gpu-art svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 7px #000b) drop-shadow(0 0 7px var(--gpu-a,#49cfff55))}
+.gpu-visual.gpu-art .fan,.gpu-visual.gpu-art .chip{display:none!important}
+@media(max-width:390px){.gpu-body{grid-template-columns:108px minmax(0,1fr);gap:8px}.gpu-visual.gpu-art{height:82px!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -575,7 +583,7 @@ function isUnlocked(i){return i===0||state.gpus[i-1].level>=25}
 function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
 function gpuHTML(g,i){let unlocked=isUnlocked(i),level=g.level,rate=BASE_RATE[i]*level,progress=level/100*100,working=g.endsAt>now(),left=Math.max(0,g.endsAt-now());let time=working?`${Math.floor(left/3600000)}ч ${Math.floor(left%3600000/60000)}м`:'';let upCost=Math.floor(BASE_COST[i]*Math.pow(1.16,Math.max(0,level-1)));let eCost=upgradeEnergyCost(level);
 return `<article class="gpu" data-gpu-index="${i+1}" data-gpu-tier="${empireRank().rank}"><div class="gpu-top"><div class="gpu-name">GPU CORE ${i+1}</div><div class="gpu-state" data-gstate="${i}">${!unlocked?'ЗАКРЫТА':working?'● MINING · '+time:level>=100?'MAX LEVEL':'ГОТОВА'}</div></div>
-<div class="gpu-body"><div class="gpu-visual" data-tier="${empireRank().rank}"><span class="chip">GPU<br>CORE</span><span class="fan">✺</span><span class="fan">✺</span></div><div><div class="gpu-title">${GPU_NAMES[i]} · Уровень ${level||'—'}</div><div class="rate">${fmt(rate)} монет / сек</div><div class="progress"><span style="width:${progress}%"></span></div><div class="subtle">${unlocked?`Следующее улучшение: ⚡ ${eCost} энергии`:`Откроется на 25 уровне GPU ${i}`}</div></div></div>
+<div class="gpu-body"><div class="gpu-visual gpu-art" data-tier="${empireRank().rank}" aria-label="${GPU_NAMES[i]} graphics card"><svg viewBox="0 0 360 190" role="img" aria-hidden="true"><use href="assets/gpu-cards.svg#gpu-\${String(i+1).padStart(2,'0')}"></use></svg></div><div><div class="gpu-title">${GPU_NAMES[i]} · Уровень ${level||'—'}</div><div class="rate">${fmt(rate)} монет / сек</div><div class="progress"><span style="width:${progress}%"></span></div><div class="subtle">${unlocked?`Следующее улучшение: ⚡ ${eCost} энергии`:`Откроется на 25 уровне GPU ${i}`}</div></div></div>
 ${!unlocked?`<button class="btn dark" style="width:100%" disabled>🔒 Открой предыдущую GPU до 25 уровня</button>`:`<div class="gpu-actions"><button class="btn ${working?'dark':'green'}" data-start="${i}" ${working?'disabled':''}>${working?'⏳ РАБОТАЕТ':'▶ СТАРТ · 2 ЧАСА'}</button><button class="btn gold" data-upgrade="${i}" ${level>=100?'disabled':''}>⚡ Улучшить · ${eCost} энергии</button></div>`}
 </article>`}
 function renderGPUs(){$('gpuList').innerHTML=state.gpus.map(gpuHTML).join('')}
