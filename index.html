@@ -425,8 +425,8 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 <div class="modal" id="chestModal"><div class="modalcard">
  <div class="modalhead"><h3>🎁 СУНДУК УДАЧИ</h3><button class="x" data-close="chestModal">×</button></div>
  <div style="font-size:68px;text-align:center;margin:12px">🎁</div><h2 style="text-align:center">Награда империи</h2>
- <p class="muted" style="text-align:center">Цена: 350 000 000 монет. Внутри — монеты, энергия или крайне редкая награда 0.5–10 GRAM. </p>
- <button class="btn orange" style="width:100%" id="openChest" disabled>Оплата ещё не подключена</button><p id="chestResult" style="text-align:center;color:var(--gold)"></p>
+ <p class="muted" style="text-align:center">Цена: 350 000 000 монет. Награда определяется сервером: 60% — монеты, 35% — энергия, 5% — GRAM (0.5–10). Шанс 10 GRAM — 0.01%.</p>
+ <button class="btn orange" style="width:100%" id="openChest">🎁 Открыть за 350 000 000 монет</button><p id="chestResult" style="text-align:center;color:var(--gold)"></p>
  </div></div>
 <div class="toast" id="toast"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -642,7 +642,29 @@ let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(kind==='da
 $('dailyClaim').addEventListener('click',async()=>{if(serverEngine){try{const r=await api('game_claim',{claimKey:'daily'});state.coins=Number(r.coins);state.lastDaily=dayKey();state.dailyDay=(state.dailyDay+1)%7;toast('Ежедневный бонус начислен сервером');render()}catch(e){toast(e.message==='already_claimed'?'Ежедневный бонус уже получен':'Не удалось получить бонус: '+e.message)}return}let d=dayKey();if(state.lastDaily===d)return toast('Ежедневный бонус уже получен');let yd=new Date();yd.setDate(yd.getDate()-1);let yesterday=dayKey(yd);if(state.lastDaily && state.lastDaily!==yesterday)state.dailyDay=0;state.coins+=DAILY_REWARDS[Math.min(state.dailyDay,6)];state.dailyDay=(state.dailyDay+1)%7;state.lastDaily=d;toast('Ежедневный бонус начислен!');render()});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.remove('show')));
 $('wheelOpen').addEventListener('click',()=>{$('wheelModal').classList.add('show');renderWheelStatus()});
-$('openChest').addEventListener('click',()=>toast('Сначала подключается оплата и серверная проверка сундука.'));
+let chestBusy=false,chestRequestId=null;
+$('openChest').addEventListener('click',async()=>{
+ if(chestBusy)return;
+ if(!tgInit())return toast('Открой игру из Telegram');
+ if(!serverEngine){
+  try{await refreshServerGame('state')}catch(e){return toast('Не удалось подключить серверную ферму')}
+ }
+ if(!serverEngine)return toast('Серверная ферма ещё не активирована');
+ if(state.coins<350000000)return toast('Для сундука нужно 350 000 000 монет');
+ if(!chestRequestId)chestRequestId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2));
+ chestBusy=true;$('openChest').disabled=true;$('openChest').textContent='Открываем сундук…';$('chestResult').textContent='';
+ try{
+  const r=await api('chest_open',{requestId:chestRequestId});
+  chestRequestId=null;state.coins=Number(r.coins)||0;state.energy=Number(r.energy)||0;state.ton=Number(r.gram_balance)||0;state.lastEnergy=now();
+  $('chestResult').textContent='🎉 '+(r.label||((r.reward_type==='gram'?r.reward_value+' GRAM':r.reward_value)));
+  toast('Сундук открыт! Награда начислена сервером');render();
+ }catch(e){
+  const msg=e.message==='not_enough_coins'?'Недостаточно монет':e.message==='migration_review_required'?'Игровой аккаунт ещё не активирован':'Не удалось открыть сундук: '+e.message;
+  toast(msg);
+ }finally{
+  chestBusy=false;$('openChest').disabled=false;$('openChest').textContent='🎁 Открыть за 350 000 000 монет';
+ }
+});
 function applyPendingPrize(){
  const p=state.pendingPrize;if(!p)return;
  state.coins+=p.coins||0;state.energy=Math.min(state.maxEnergy,state.energy+(p.energy||0));
