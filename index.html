@@ -228,6 +228,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 <div class="toast" id="toast"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
@@ -583,6 +584,17 @@ function askNotify(){const w=window.Telegram&&window.Telegram.WebApp;if(!w||stat
  try{const u=w.initDataUnsafe&&w.initDataUnsafe.user;if(u&&u.allows_write_to_pm){state.askedNotify=true;save();return}
   w.requestWriteAccess(ok=>{state.askedNotify=true;save();if(ok)setTimeout(syncGame,500)})}catch(e){}}
 setTimeout(askNotify,6000);
+// ===== Реклама за награду (Adsgram) =====
+const ADSGRAM_BLOCK_ID='63119'; // числовой ID рекламного блока (Reward) из кабинета adsgram.ai
+(function(){
+ let ctl=null;
+ window.CryptoEmpireAds={showRewarded(){
+  if(!/^\d+$/.test(ADSGRAM_BLOCK_ID))return Promise.reject(new Error('not_configured'));
+  if(!window.Adsgram)return Promise.reject(new Error('sdk_missing'));
+  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID})}catch(e){return Promise.reject(e)}
+  return ctl.show().then(r=>!r||r.done!==false).catch(r=>{if(r&&r.error===false)return false;throw new Error((r&&r.description)||'no_ad')});
+ }};
+})();
 applyPendingPrize();
 tick();
 const tg=window.Telegram&&window.Telegram.WebApp;
