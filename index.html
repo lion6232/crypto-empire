@@ -148,7 +148,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="btn orange" id="coinPack">15 GRAM</button></div>
  <div class="caption">⭐ МАГАЗИН ЗВЁЗД</div><p class="muted" style="text-align:center">Оплата через Telegram Stars</p>
  <div class="storeitem"><div class="storeicon">🪙</div><div class="storecopy"><strong>200 млн монет</strong><span>Мгновенное пополнение</span></div><button class="btn gold" id="starsCoins">⭐ 40</button></div>
- <div class="notice">GRAM в игровом балансе можно получить только из сундуков. Энергию можно получить за рекламу или купить за монеты. Реальные GRAM-платежи и Stars требуют подключения платёжного API.</div>
+ <div class="notice">GRAM в игровом балансе можно получить только из сундуков. Энергию можно получить за рекламу или купить за монеты. Покупки за ⭐ Telegram Stars работают, оплата GRAM из кошелька скоро появится.</div>
 </section>
 <section class="page" id="friends">
  <div class="sectionhead"><h2>ДРУЗЬЯ</h2><span>Приглашай команду</span></div>
@@ -277,14 +277,14 @@ const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200
 const ENERGY_COST=[20,24,28,32,36,40,44,48,52,56,60,64,68,72,76];
 const upgradeEnergyCost=(level)=>Math.min(300,20+Math.floor(level*2.8));
 const DEFAULT={coins:25000,ton:0,energy:1000,maxEnergy:3500,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:dayKey(),dailyDay:0,turboUntil:0,spinDay:'',rank:120,
-dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,walletFeePaid:false,walletAddress:'',minedTotal:0,refCredited:0,event:null,askedNotify:false,
+dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,walletFeePaid:false,walletAddress:'',energyBoostUntil:0,premiumUntil:0,appliedOrders:[],minedTotal:0,refCredited:0,event:null,askedNotify:false,
 localTaskClaims:{firstGpu:false,upgrade10:false,open5:false,ads100:false},
 achievementClaims:{firstStart:false,firstUpgrade:false,open5:false,ads15:false,spin10:false},
 totalAds:0,totalMiningStarts:0,totalUpgrades:0,totalSpins:0,
 wheelDate:dayKey(),wheelSpins:0,wheelAdViews:0
 };
 let state;try{state={...DEFAULT,...JSON.parse(localStorage.getItem('cryptoEmpireSave')||'{}')};state.gpus=state.gpus||DEFAULT.gpus;state.adRewards=state.adRewards||structuredClone(DEFAULT.adRewards);
-for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievementClaims','totalAds','totalMiningStarts','totalUpgrades','totalSpins','wheelDate','wheelSpins','wheelAdViews','dailyMiningStarts','dailyAdViews','pendingPrize','walletFeePaid','walletAddress','minedTotal','refCredited','event','askedNotify'])if(state[k]===undefined)state[k]=DEFAULT[k];
+for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievementClaims','totalAds','totalMiningStarts','totalUpgrades','totalSpins','wheelDate','wheelSpins','wheelAdViews','dailyMiningStarts','dailyAdViews','pendingPrize','walletFeePaid','walletAddress','energyBoostUntil','premiumUntil','appliedOrders','minedTotal','refCredited','event','askedNotify'])if(state[k]===undefined)state[k]=DEFAULT[k];
 state.dailyTaskClaims=state.dailyTaskClaims||structuredClone(DEFAULT.dailyTaskClaims);
 state.localTaskClaims=state.localTaskClaims||structuredClone(DEFAULT.localTaskClaims);
 state.achievementClaims=state.achievementClaims||structuredClone(DEFAULT.achievementClaims);
@@ -296,8 +296,8 @@ function dayKey(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d
 function regen(){let today=dayKey();if(state.adDate!==today){state.adDate=today;state.adCount=0;state.dailyAdViews=0;state.adRewards={coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}};}
 if(state.dailyTasksDate!==today){state.dailyTasksDate=today;state.dailyTaskClaims={ads5:false,ads15:false,mining:false};state.dailyMiningStarts=0;}
 if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheelAdViews=0;}
-let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(state.maxEnergy/86400000)*(evOn('energy')?5:1));state.lastEnergy=now()}
-function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1):0),0)}
+let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(state.maxEnergy/86400000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
+function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1):0),0)}
 function updateHeader(){regen();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=`${Math.floor(state.energy)}/${state.maxEnergy}`;$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent=state.rank;$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=state.gpus.filter(g=>g.level>0).length+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=state.rank;if($('profileGpu'))$('profileGpu').textContent=state.gpus.filter(g=>g.level>0).length+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2)}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=50}
 function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
@@ -448,8 +448,9 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
  render();save();
 });
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
-['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack','starsCoins'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>toast('Платёжный сценарий появится после подключения Telegram Payments / GRAM.'));});
-function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1);g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
+['pack05','pack1','pack2','energyBoost','maxEnergyBoost','premiumBoost','coinPack'].forEach(id=>{let el=$(id);if(el)el.addEventListener('click',()=>toast('Оплата GRAM из кошелька скоро появится.'));});
+if($('starsCoins'))$('starsCoins').addEventListener('click',()=>buyStars('stars_coins200'));
+function tick(){let t=now();regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1);g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
 // ===== Кошелёк: подключение через TON Connect + единоразовый платёж =====
 const FEE_RECEIVER='UQAX72keyBmirp-zfWBQPDNVKHNqNHo0xcaY_4sVPBxDE0bx'; // адрес проекта для приёма платежей
 const FEE_AMOUNT_NANO='100000000'; // 0.1 (в минимальных единицах, 1e-9)
@@ -543,6 +544,66 @@ async function api(action,data){
  return j;
 }
 const apiErr=e=>toast(ERR[e.message]||'Нет связи с сервером. Попробуй позже');
+
+// ===== Платежи (Telegram Stars) =====
+const PAY_URL='https://duftkzlsfuztquhipixs.supabase.co/functions/v1/pay';
+const PAY_ERR={too_many:'Слишком много попыток, подожди несколько минут',unauthorized:'Открой игру из Telegram'};
+let payBusy=false,starsBusy=false;
+async function payApi(action,data){
+ const initData=tgInit();if(!initData)throw new Error('unauthorized');
+ const r=await fetch(PAY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData,action},data||{}))});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||!j.ok)throw new Error(j.error||'server');
+ return j;
+}
+function applyReward(rw){
+ const m=[];
+ if(rw.coins>0){state.coins+=rw.coins;m.push('+'+fmt(rw.coins)+' монет')}
+ if(rw.energyBoostHours>0){state.energyBoostUntil=Math.max(now(),state.energyBoostUntil||0)+rw.energyBoostHours*3600000;m.push('x5 энергия')}
+ if(rw.maxEnergy>0){state.maxEnergy+=rw.maxEnergy;m.push('+'+rw.maxEnergy+' макс. энергии')}
+ if(rw.premiumDays>0){state.premiumUntil=Math.max(now(),state.premiumUntil||0)+rw.premiumDays*86400000;m.push('Премиум')}
+ return m.join(', ');
+}
+async function payClaim(){
+ if(payBusy||!tgInit())return 0;
+ payBusy=true;let n=0;
+ try{
+  const j=await payApi('orders');const ids=[];
+  if(!Array.isArray(state.appliedOrders))state.appliedOrders=[];
+  for(const o of (j.list||[])){
+   if(!state.appliedOrders.includes(o.id)){
+    const m=applyReward(o.reward||{});
+    state.appliedOrders.push(o.id);
+    if(state.appliedOrders.length>300)state.appliedOrders=state.appliedOrders.slice(-300);
+    save();n++;toast('✅ Покупка получена: '+m);
+   }
+   ids.push(o.id);
+  }
+  if(ids.length)await payApi('ack',{ids});
+  if(n)render();
+ }catch(e){}
+ payBusy=false;return n;
+}
+async function buyStars(item){
+ if(starsBusy)return;
+ const w=window.Telegram&&window.Telegram.WebApp;
+ if(!tgInit()||!w||typeof w.openInvoice!=='function')return toast('Открой игру из Telegram (нужна свежая версия приложения)');
+ starsBusy=true;
+ try{
+  const j=await payApi('stars_invoice',{item});
+  w.openInvoice(j.link,async status=>{
+   try{
+    if(status==='paid'){
+     toast('Оплата прошла, начисляю…');let got=0;
+     for(const d of [500,2000,4000,8000]){await new Promise(r=>setTimeout(r,d));got=await payClaim();if(got)break}
+     if(!got)toast('Оплата принята. Награда придёт в течение минуты');
+    }else if(status==='cancelled')toast('Оплата отменена');
+    else if(status==='failed')toast('Оплата не прошла');
+    else toast('Платёж обрабатывается');
+   }finally{starsBusy=false}
+  });
+ }catch(e){starsBusy=false;toast(PAY_ERR[e.message]||'Не удалось создать счёт. Попробуй позже')}
+}
 function maxGpuLevel(){return Math.max(0,...state.gpus.map(g=>g.level||0))}
 function refLink(){const id=myTgId();return id?BOT_LINK+'?startapp=ref_'+id:BOT_LINK}
 function renderFriends(){
@@ -558,7 +619,7 @@ async function syncGame(){
   gameMe=j.me;if(j.event&&j.event.until>now()&&(!state.event||state.event.until!==j.event.until)){state.event=j.event;save();toast(j.event.type==='gold'?'💰 Золотое время: x2 монет!':'🔋 Заряд энергии: x5 быстрее!')}updateEventBanner();
   const total=Number(j.me.ref_income||0)+Number(j.me.ref_bonus||0);
   if(total>(state.refCredited||0)){const add=total-(state.refCredited||0);state.coins+=add;state.refCredited=total;save();toast('Рефералы: +'+fmt(add)+' монет')}
-  renderFriends();
+  renderFriends();payClaim();
  }catch(e){}
  syncBusy=false;
 }
@@ -615,6 +676,8 @@ document.querySelector('[data-page="clan"]').addEventListener('click',loadClan);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncGame()});
 setInterval(()=>{if(!document.hidden)syncGame()},120000);
 setTimeout(syncGame,1500);
+setTimeout(payClaim,2500);
+function premOn(){return (state.premiumUntil||0)>now()}
 function evOn(t){return !!(state.event&&state.event.type===t&&state.event.until>now())}
 function updateEventBanner(){const b=$('eventBanner');if(!b)return;const e=state.event;
  if(e&&e.until>now()){b.style.display='';$('eventIcon').textContent=e.type==='gold'?'💰':'🔋';$('eventTitle').textContent=e.type==='gold'?'Золотое время: x2 монет за всё':'Заряд энергии: x5 быстрее';$('eventLeft').textContent='Осталось '+Math.ceil((e.until-now())/60000)+' мин'}else b.style.display='none'}
@@ -637,7 +700,7 @@ applyPendingPrize();
 tick();
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();if(tg.setHeaderColor)tg.setHeaderColor('#070b1b');if(tg.setBackgroundColor)tg.setBackgroundColor('#070b1b')}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else tick()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{tick();payClaim()}});
 window.addEventListener('pagehide',save);
 render();
 setInterval(tick,1000);
