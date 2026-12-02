@@ -850,7 +850,7 @@ const ADSGRAM_BLOCK_ID='63199'; // числовой ID рекламного бл
   console.log('[Adsgram] Запуск rewarded-рекламы. Block ID:',ADSGRAM_BLOCK_ID);
   if(!/^\d+$/.test(ADSGRAM_BLOCK_ID))return Promise.reject(new Error('not_configured'));
   if(!window.Adsgram)return Promise.reject(new Error('sdk_missing'));
-  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID,debug:true,debugConsole:true,debugBannerType:'RewardedVideo'});
+  try{ctl=ctl||window.Adsgram.init({blockId:ADSGRAM_BLOCK_ID});
    if(!ctl.__ceDebugEvents){ctl.__ceDebugEvents=true;
     ctl.addEventListener('onBannerNotFound',()=>{console.warn('[Adsgram] onBannerNotFound');toast('Adsgram: тестовый баннер не найден (onBannerNotFound)')});
     ctl.addEventListener('onError',()=>{console.error('[Adsgram] onError');toast('Adsgram: ошибка загрузки или показа (onError)')});
