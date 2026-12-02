@@ -525,12 +525,11 @@ async function bootCloudState(){
  if(tgInit()){
   try{
    await api('sync',{mined:0,level:0,mining_ends:0});
-   if(window.__ceNew){
-    const r=await refreshServerGame('state');
-    if(r&&r.migration_status==='approved')toast('Серверная ферма активирована · прогресс сохраняется в облаке');
+   const r=await refreshServerGame('state');
+   if(r&&r.migration_status==='approved'){
+    toast('Серверная ферма активирована · прогресс загружен из облака');
    }else{
-    const r=await api('game_engine',{gameAction:'state',newInstall:false});
-    if(r.migration_status!=='approved')console.info('[Crypto Empire] legacy save awaits review');
+    console.info('[Crypto Empire] legacy save awaits review');
    }
    const backup=await api('state_load');cloudRev=Number(backup.rev)||cloudRev;
   }catch(e){console.warn('[Crypto Empire] server engine not activated:',e.message)}
