@@ -843,7 +843,7 @@ function askNotify(){const w=window.Telegram&&window.Telegram.WebApp;if(!w||stat
   w.requestWriteAccess(ok=>{state.askedNotify=true;save();if(ok)setTimeout(syncGame,500)})}catch(e){}}
 setTimeout(askNotify,6000);
 // ===== Реклама за награду (Adsgram) =====
-const ADSGRAM_BLOCK_ID='63119'; // числовой ID рекламного блока (Reward) из кабинета adsgram.ai
+const ADSGRAM_BLOCK_ID='63199'; // числовой ID рекламного блока (Reward) из кабинета adsgram.ai
 (function(){
  let ctl=null;
  window.CryptoEmpireAds={showRewarded(){
