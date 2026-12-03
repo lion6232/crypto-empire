@@ -1614,7 +1614,7 @@ bootCloudState().finally(()=>{render();tick();setInterval(tick,1000)});
   const id=nextId();
   if(!id){schedule();return;}
   idEl.textContent=id;
-  amountEl.textContent=(rand(5,700)/10).toFixed(1)+' GRAM';
+  amountEl.textContent=(rand(5,100)/10).toFixed(1)+' GRAM';
   banner.classList.add('ce-show');
   hideTimer=setTimeout(()=>{banner.classList.remove('ce-show');schedule()},8500);
  }
