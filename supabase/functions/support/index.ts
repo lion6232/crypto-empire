@@ -61,13 +61,13 @@ async function webhook(req:Request){
   }
   if(/^\/start(?:@\w+)?(?:\s|$)/.test(text)){
    const t=text.split(/\s+/,2)[1]||"";
-   if(!/^[A-Za-z0-9_-]{32,64}$/.test(t)){await send(chat,"Открой игру → Профиль → Поддержка, чтобы связать аккаунт.");return new Response("ok")}
+   if(!/^[A-Za-z0-9_-]{32,64}$/.test(t)){await send(chat,"👋 Добро пожаловать в поддержку Crypto Empire!\n\nЗдесь можно получить помощь с игрой, аккаунтом и покупками.\n\nЧтобы написать нам, открой игру → Профиль → Поддержка и нажми кнопку перехода в бот. После подключения просто отправь свой вопрос — мы получим его и ответим здесь. 💬");return new Response("ok")}
    const {data:l}=await db.from("ce_support_links").select("id,tg_id").eq("token_hash",await sha(t)).is("used_at",null).gt("expires_at",new Date().toISOString()).maybeSingle();
    if(!l){await send(chat,"Ссылка устарела. Получи новую в профиле игры.");return new Response("ok")}
    const {data:used}=await db.from("ce_support_links").update({used_at:new Date().toISOString()}).eq("id",l.id).is("used_at",null).select("id").maybeSingle();
    if(!used){await send(chat,"Ссылка уже использована. Получи новую в игре.");return new Response("ok")}
    const {error}=await db.from("ce_support_chats").upsert({tg_id:l.tg_id,chat_id:chat,username:m.from.username||null,first_name:String(m.from.first_name||"").slice(0,80)||null,linked_at:new Date().toISOString()},{onConflict:"tg_id"});
-   if(error)throw error;await send(chat,"👋 Аккаунт Crypto Empire подключён. Напиши свой вопрос одним или несколькими текстовыми сообщениями.");return new Response("ok")
+   if(error)throw error;await send(chat,"👋 Добро пожаловать в поддержку Crypto Empire!\n\n✅ Твой игровой аккаунт успешно подключён.\n\nЕсли нужна помощь с игрой, аккаунтом или покупками — просто напиши сюда. Мы получим твоё сообщение и ответим в этом чате. 💬");return new Response("ok")
   }
   if(!text){await send(chat,"Пока принимаю только текстовые сообщения.");return new Response("ok")}
   if(text.length>3500){await send(chat,"Слишком длинное сообщение. Раздели его на части до 3500 символов.");return new Response("ok")}
@@ -81,7 +81,7 @@ async function webhook(req:Request){
   const {data:p}=await db.from("ce_players").select("first_name,username").eq("tg_id",c.tg_id).maybeSingle();
   const title="📩 Crypto Empire · новое обращение\nИгрок: "+(p?.first_name||m.from.first_name||"Игрок")+(p?.username?" @"+p.username:"")+"\nTelegram ID: "+c.tg_id+"\nСообщение #"+saved.id+"\n\n"+text+"\n\nОтвет: /reply "+saved.id+" текст";
   for(const id of ADMIN_IDS){try{await send(id,title)}catch(e){console.error("admin notification failed",String(e))}}
-  await send(chat,"✅ Сообщение отправлено. Номер обращения: #"+saved.id);return new Response("ok")
+  await send(chat,"✅ Мы получили твоё сообщение!\n\nНомер обращения: #"+saved.id+"\n\nОно передано команде поддержки Crypto Empire. Мы рассмотрим вопрос и ответим тебе здесь. Повторно отправлять то же сообщение не нужно. 💬");return new Response("ok")
  }catch(e){await db.from("ce_support_processed_updates").delete().eq("update_id",Number(u.update_id));console.error("support webhook failed",String(e));return new Response("retry",{status:500})}
 }
 Deno.serve(async(req:Request)=>{
