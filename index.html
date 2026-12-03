@@ -309,6 +309,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 .empire-top-period{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin-top:16px;padding:10px 12px;border:1px solid #84622e;border-radius:12px;background:#080e1bc9;color:#f5cf79;font-size:10px;font-weight:900}.empire-top-period b{color:#b8cce0}
 .empire-top-podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end;margin:14px 0}.empire-top-prize{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:116px;padding:10px 4px;border:1px solid;border-radius:15px;background:linear-gradient(160deg,#1a2638,#0b1220);box-shadow:0 8px 18px #0005}.empire-top-prize .medal{font-size:25px}.empire-top-prize small{font-size:9px;font-weight:900;letter-spacing:.8px;color:#c0cde0;margin-top:4px}.empire-top-prize strong{font-size:29px;line-height:1.1;margin-top:4px}.empire-top-prize em{font-style:normal;font-size:10px;font-weight:900;letter-spacing:1px}.empire-top-prize.gold{min-height:136px;border-color:#e6b64c;background:linear-gradient(160deg,#4a3518,#111827 75%);color:#ffd875}.empire-top-prize.silver{border-color:#8da7c4;color:#dceaff}.empire-top-prize.bronze{border-color:#b87d50;color:#f1b887}
 .empire-top-panel{overflow:hidden;margin:14px 0;padding:14px;border:1px solid #284b65;border-radius:17px;background:linear-gradient(145deg,#14243a,#0b1423);box-shadow:0 9px 22px #0005}.empire-top-panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}.empire-top-panelhead>div{display:flex;flex-direction:column;gap:4px}.empire-top-panelhead b{font-size:13px;letter-spacing:1px;color:#e4f3ff}.empire-top-panelhead small{font-size:10px;color:#91a9c0}.empire-top-live{font-size:9px;font-weight:900;color:#5ce6c1;white-space:nowrap}.empire-top-columns{display:flex;justify-content:space-between;padding:9px 8px;border-radius:8px;background:#08111f;color:#7897b4;font-size:9px;font-weight:900;letter-spacing:.5px}.empire-top-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 12px 20px}.empire-top-empty>div{font-size:32px;margin-bottom:8px}.empire-top-empty b{font-size:14px;color:#e8f2ff}.empire-top-empty span{max-width:290px;margin-top:6px;font-size:11px;line-height:1.5;color:#91a9c0}.empire-top-me{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;padding:11px 10px;border:1px solid #37536b;border-radius:11px;background:#0a1524}.empire-top-me span{font-size:10px;font-weight:900;color:#70e6d1;letter-spacing:.8px}.empire-top-me>b{grid-column:2;grid-row:1/3;color:#d9eaff;font-size:20px}.empire-top-me small{font-size:10px;color:#8fa8c0}.empire-top-rewards .empire-top-panelhead>span{font-size:11px;color:#f2ce7a;font-weight:900}.empire-top-rewardlist{display:grid;grid-template-columns:1fr 1fr;gap:7px}.empire-top-rewardlist>div{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:9px 8px;border:1px solid #263c54;border-radius:9px;background:#0a1524;font-size:11px}.empire-top-rewardlist b{color:#c2d3e5;font-weight:700}.empire-top-rewardlist strong{color:#f3cc75;white-space:nowrap;font-size:11px}.empire-top-total{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(90deg,#453318,#172237);color:#e8c574;font-size:10px;font-weight:900}.empire-top-total b{color:#ffe29a}.empire-top-note{padding:4px 5px 12px;color:#829bb2;font-size:10px;line-height:1.55}
+.empire-top-rows{display:flex;flex-direction:column;gap:7px;padding:10px 0}.empire-top-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 8px;border:1px solid #263c54;border-radius:10px;background:#0a1524}.empire-top-place{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#233653;color:#f2cf7a;font-weight:900;font-size:12px}.empire-top-player{min-width:0;display:flex;flex-direction:column;gap:3px}.empire-top-player b{font-size:12px;color:#e4f3ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empire-top-player small{font-size:9px;color:#8fa8c0}.empire-top-row>strong{font-size:12px;color:#70e6c1;white-space:nowrap}
 @media(max-width:360px){.empire-top-hero{padding:16px}.empire-top-hero h1{font-size:22px}.empire-top-prize{min-height:108px}.empire-top-prize.gold{min-height:126px}.empire-top-rewardlist>div{font-size:10px}.empire-top-rewardlist strong{font-size:10px}}
 </style>
 </head>
@@ -443,10 +444,11 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
   <div class="empire-top-prize bronze"><span class="medal">🥉</span><small>3 МЕСТО</small><strong>10</strong><em>GRAM</em></div>
  </div>
  <div class="empire-top-panel">
-  <div class="empire-top-panelhead"><div><b>ТАБЛИЦА ЛИДЕРОВ</b><small>Только подтверждённая добыча монет</small></div><span class="empire-top-live">● МЕСЯЧНЫЙ ТОП</span></div>
+  <div class="empire-top-panelhead"><div><b>ТАБЛИЦА ЛИДЕРОВ</b><small>Только подтверждённая сервером добыча</small></div><span class="empire-top-live">● МЕСЯЧНЫЙ ТОП</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px"><span style="font-size:10px;color:#91a9c0;font-weight:800">ПЕРИОД UTC</span><select id="empireTopMonth" class="btn dark" style="padding:8px 10px;font-size:11px;max-width:150px"></select></div>
   <div class="empire-top-columns"><span>МЕСТО / TELEGRAM ID</span><span>ДОБЫТО ЗА МЕСЯЦ</span></div>
-  <div class="empire-top-empty"><div>🏆</div><b>Рейтинг скоро появится</b><span>Подключаем серверный учёт месячной добычи. Здесь появятся участники, их места и количество добытых монет.</span></div>
-  <div class="empire-top-me"><span>ТВОЁ МЕСТО</span><b>—</b><small>Личный результат появится после подключения рейтинга</small></div>
+  <div id="empireTopRows" class="empire-top-empty"><div>⏳</div><b>Загружаем рейтинг</b><span>Получаем подтверждённые серверные результаты</span></div>
+  <div class="empire-top-me"><span>ТВОЁ МЕСТО</span><b id="empireTopMyRank">—</b><small id="empireTopMyMined">Твой результат за выбранный месяц</small></div>
  </div>
  <div class="empire-top-panel empire-top-rewards">
   <div class="empire-top-panelhead"><div><b>ПРИЗОВОЙ ФОНД</b><small>Награды получают первые 10 участников</small></div><span>GRAM 💎</span></div>
@@ -686,10 +688,42 @@ function renderWheelStatus(){
 }
 function render(){unlockNext();updateHeader();renderGPUs();renderEarn();renderWallet();save()}
 function updateTimers(){document.querySelectorAll('[data-gstate]').forEach(el=>{const g=state.gpus[+el.dataset.gstate];if(g&&g.endsAt>now()){const left=g.endsAt-now();el.textContent='● MINING · '+Math.floor(left/3600000)+'ч '+Math.floor(left%3600000/60000)+'м'}})}
+function ceEscapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function ceMonthKey(d){return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-01'}
+function initEmpireTopMonths(){
+ const sel=$('empireTopMonth');if(!sel||sel.options.length)return;
+ const nowDate=new Date();
+ for(let i=0;i<6;i++){const d=new Date(Date.UTC(nowDate.getUTCFullYear(),nowDate.getUTCMonth()-i,1));const key=ceMonthKey(d);const opt=document.createElement('option');opt.value=key;opt.textContent=d.toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'});sel.appendChild(opt)}
+ sel.value=ceMonthKey(nowDate);
+ sel.addEventListener('change',loadEmpireTop);
+}
+async function loadEmpireTop(){
+ const rows=$('empireTopRows');if(!rows)return;
+ initEmpireTopMonths();
+ rows.className='empire-top-empty';rows.innerHTML='<div>⏳</div><b>Загружаем рейтинг</b><span>Получаем подтверждённые серверные результаты</span>';
+ try{
+  const month=$('empireTopMonth')?.value||null;
+  const data=await api('monthly_leaderboard',{monthStart:month});
+  const leaders=Array.isArray(data.leaders)?data.leaders:[];
+  if(!leaders.length){rows.innerHTML='<div>🏆</div><b>Пока нет участников</b><span>Добыча начнёт учитываться с момента запуска серверного рейтинга</span>'}
+  else{
+   rows.className='empire-top-rows';
+   rows.innerHTML=leaders.map(x=>'<div class="empire-top-row"><span class="empire-top-place">'+Number(x.place)+'</span><span class="empire-top-player"><b>'+ceEscapeHtml(x.first_name||x.username||'Игрок')+'</b><small>ID '+ceEscapeHtml(x.telegram_id||'скрыт')+'</small></span><strong>'+Number(x.mined||0).toLocaleString('ru-RU',{maximumFractionDigits:4})+'</strong></div>').join('');
+  }
+  $('empireTopMyRank').textContent=data.my_rank?('#'+data.my_rank):'—';
+  $('empireTopMyMined').textContent='Добыто тобой: '+Number(data.my_mined||0).toLocaleString('ru-RU',{maximumFractionDigits:4})+' монет';
+  const period=$('empireTopMonth')?.selectedOptions?.[0]?.textContent||'Текущий месяц';
+  const periodLabel=document.querySelector('.empire-top-period span');if(periodLabel)periodLabel.textContent='🗓️ '+period.toUpperCase();
+ }catch(e){
+  rows.innerHTML='<div>⚠️</div><b>Не удалось загрузить рейтинг</b><span>Попробуй открыть страницу ещё раз</span>';
+  $('empireTopMyRank').textContent='—';$('empireTopMyMined').textContent='Нет данных';
+  console.warn('[Crypto Empire] monthly leaderboard:',e.message);
+ }
+}
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>ceSetLang(b.dataset.lang)));
-document.querySelectorAll('[data-open-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.openPage)));
+document.querySelectorAll('[data-open-page]').forEach(b=>b.addEventListener('click',()=>{switchPage(b.dataset.openPage);if(b.dataset.openPage==='tournament')loadEmpireTop()}));
 
 document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#earnTabs .tab').forEach(x=>x.classList.toggle('active',x===b));['bonuses','tasks','achievements'].forEach(k=>$('earn'+k[0].toUpperCase()+k.slice(1)).style.display=k===b.dataset.tab?'block':'none')}));
 document.addEventListener('click',async e=>{
