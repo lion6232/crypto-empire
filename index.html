@@ -1297,7 +1297,7 @@ let inClan=false;
 function clanMult(){return inClan?1.1:1}
 function evOn(t){return !!(state.event&&state.event.type===t&&state.event.until>now())}
 function updateEventBanner(){const b=$('eventBanner');if(!b)return;const e=state.event;
- if(e&&e.until>now()){b.style.display='';$('eventIcon').textContent=e.type==='gold'?'💰':'🔋';$('eventTitle').textContent=e.type==='gold'?'Золотое время: x2 монет за всё':'Заряд энергии: x5 быстрее';$('eventLeft').textContent='Осталось '+Math.ceil((e.until-now())/60000)+' мин'}else b.style.display='none'}
+ if(e&&e.until>now()){b.style.display='';$('eventIcon').textContent=e.type==='gold'?'💰':'🔋';$('eventTitle').textContent=e.type==='gold'?'Золотое время: x2 доход от майнинга':'Заряд энергии: x5 быстрее';$('eventLeft').textContent='Осталось '+Math.ceil((e.until-now())/60000)+' мин'}else b.style.display='none'}
 function askNotify(){const w=window.Telegram&&window.Telegram.WebApp;if(!w||state.askedNotify||!w.requestWriteAccess)return;
  try{const u=w.initDataUnsafe&&w.initDataUnsafe.user;if(u&&u.allows_write_to_pm){state.askedNotify=true;save();return}
   w.requestWriteAccess(ok=>{state.askedNotify=true;save();if(ok)setTimeout(syncGame,500)})}catch(e){}}
