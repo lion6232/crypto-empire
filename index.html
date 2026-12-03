@@ -318,17 +318,17 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 /* High-contrast support button */
 #supportBtn{background:linear-gradient(135deg,#65f5dc,#16b8d0)!important;color:#052b35!important;border:2px solid #b5fff4!important;box-shadow:inset 0 1px #ffffffaa,0 4px 0 #08758a,0 8px 16px #0008!important;text-shadow:none!important}
 
-/* Random GRAM promo banner — explicitly simulated, never a payout */
-#cePromoWin{position:sticky;top:0;z-index:25;margin:0 12px 12px;padding:11px 42px 11px 12px;display:flex;align-items:center;gap:11px;border:1px solid #f3ce69;border-radius:17px;background:linear-gradient(105deg,#271746 0%,#17213f 48%,#493019 100%);box-shadow:0 0 18px #c05cff66,0 0 24px #ffc94a44,inset 0 1px #ffffff55;opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .45s ease,transform .45s ease}
-#cePromoWin.ce-show{opacity:1;transform:translateY(0);pointer-events:auto}
-#cePromoWin .ce-promo-trophy{font-size:31px;filter:drop-shadow(0 0 8px #ffd34e);flex:0 0 auto}
+/* Floating GRAM winner toast: overlay only, never changes page layout */
+#cePromoWin{position:fixed;top:8px;left:50%;transform:translate(-50%,-14px);z-index:15;width:min(calc(100% - 24px),756px);margin:0;padding:10px 44px 10px 13px;display:flex;align-items:center;gap:12px;border:1px solid #f7d778;border-radius:17px;background:linear-gradient(105deg,#24133f 0%,#171d3b 50%,#39251d 100%);box-shadow:0 0 0 1px #a84dff88,0 0 18px #c05cffaa,0 0 30px #ffc94a66,inset 0 1px #ffffff66;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,transform .35s ease,visibility .35s}
+#cePromoWin.ce-show{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+#cePromoWin .ce-promo-trophy{font-size:38px;filter:drop-shadow(0 0 8px #ffd34e);flex:0 0 auto}
 #cePromoWin .ce-promo-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
-#cePromoWin .ce-promo-tag{font-size:9px;letter-spacing:1.3px;font-weight:900;color:#ffd86c}
-#cePromoWin .ce-promo-title{font-size:13px;line-height:1.25;font-weight:800;color:#fff}
+#cePromoWin .ce-promo-tag{font-size:16px;letter-spacing:.3px;font-weight:1000;color:#ffd84e;line-height:1.15}
+#cePromoWin .ce-promo-title{font-size:clamp(12px,3.5vw,15px);line-height:1.25;font-weight:850;color:#fff}
 #cePromoWin .ce-promo-title b{color:#42f6d0;white-space:nowrap}
-#cePromoWin .ce-promo-note{font-size:9px;color:#c4c8df;line-height:1.2}
-#cePromoWin .ce-promo-gem{margin-left:auto;font-size:28px;filter:drop-shadow(0 0 9px #ffd34e);flex:0 0 auto}
-#cePromoWin .ce-promo-close{position:absolute;right:8px;top:5px;border:0;background:transparent;color:#fff9;font-size:21px;padding:2px 5px}
+#cePromoWin .ce-promo-gem{margin-left:auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:0 0 52px;font-size:28px;background:radial-gradient(circle at 35% 28%,#fff4b2 0%,#ffd34e 34%,#e99413 72%,#9d520d 100%);border:2px solid #ffe68a;box-shadow:0 0 13px #ffd34eaa,inset 0 2px 4px #fff9}
+#cePromoWin .ce-promo-close{position:absolute;right:7px;top:5px;border:0;background:transparent;color:#fff;font-size:25px;padding:2px 5px;line-height:1}
+@media(max-width:380px){#cePromoWin{gap:8px;padding-left:9px}#cePromoWin .ce-promo-trophy{font-size:32px}#cePromoWin .ce-promo-gem{width:43px;height:43px;flex-basis:43px;font-size:24px}#cePromoWin .ce-promo-tag{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#cePromoWin{transition:none}}
 
 .ad-milestone-panel{margin:10px 0 14px;padding:12px;border:1px solid #3b5a72;border-radius:14px;background:linear-gradient(120deg,#132b43,#1d1938);box-shadow:inset 0 1px #ffffff12}.ad-milestone-title{font-size:11px;font-weight:900;letter-spacing:1px;color:#9deee3;margin-bottom:9px}.ad-milestone-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;color:#dbe8f7;font-size:12px}.ad-milestone-row b{color:#ffd66d}.ad-milestone-foot{font-size:10px;color:#9aadc2;margin-top:5px;line-height:1.35}
@@ -336,17 +336,6 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 </head>
 <body>
 <div class="app">
-<div id="cePromoWin" role="status" aria-live="polite" aria-label="Рекламная промо-анимация">
- <span class="ce-promo-trophy">🏆</span>
- <div class="ce-promo-copy">
-  <span class="ce-promo-tag">✨ ПРОМО-АНИМАЦИЯ · НЕ РЕАЛЬНАЯ ВЫПЛАТА</span>
-  <span class="ce-promo-title">Условный игрок <b id="cePromoId">#00000000</b> · <b id="cePromoAmount">3.7 GRAM</b></span>
-  <span class="ce-promo-note">Демонстрационный пример выигрыша · начисления нет</span>
- </div>
- <span class="ce-promo-gem">💎</span>
- <button class="ce-promo-close" id="cePromoClose" type="button" aria-label="Закрыть">×</button>
-</div>
-
 <header class="top">
  <div class="brandrow"><div class="brand">♛ CRYPTO <b>EMPIRE</b></div><div style="display:flex;align-items:center;gap:12px"><button id="wheelOpen" style="border:0;background:transparent;color:var(--gold);font-size:25px;cursor:pointer" aria-label="Колесо фортуны">🎡</button><div class="rank" id="rank">★ НОВИЧОК · 1/10</div></div></div>
  <div class="stats">
@@ -514,6 +503,16 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <button class="navbtn" data-page="profile"><span class="navico">👤</span>ПРОФИЛЬ</button>
 </nav>
 </div>
+<div id="cePromoWin" role="status" aria-live="polite" aria-label="Поздравляем с выигрышем">
+ <span class="ce-promo-trophy">🏆</span>
+ <div class="ce-promo-copy">
+  <span class="ce-promo-tag">Поздравляем!</span>
+  <span class="ce-promo-title">Игрок <b id="cePromoId">#00000000</b> выиграл <b id="cePromoAmount">3.7 GRAM</b>!</span>
+ </div>
+ <span class="ce-promo-gem">💎</span>
+ <button class="ce-promo-close" id="cePromoClose" type="button" aria-label="Закрыть">×</button>
+</div>
+
 <div class="modal" id="wheelModal"><div class="modalcard">
  <div class="modalhead"><h3>🎡 КОЛЕСО ФОРТУНЫ</h3><button class="x" data-close="wheelModal">×</button></div>
  <div class="muted" style="text-align:center">Призы на секторах соответствуют возможному выигрышу</div><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><div class="wheel-prize p0">🪙<small>100K</small></div><div class="wheel-prize p1">🪙<small>250K</small></div><div class="wheel-prize p2">🪙<small>500K</small></div><div class="wheel-prize p3">⚡<small>200</small></div><div class="wheel-prize p4">⚡<small>500</small></div><div class="wheel-prize p5">💰<small>1M</small></div><div class="wheel-prize p6">💎<small>2M</small></div><div class="wheel-prize p7">💎<small>0.1 GRAM</small></div><span></span></div></div>
