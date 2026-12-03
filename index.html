@@ -632,7 +632,7 @@ function applyServerGame(r){
  state.lastEnergy=now();cloudRev=Number(r.rev)||cloudRev;
  const previousEventStart=state.event&&state.event.startsAt;
  state.event=r.event&&r.event.until?{type:r.event.type,startsAt:Date.parse(r.event.starts_at),until:Date.parse(r.event.until)}:null;
- if(state.event&&state.event.startsAt!==previousEventStart)toast(state.event.type==='gold'?'💰 Глобальное событие началось: x2 добыча!':'🔋 Глобальное событие началось: x5 восстановление энергии!');
+ if(state.event&&state.event.startsAt!==previousEventStart)toast(state.event.type==='gold'?'💰 Ты участвуешь в событии: x2 доход от майнинга!':'🔋 Ты участвуешь в событии: x5 восстановление энергии!');
  updateEventBanner();
  const resetKey='ceResetRewardFlagsV1_'+myTgId();
  if(tgInit()&&!localStorage.getItem(resetKey)){
