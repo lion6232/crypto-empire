@@ -1563,28 +1563,13 @@ bootCloudState().finally(()=>{render();tick();setInterval(tick,1000)});
 
 <script>
 (function(){
+ // The former random winner ticker fabricated player IDs and GRAM amounts.
+ // Keep the banner hidden until a real, server-confirmed win event is wired in.
  const banner=document.getElementById('cePromoWin');
- if(!banner||banner.dataset.ready)return;
- banner.dataset.ready='1';
- const idEl=document.getElementById('cePromoId');
- const amountEl=document.getElementById('cePromoAmount');
+ if(!banner)return;
+ banner.classList.remove('ce-show');
  const close=document.getElementById('cePromoClose');
- let showTimer=null,hideTimer=null,closed=false;
- const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
- function schedule(){if(closed)return;showTimer=setTimeout(show,rand(120000,300000));}
- function show(){
-  if(closed)return;
-  idEl.textContent='#'+String(rand(10000000,99999999));
-  amountEl.textContent=(rand(5,70)/10).toFixed(1)+' GRAM';
-  banner.classList.add('ce-show');
-  hideTimer=setTimeout(()=>{banner.classList.remove('ce-show');schedule()},8500);
- }
- close.addEventListener('click',()=>{
-  closed=true;clearTimeout(showTimer);clearTimeout(hideTimer);
-  banner.classList.remove('ce-show');
- });
- // First promo appears after a short random delay; next ones every 2–5 minutes.
- showTimer=setTimeout(show,rand(15000,35000));
+ if(close)close.addEventListener('click',()=>banner.classList.remove('ce-show'));
 })();
 </script>
 </body></html>
