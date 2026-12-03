@@ -682,7 +682,36 @@ if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheel
 let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(5000/86400000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
 function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1)*clanMult():0),0)}
 function empireRank(){const opened=state.gpus.filter(g=>g.level>0).length;const steps=[1,2,4,6,8,10,12,13,14,15];const names=['НОВИЧОК','СТАЖЁР','МАЙНЕР','ОПЕРАТОР','ИНЖЕНЕР','ТЕХНИК','АРХИТЕКТОР','ДИРЕКТОР','МАГНАТ','ИМПЕРАТОР'];let rank=1;for(let i=0;i<steps.length;i++)if(opened>=steps[i])rank=i+1;return {rank,name:names[rank-1],opened,next:steps[rank]||15,progress:rank===10?100:Math.min(100,opened/(steps[rank]||15)*100)}}
-function updateHeader(){regen();const er=empireRank();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=Math.floor(state.energy)+'/'+state.maxEnergy;$('turboBadge').style.display=state.turboUntil>now()?'inline-block':'none';$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent='★ '+er.name+' · '+er.rank+'/10';$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=er.opened+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=er.name+' · '+er.rank+'/10';if($('profileGpu'))$('profileGpu').textContent=er.opened+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2);const bar=$('empireRankProgress');if(bar)bar.style.width=er.progress+'%';const next=$('empireRankNext');if(next)next.textContent=er.rank===10?'МАКСИМАЛЬНЫЙ РАНГ':'До следующего ранга: '+er.opened+'/'+er.next+' GPU'}
+
+// Плавный визуальный счётчик монет: серверный баланс остаётся единственным источником истины.
+let ceCoinBase=0,ceCoinAnchor=0,ceCoinFrame=0;
+function ceCoinProjection(){
+ const elapsed=Math.max(0,Math.min(5,(performance.now()-ceCoinAnchor)/1000));
+ const t=now();
+ let projected=ceCoinBase;
+ state.gpus.forEach((g,i)=>{
+  if(g.level>0&&g.endsAt>t){
+   const seconds=Math.min(elapsed,Math.max(0,(g.endsAt-t)/1000));
+   projected+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>t?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*clanMult();
+  }
+ });
+ return projected;
+}
+function ceAnimateCoins(){
+ const el=$('coins');
+ if(el){
+  const value=ceCoinProjection();
+  el.textContent=fmt(Math.floor(value));
+ }
+ ceCoinFrame=requestAnimationFrame(ceAnimateCoins);
+}
+function syncCoinsDisplay(){
+ ceCoinBase=Number(state.coins)||0;
+ ceCoinAnchor=performance.now();
+ if(!ceCoinFrame)ceCoinFrame=requestAnimationFrame(ceAnimateCoins);
+}
+
+function updateHeader(){regen();const er=empireRank();syncCoinsDisplay();$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=Math.floor(state.energy)+'/'+state.maxEnergy;$('turboBadge').style.display=state.turboUntil>now()?'inline-block':'none';$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent='★ '+er.name+' · '+er.rank+'/10';$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=er.opened+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=er.name+' · '+er.rank+'/10';if($('profileGpu'))$('profileGpu').textContent=er.opened+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2);const bar=$('empireRankProgress');if(bar)bar.style.width=er.progress+'%';const next=$('empireRankNext');if(next)next.textContent=er.rank===10?'МАКСИМАЛЬНЫЙ РАНГ':'До следующего ранга: '+er.opened+'/'+er.next+' GPU'}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=25}
 function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
 function gpuHTML(g,i){let unlocked=isUnlocked(i),level=g.level,rate=BASE_RATE[i]*level,progress=level/100*100,working=g.endsAt>now(),left=Math.max(0,g.endsAt-now());let time=working?`${Math.floor(left/3600000)}ч ${Math.floor(left%3600000/60000)}м`:'';let upCost=Math.floor(BASE_COST[i]*Math.pow(1.16,Math.max(0,level-1)));let eCost=upgradeEnergyCost(level,i);
