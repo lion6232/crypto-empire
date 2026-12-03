@@ -52,10 +52,17 @@ async function webhook(req:Request){
  try{
   if(ADMIN_IDS.has(from)){
    if(/^\/start(?:@\w+)?(?:\s|$)/.test(text)){await send(chat,"Панель поддержки Crypto Empire.\nОтвет: /reply ID текст ответа");return new Response("ok")}
-   const a=/^\/reply(?:@\w+)?\s+(\d+)\s+([\s\S]{1,3500})$/i.exec(text);
-   if(!a){if(text)await send(chat,"Формат ответа: /reply ID текст ответа");return new Response("ok")}
-   const {data:orig,error}=await db.from("ce_support_messages").select("id,tg_id,chat_id").eq("id",Number(a[1])).eq("sender","player").maybeSingle();
-   if(error||!orig){await send(chat,"Обращение не найдено.");return new Response("ok")}
+   const a=/^\/reply(?:@\w+)?\s+(?:ID:\s*)?(\d+)\s+([\s\S]{1,3500})$/i.exec(text);
+   if(!a){if(text)await send(chat,"Формат ответа: /reply ID текст ответа\nID — номер обращения или Telegram ID игрока.");return new Response("ok")}
+   const targetId=Number(a[1]);
+   let {data:orig,error}=await db.from("ce_support_messages").select("id,tg_id,chat_id").eq("id",targetId).eq("sender","player").maybeSingle();
+   if(error)throw error;
+   if(!orig){
+    const {data:player,error:playerError}=await db.from("ce_support_chats").select("tg_id,chat_id").eq("tg_id",targetId).maybeSingle();
+    if(playerError)throw playerError;
+    if(!player){await send(chat,"Игрок не найден или ещё не подключил поддержку. Проверь Telegram ID или номер обращения.");return new Response("ok")}
+    orig=player;
+   }
    const answer=a[2].trim();await send(Number(orig.chat_id),"💬 Ответ поддержки:\n\n"+answer);
    const {error:save}=await db.from("ce_support_messages").insert({tg_id:orig.tg_id,chat_id:orig.chat_id,sender:"admin",body:answer,admin_tg_id:from});
    if(save)throw save;await send(chat,"✅ Ответ отправлен игроку #"+orig.tg_id);return new Response("ok")
