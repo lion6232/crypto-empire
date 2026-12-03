@@ -317,10 +317,34 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 
 /* High-contrast support button */
 #supportBtn{background:linear-gradient(135deg,#65f5dc,#16b8d0)!important;color:#052b35!important;border:2px solid #b5fff4!important;box-shadow:inset 0 1px #ffffffaa,0 4px 0 #08758a,0 8px 16px #0008!important;text-shadow:none!important}
+
+/* Random GRAM promo banner — explicitly simulated, never a payout */
+#cePromoWin{position:sticky;top:0;z-index:25;margin:0 12px 12px;padding:11px 42px 11px 12px;display:flex;align-items:center;gap:11px;border:1px solid #f3ce69;border-radius:17px;background:linear-gradient(105deg,#271746 0%,#17213f 48%,#493019 100%);box-shadow:0 0 18px #c05cff66,0 0 24px #ffc94a44,inset 0 1px #ffffff55;opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+#cePromoWin.ce-show{opacity:1;transform:translateY(0);pointer-events:auto}
+#cePromoWin .ce-promo-trophy{font-size:31px;filter:drop-shadow(0 0 8px #ffd34e);flex:0 0 auto}
+#cePromoWin .ce-promo-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+#cePromoWin .ce-promo-tag{font-size:9px;letter-spacing:1.3px;font-weight:900;color:#ffd86c}
+#cePromoWin .ce-promo-title{font-size:13px;line-height:1.25;font-weight:800;color:#fff}
+#cePromoWin .ce-promo-title b{color:#42f6d0;white-space:nowrap}
+#cePromoWin .ce-promo-note{font-size:9px;color:#c4c8df;line-height:1.2}
+#cePromoWin .ce-promo-gem{margin-left:auto;font-size:28px;filter:drop-shadow(0 0 9px #ffd34e);flex:0 0 auto}
+#cePromoWin .ce-promo-close{position:absolute;right:8px;top:5px;border:0;background:transparent;color:#fff9;font-size:21px;padding:2px 5px}
+@media(prefers-reduced-motion:reduce){#cePromoWin{transition:none}}
 </style>
 </head>
 <body>
 <div class="app">
+<div id="cePromoWin" role="status" aria-live="polite" aria-label="Рекламная промо-анимация">
+ <span class="ce-promo-trophy">🏆</span>
+ <div class="ce-promo-copy">
+  <span class="ce-promo-tag">✨ ПРОМО-АНИМАЦИЯ · НЕ РЕАЛЬНАЯ ВЫПЛАТА</span>
+  <span class="ce-promo-title">Условный игрок <b id="cePromoId">#00000000</b> · <b id="cePromoAmount">3.7 GRAM</b></span>
+  <span class="ce-promo-note">Демонстрационный пример выигрыша · начисления нет</span>
+ </div>
+ <span class="ce-promo-gem">💎</span>
+ <button class="ce-promo-close" id="cePromoClose" type="button" aria-label="Закрыть">×</button>
+</div>
+
 <header class="top">
  <div class="brandrow"><div class="brand">♛ CRYPTO <b>EMPIRE</b></div><div style="display:flex;align-items:center;gap:12px"><button id="wheelOpen" style="border:0;background:transparent;color:var(--gold);font-size:25px;cursor:pointer" aria-label="Колесо фортуны">🎡</button><div class="rank" id="rank">★ НОВИЧОК · 1/10</div></div></div>
  <div class="stats">
@@ -1496,6 +1520,33 @@ bootCloudState().finally(()=>{render();tick();setInterval(tick,1000)});
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<script>
+(function(){
+ const banner=document.getElementById('cePromoWin');
+ if(!banner||banner.dataset.ready)return;
+ banner.dataset.ready='1';
+ const idEl=document.getElementById('cePromoId');
+ const amountEl=document.getElementById('cePromoAmount');
+ const close=document.getElementById('cePromoClose');
+ let showTimer=null,hideTimer=null,closed=false;
+ const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+ function schedule(){if(closed)return;showTimer=setTimeout(show,rand(120000,300000));}
+ function show(){
+  if(closed)return;
+  idEl.textContent='#'+String(rand(10000000,99999999));
+  amountEl.textContent=(rand(5,70)/10).toFixed(1)+' GRAM';
+  banner.classList.add('ce-show');
+  hideTimer=setTimeout(()=>{banner.classList.remove('ce-show');schedule()},8500);
+ }
+ close.addEventListener('click',()=>{
+  closed=true;clearTimeout(showTimer);clearTimeout(hideTimer);
+  banner.classList.remove('ce-show');
+ });
+ // First promo appears after a short random delay; next ones every 2–5 minutes.
+ showTimer=setTimeout(show,rand(15000,35000));
 })();
 </script>
 </body></html>
