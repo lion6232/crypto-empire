@@ -836,13 +836,20 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
  if(state.wheelAdViews>=2)return toast('Обе рекламы уже просмотрены');
  if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');
  adBusy=true;$('wheelAdUnlock').disabled=true;
- for(let i=state.wheelAdViews;i<2;i++){
-  try{const ok=await window.CryptoEmpireAds.showRewarded('wheel');if(!ok){toast('Просмотр рекламы не подтверждён');break;}state.wheelAdViews++;state.adCount++;state.totalAds++;render();save();}
-  catch(e){toast('Не удалось загрузить рекламу');break;}
+ try{
+  const completed=await window.CryptoEmpireAds.showRewarded('wheel');
+  if(completed!==true){toast('Просмотр рекламы не подтверждён');return;}
+  state.wheelAdViews=Math.min(2,Number(state.wheelAdViews||0)+1);
+  state.adCount++;state.totalAds++;
+  save();render();
+  if(state.wheelAdViews===1)toast('Первая реклама засчитана. Можно сразу смотреть вторую.');
+  else toast('Обе рекламы просмотрены! Второй прокрут разблокирован');
+ }catch(e){
+  console.error('[Crypto Empire / Wheel] ad view failed:',e);
+  toast('Реклама не подтверждена. Просмотр не засчитан');
+ }finally{
+  adBusy=false;renderWheelStatus();save();
  }
- adBusy=false;
- if(state.wheelAdViews===2)toast('Готово! Второй прокрут разблокирован');
- render();save();
 });
 $('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
 $('subscribeChannelBtn')?.addEventListener('click',async()=>{
