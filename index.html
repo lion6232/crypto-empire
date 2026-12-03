@@ -630,6 +630,10 @@ function applyServerGame(r){
  state.gpus=Array.from({length:15},(_,i)=>({level:0,startedAt:0,endsAt:0,claimedUntil:0}));
  (r.gpus||[]).forEach(x=>{const i=Number(x.index);if(i>=0&&i<15)state.gpus[i]={level:Number(x.level)||0,startedAt:x.started_at?Date.parse(x.started_at):0,endsAt:x.ends_at?Date.parse(x.ends_at):0,claimedUntil:x.claimed_until?Date.parse(x.claimed_until):0}});
  state.lastEnergy=now();cloudRev=Number(r.rev)||cloudRev;
+ const previousEventStart=state.event&&state.event.startsAt;
+ state.event=r.event&&r.event.until?{type:r.event.type,startsAt:Date.parse(r.event.starts_at),until:Date.parse(r.event.until)}:null;
+ if(state.event&&state.event.startsAt!==previousEventStart)toast(state.event.type==='gold'?'💰 Глобальное событие началось: x2 добыча!':'🔋 Глобальное событие началось: x5 восстановление энергии!');
+ updateEventBanner();
  const resetKey='ceResetRewardFlagsV1_'+myTgId();
  if(tgInit()&&!localStorage.getItem(resetKey)){
   state.achievementClaims={firstStart:false,firstUpgrade:false,open5:false,ads15:false,spin10:false};
@@ -1006,7 +1010,7 @@ $('buyWithGram').addEventListener('click',async()=>{
  try{await buyGram(id)}catch(e){console.error('GRAM purchase failed',e);toast('Ошибка оплаты GRAM: '+(e.message||'попробуй ещё раз'))}
  finally{b.disabled=false;b.innerHTML=oldText}
 });
-function tick(){let t=now();if(serverEngine){if(t>=nextEnginePoll)refreshServerGame('state').catch(e=>console.warn('server game sync',e.message));updateHeader();updateTimers();updateEventBanner();renderAdInfo();return}regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*clanMult();g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
+function tick(){let t=now();if(serverEngine){if(!document.hidden&&t>=nextEnginePoll)refreshServerGame('state').catch(e=>console.warn('server game sync',e.message));updateHeader();updateTimers();updateEventBanner();renderAdInfo();return}regen();let gained=0,finished=false;state.gpus.forEach((g,i)=>{if(g.level>0&&g.endsAt>0){let from=Math.max(g.claimedUntil||g.startedAt||t-1000,g.startedAt||0),to=Math.min(t,g.endsAt);if(to>from){let seconds=(to-from)/1000;gained+=BASE_RATE[i]*g.level*seconds*(state.turboUntil>from?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*clanMult();g.claimedUntil=to}if(t>=g.endsAt){g.endsAt=0;g.claimedUntil=0;finished=true}}});state.coins+=gained;state.minedTotal+=gained;updateHeader();updateTimers();updateEventBanner();renderAdInfo();if(finished)render();else if(now()-lastSave>5000)save()}
 // ===== Кошелёк: подключение через TON Connect + единоразовый платёж =====
 const FEE_RECEIVER='UQAX72keyBmirp-zfWBQPDNVKHNqNHo0xcaY_4sVPBxDE0bx'; // адрес проекта для приёма платежей
 const FEE_AMOUNT_NANO='100000000'; // 0.1 (в минимальных единицах, 1e-9)
@@ -1204,7 +1208,7 @@ async function syncGame(){
  if(syncBusy||!tgInit())return;syncBusy=true;
  try{
   const j=await api('sync',{mined:Math.floor(state.minedTotal),level:maxGpuLevel(),mining_ends:Math.max(0,...state.gpus.map(g=>g.endsAt>now()?g.endsAt:0))});
-  gameMe=j.me;inClan=!!j.clan;if(typeof j.gram==='number'){state.ton=j.gram;save()}if(j.event&&j.event.until>now()&&(!state.event||state.event.until!==j.event.until)){state.event=j.event;save();toast(j.event.type==='gold'?'💰 Золотое время: x2 монет!':'🔋 Заряд энергии: x5 быстрее!')}updateEventBanner();
+  gameMe=j.me;inClan=!!j.clan;if(typeof j.gram==='number'){state.ton=j.gram;save()}
   const migrationKey='ceMigrationSnapshotV1_'+myTgId();
   if(!localStorage.getItem(migrationKey)){
    try{
@@ -1284,7 +1288,7 @@ $('clanLeave').addEventListener('click',async()=>{
 });
 document.querySelector('[data-page="friends"]').addEventListener('click',()=>{renderFriends();syncGame().then(loadReferrals)});
 document.querySelector('[data-page="clan"]').addEventListener('click',loadClan);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)syncGame()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncGame();if(serverEngine)refreshServerGame('state').catch(()=>{})}});
 setInterval(()=>{if(!document.hidden)syncGame()},120000);
 setTimeout(syncGame,1500);
 setTimeout(payClaim,2500);
