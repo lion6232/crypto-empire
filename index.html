@@ -1288,7 +1288,7 @@ async function loadClan(){
  }
 }
 $('invite').addEventListener('click',()=>{
- const link=refLink(),text=tr('Заходи в Crypto Empire — майнинг-ферма в Telegram!');
+ const link=refLink(),text='Заходи в Crypto Empire — майнинг-ферма в Telegram!';
  const w=window.Telegram&&window.Telegram.WebApp;
  if(w&&w.openTelegramLink)w.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(text));
  else if(navigator.share)navigator.share({title:'Crypto Empire',text,url:link});
