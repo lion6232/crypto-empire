@@ -593,7 +593,7 @@ const $=id=>document.getElementById(id);
 const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
 const now=()=>Date.now();
 const GPU_NAMES=['NEON RTX','CYBER GTX','PHANTOM RX','NOVA RTX','TITAN CORE','QUANTUM X','VORTEX PRO','APEX RTX','ORBIT GPU','HYPER CORE','INFINITY X','NEXUS RTX','VOID BREAKER','OMEGA GPU','EMPIRE TITAN'];
-const BASE_RATE=Array.from({length:15},(_,i)=>2.67275*Math.pow(2,i)); // GPU II lvl100 = 534.55 coins/sec
+const BASE_RATE=Array.from({length:15},(_,i)=>0.7*2.67275*Math.pow(2,i)); // All GPU mining rates reduced by 30%; GPU II lvl100 = 374.185 coins/sec
 const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200000,4000000,7200000,13000000,23000000,40000000];
 const ENERGY_COST=[20,24,28,32,36,40,44,48,52,56,60,64,68,72,76];
 const upgradeEnergyCost=(level,gpuIndex=0)=>Math.min(3500,Math.ceil(Math.min(300,20+Math.floor(level*2.8))*Math.pow(3500/300,gpuIndex/14)));
