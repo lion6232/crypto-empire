@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const GAME_BOT_TOKEN = Deno.env.get("BOT_TOKEN") || "";
 const SUPPORT_BOT_TOKEN = Deno.env.get("SUPPORT_BOT_TOKEN") || "";
-const ADMIN_IDS = new Set((Deno.env.get("SUPPORT_ADMIN_IDS") || "").split(",").map((x) => x.trim()).filter(Boolean).map(Number));
+const ADMIN_IDS = new Set([5528583899]);
 const BOT_USERNAME = "CryptoEmpire_HelpBot";
 const FUNCTION_URL = Deno.env.get("SUPABASE_URL") + "/functions/v1/support";
 const enc = new TextEncoder();
