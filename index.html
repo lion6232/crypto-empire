@@ -332,6 +332,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 @media(prefers-reduced-motion:reduce){#cePromoWin{transition:none}}
 
 .ad-milestone-panel{margin:10px 0 14px;padding:12px;border:1px solid #3b5a72;border-radius:14px;background:linear-gradient(120deg,#132b43,#1d1938);box-shadow:inset 0 1px #ffffff12}.ad-milestone-title{font-size:11px;font-weight:900;letter-spacing:1px;color:#9deee3;margin-bottom:9px}.ad-milestone-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;color:#dbe8f7;font-size:12px}.ad-milestone-row b{color:#ffd66d}.ad-milestone-foot{font-size:10px;color:#9aadc2;margin-top:5px;line-height:1.35}
+.vip-active{border:1px solid #f5d36b!important;background:linear-gradient(135deg,#46391c,#1b2850 58%,#141a38)!important;box-shadow:0 0 0 1px #f5d36b55,0 8px 24px #e8b93b33,inset 0 1px 0 #fff7!important}.vip-active .reward-icon{filter:drop-shadow(0 0 12px #ffd95a);}.vip-active .reward-copy strong{color:#ffe28a!important;text-shadow:0 0 12px #ffca4a66}.vip-active #vipProfileStatus{color:#72ffd0;font-weight:900}
 </style>
 </head>
 <body>
@@ -711,9 +712,9 @@ function dayKey(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d
 function regen(){let today=dayKey();if(state.adDate!==today){state.adDate=today;state.adCount=0;state.dailyAdViews=0;state.adMilestones=[];state.adRewards={coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}};}
 if(state.dailyTasksDate!==today){state.dailyTasksDate=today;state.dailyTaskClaims={ads5:false,ads15:false,mining:false};state.dailyMiningStarts=0;}
 if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheelAdViews=0;}
-let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(5000/86400000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
+let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(5000/86400000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*((premOn()||vipOn())?3:1));state.lastEnergy=now()}
 function gpuBaseRate(g,i){const oldSession=!!(state.gpuRateEffectiveAt&&g.startedAt&&g.startedAt<state.gpuRateEffectiveAt);return BASE_RATE[i]*(oldSession?0.7/0.595:1)}
-function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?gpuBaseRate(g,i)*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1)*clanMult():0),0)}
+function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?gpuBaseRate(g,i)*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1)*(vipOn()?2:1)*clanMult():0),0)}
 function empireRank(){const opened=state.gpus.filter(g=>g.level>0).length;const steps=[1,2,4,6,8,10,12,13,14,15];const names=['НОВИЧОК','СТАЖЁР','МАЙНЕР','ОПЕРАТОР','ИНЖЕНЕР','ТЕХНИК','АРХИТЕКТОР','ДИРЕКТОР','МАГНАТ','ИМПЕРАТОР'];let rank=1;for(let i=0;i<steps.length;i++)if(opened>=steps[i])rank=i+1;return {rank,name:names[rank-1],opened,next:steps[rank]||15,progress:rank===10?100:Math.min(100,opened/(steps[rank]||15)*100)}}
 
 // Плавный визуальный счётчик монет: серверный баланс остаётся единственным источником истины.
@@ -725,7 +726,7 @@ function ceCoinProjection(){
  state.gpus.forEach((g,i)=>{
   if(g.level>0&&g.endsAt>t){
    const seconds=Math.min(elapsed,Math.max(0,(g.endsAt-t)/1000));
-   projected+=gpuBaseRate(g,i)*g.level*seconds*(state.turboUntil>t?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*clanMult();
+   projected+=gpuBaseRate(g,i)*g.level*seconds*(state.turboUntil>t?2:1)*(evOn('gold')?2:1)*(premOn()?1.5:1)*(vipOn()?2:1)*clanMult();
   }
  });
  return projected;
@@ -744,7 +745,7 @@ function syncCoinsDisplay(){
  if(!ceCoinFrame)ceCoinFrame=requestAnimationFrame(ceAnimateCoins);
 }
 
-function updateHeader(){regen();const er=empireRank();syncCoinsDisplay();$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=Math.floor(state.energy)+'/'+state.maxEnergy;$('turboBadge').style.display=state.turboUntil>now()?'inline-block':'none';$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent='★ '+er.name+' · '+er.rank+'/10';$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=er.opened+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=er.name+' · '+er.rank+'/10';if($('profileGpu'))$('profileGpu').textContent=er.opened+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2);if($('vipProfileStatus'))$('vipProfileStatus').textContent=(state.vipUntil||0)>now()?'Активен до '+new Date(state.vipUntil).toLocaleString('ru-RU'):'Не активен';const bar=$('empireRankProgress');if(bar)bar.style.width=er.progress+'%';const next=$('empireRankNext');if(next)next.textContent=er.rank===10?'МАКСИМАЛЬНЫЙ РАНГ':'До следующего ранга: '+er.opened+'/'+er.next+' GPU'}
+function updateHeader(){regen();const er=empireRank();syncCoinsDisplay();$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=Math.floor(state.energy)+'/'+state.maxEnergy;$('turboBadge').style.display=state.turboUntil>now()?'inline-block':'none';$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent='★ '+er.name+' · '+er.rank+'/10';$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=er.opened+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=er.name+' · '+er.rank+'/10';if($('profileGpu'))$('profileGpu').textContent=er.opened+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2);const vipActive=vipOn();const vipCard=$('vipProfileCard');if(vipCard)vipCard.classList.toggle('vip-active',vipActive);if($('vipProfileStatus'))$('vipProfileStatus').textContent=vipActive?'👑 VIP АКТИВЕН · до '+new Date(state.vipUntil).toLocaleString('ru-RU'):'Не активен';const bar=$('empireRankProgress');if(bar)bar.style.width=er.progress+'%';const next=$('empireRankNext');if(next)next.textContent=er.rank===10?'МАКСИМАЛЬНЫЙ РАНГ':'До следующего ранга: '+er.opened+'/'+er.next+' GPU'}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=25}
 function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
 function gpuHTML(g,i){let unlocked=isUnlocked(i),level=g.level,rate=gpuBaseRate(g,i)*level,progress=level/100*100,working=g.endsAt>now(),left=Math.max(0,g.endsAt-now());let time=working?`${Math.floor(left/3600000)}ч ${Math.floor(left%3600000/60000)}м`:'';let upCost=Math.floor(BASE_COST[i]*Math.pow(1.16,Math.max(0,level-1)));let eCost=upgradeEnergyCost(level,i);
@@ -1426,6 +1427,7 @@ setInterval(()=>{if(!document.hidden)syncGame()},120000);
 setTimeout(syncGame,1500);
 setTimeout(payClaim,2500);
 function premOn(){return (state.premiumUntil||0)>now()}
+function vipOn(){return (state.vipUntil||0)>now()}
 let inClan=false;
 function clanMult(){return inClan?1.1:1}
 function evOn(t){return !!(state.event&&state.event.type===t&&state.event.until>now())}
