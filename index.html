@@ -510,7 +510,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 <div id="cePromoWin" role="status" aria-live="polite" aria-label="Поздравляем с выигрышем">
  <span class="ce-promo-trophy">🏆</span>
  <div class="ce-promo-copy">
-  <span class="ce-promo-tag">Поздравляем!</span>
+  <span class="ce-promo-tag">ДЕМО · ПРИМЕР ВЫИГРЫША</span>
   <span class="ce-promo-title">Игрок <b id="cePromoId">#00000000</b> выиграл <b id="cePromoAmount">3.7 GRAM</b>!</span>
  </div>
  <span class="ce-promo-gem">💎</span>
@@ -1563,13 +1563,39 @@ bootCloudState().finally(()=>{render();tick();setInterval(tick,1000)});
 
 <script>
 (function(){
- // The former random winner ticker fabricated player IDs and GRAM amounts.
- // Keep the banner hidden until a real, server-confirmed win event is wired in.
+ // Clearly labelled demo ticker: these are illustrative values, not real payouts.
  const banner=document.getElementById('cePromoWin');
- if(!banner)return;
- banner.classList.remove('ce-show');
+ if(!banner||banner.dataset.ready)return;
+ banner.dataset.ready='1';
+ const idEl=document.getElementById('cePromoId');
+ const amountEl=document.getElementById('cePromoAmount');
  const close=document.getElementById('cePromoClose');
+ let showTimer=null,hideTimer=null;
+ const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+ const STORAGE_KEY='ce_demo_winner_ids_v1';
+ let seen=[];
+ try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(saved))seen=saved.filter(x=>/^#[0-9]{8}$/.test(x));}catch(e){}
+ function nextId(){
+  let id='',tries=0;
+  do{id='#'+String(rand(10000000,99999999));tries++;}while(seen.includes(id)&&tries<1000);
+  if(seen.includes(id))return null;
+  seen.push(id);
+  if(seen.length>10000)seen=seen.slice(-10000);
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(seen));}catch(e){}
+  return id;
+ }
+ function schedule(){showTimer=setTimeout(show,rand(900000,1800000));}
+ function show(){
+  const id=nextId();
+  if(!id){schedule();return;}
+  idEl.textContent=id;
+  amountEl.textContent=(rand(5,700)/10).toFixed(1)+' GRAM';
+  banner.classList.add('ce-show');
+  hideTimer=setTimeout(()=>{banner.classList.remove('ce-show');schedule()},8500);
+ }
  if(close)close.addEventListener('click',()=>banner.classList.remove('ce-show'));
+ // First demo after 3–5 minutes; following demos every 15–30 minutes.
+ showTimer=setTimeout(show,rand(180000,300000));
 })();
 </script>
 </body></html>
