@@ -629,7 +629,7 @@ function applyServerGame(r){
  state.minedTotal=Number(r.mined_total)||0;state.totalUpgrades=Number(r.total_upgrades)||0;state.totalMiningStarts=Number(r.total_mining_starts)||0;
  state.gpus=Array.from({length:15},(_,i)=>({level:0,startedAt:0,endsAt:0,claimedUntil:0}));
  (r.gpus||[]).forEach(x=>{const i=Number(x.index);if(i>=0&&i<15)state.gpus[i]={level:Number(x.level)||0,startedAt:x.started_at?Date.parse(x.started_at):0,endsAt:x.ends_at?Date.parse(x.ends_at):0,claimedUntil:x.claimed_until?Date.parse(x.claimed_until):0}});
- state.lastEnergy=now();if(r.turbo_until)state.turboUntil=Date.parse(r.turbo_until)||0;cloudRev=Number(r.rev)||cloudRev;
+ state.lastEnergy=now();if(r.turbo_until)state.turboUntil=Date.parse(r.turbo_until)||0;state.energyBoostUntil=r.energy_boost_until?Date.parse(r.energy_boost_until):0;state.premiumUntil=r.premium_until?Date.parse(r.premium_until):0;state.walletFeePaid=!!r.wallet_fee_paid;cloudRev=Number(r.rev)||cloudRev;
  const previousEventStart=state.event&&state.event.startsAt;
  state.event=r.event&&r.event.until?{type:r.event.type,startsAt:Date.parse(r.event.starts_at),until:Date.parse(r.event.until)}:null;
  if(state.event&&state.event.startsAt!==previousEventStart)toast(state.event.type==='gold'?'💰 Ты участвуешь в событии: x2 доход от майнинга!':'🔋 Ты участвуешь в событии: x5 восстановление энергии!');
@@ -1141,21 +1141,18 @@ async function payClaim(){
  payBusy=true;let n=0;
  try{
   if(state.gramPendAt&&now()-state.gramPendAt<7200000){try{const v=await payApi('gram_verify');if(!v.pending&&!v.retry){state.gramPendAt=0;save()}}catch(e){}}
-  const j=await payApi('orders');const ids=[];
-  if(!Array.isArray(state.appliedOrders))state.appliedOrders=[];
-  for(const o of (j.list||[])){
-   if(!state.appliedOrders.includes(o.id)){
-    const m=applyReward(o.reward||{});
-    state.appliedOrders.push(o.id);
-    if(state.appliedOrders.length>300)state.appliedOrders=state.appliedOrders.slice(-300);
-    save();n++;toast('✅ Покупка получена: '+m);
-   }
-   ids.push(o.id);
+  const j=await payApi('orders');
+  const list=Array.isArray(j.list)?j.list:[];
+  n=list.length;
+  if(n){
+   const r=await refreshServerGame('state');
+   if(!r||r.migration_status!=='approved')throw new Error('server_sync_failed');
+   list.forEach(o=>toast('✅ Покупка зачислена: '+(o.message||o.item)));
+   if(typeof renderWallet==='function')renderWallet();
   }
-  if(ids.length)await payApi('ack',{ids});
-  if(n){render();if(typeof renderWallet==='function')renderWallet()}
- }catch(e){}
- payBusy=false;return n;
+ }catch(e){console.error('[Crypto Empire] purchase claim failed:',e);toast('Оплата подтверждена, но синхронизация награды не завершена. Повтори проверку покупок.')}
+ finally{payBusy=false}
+ return n;
 }
 async function buyStars(item){
  if(starsBusy)return;
