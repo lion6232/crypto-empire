@@ -82,7 +82,7 @@ async function webhook(req:Request){
   const title="📩 Crypto Empire · новое обращение\nИгрок: "+(p?.first_name||m.from.first_name||"Игрок")+(p?.username?" @"+p.username:"")+"\nTelegram ID: "+c.tg_id+"\nСообщение #"+saved.id+"\n\n"+text+"\n\nОтвет: /reply "+saved.id+" текст";
   for(const id of ADMIN_IDS){try{await send(id,title)}catch(e){console.error("admin notification failed",String(e))}}
   await send(chat,"✅ Сообщение отправлено. Номер обращения: #"+saved.id);return new Response("ok")
- }catch(e){console.error("support webhook failed",String(e));return new Response("retry",{status:500})}
+ }catch(e){await db.from("ce_support_processed_updates").delete().eq("update_id",Number(u.update_id));console.error("support webhook failed",String(e));return new Response("retry",{status:500})}
 }
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:CORS});
