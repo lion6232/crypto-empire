@@ -30,6 +30,9 @@ async function tg(method:string,payload:Record<string,unknown>={}){
  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error("telegram_"+method+"_failed");return j.result;
 }
 async function ensureWebhook(){
+ await tg("setMyName",{name:"Crypto Empire | Поддержка"});
+ await tg("setMyDescription",{description:"Официальная поддержка игры Crypto Empire. Напиши сюда, если нужна помощь с игрой, аккаунтом или покупками."});
+ await tg("setMyShortDescription",{short_description:"Официальная поддержка Crypto Empire 🎧"});
  const secret=await sha(SUPPORT_BOT_TOKEN+":crypto-empire-support-webhook-v1");
  const info=await tg("getWebhookInfo");
  if(info.url!==FUNCTION_URL)await tg("setWebhook",{url:FUNCTION_URL,secret_token:secret,allowed_updates:["message"],drop_pending_updates:false});
