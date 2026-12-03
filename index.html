@@ -409,7 +409,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
   <div id="clanList" class="muted" style="margin-top:6px">Загрузка…</div>
  </div>
  <div id="clanMine" style="display:none">
-  <div class="stat" style="margin-bottom:10px"><small id="clanTitle"></small><strong id="clanTotals"></strong></div>
+  <div class="stat" style="margin-bottom:10px"><small id="clanTitle"></small><strong id="clanTotals"></strong><small id="clanMiningRate" style="display:block;color:#7fffe0;font-size:12px;margin-top:6px"></small></div>
   <div class="caption" id="clanMembersCaption">👥 УЧАСТНИКИ КЛАНА</div><div id="clanMembers"></div>
   <div class="caption">ТОП КЛАНОВ</div><div id="clanTop" class="muted">Загрузка…</div>
   <button class="btn dark" style="width:100%;margin-top:10px" id="clanLeave">Покинуть клан</button>
@@ -1264,6 +1264,7 @@ async function loadClan(){
   $('clanTitle').textContent='🛡️ '+clan.name+' · +10% к добыче';
   $('clanMembersCaption').textContent='👥 УЧАСТНИКИ КЛАНА: '+clanDisplayMembers(clan.id,clan.members.length);
   $('clanTotals').textContent='Общая добыча: '+fmt(Number(clan.total)||0);
+  $('clanMiningRate').textContent='⚡ Скорость добычи всех участников: '+fmt(Number(clan.mining_rate_hour)||0)+' монет/ч';
   $('clanMembers').innerHTML=clan.members.map((p,i)=>'<div class="storeitem" style="padding:10px;margin:5px 0"><div style="flex:1"><strong>'+(i+1)+'. '+esc(p.name)+(p.owner?' 👑':'')+(p.me?' (ты)':'')+'</strong></div><span class="muted">'+fmt(Number(p.mined)||0)+'</span></div>').join('');
   loadTopClans('clanTop',false);
  }
