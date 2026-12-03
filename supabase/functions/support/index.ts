@@ -36,7 +36,8 @@ async function ensureWebhook(){
  const secret=await sha(SUPPORT_BOT_TOKEN+":crypto-empire-support-webhook-v1");
  const info=await tg("getWebhookInfo");
  if(info.url!==FUNCTION_URL)await tg("setWebhook",{url:FUNCTION_URL,secret_token:secret,allowed_updates:["message"],drop_pending_updates:false});
- await tg("setMyCommands",{commands:[{command:"start",description:"Начать работу с поддержкой"}],scope:{type:"default"}});\n for(const id of ADMIN_IDS){await tg("setMyCommands",{commands:[{command:"start",description:"Начать работу с поддержкой"},{command:"reply",description:"Ответить игроку: /reply ID текст"}],scope:{type:"chat",chat_id:id}})}
+ await tg("setMyCommands",{commands:[{command:"start",description:"Начать работу с поддержкой"}],scope:{type:"default"}});
+ for(const id of ADMIN_IDS){await tg("setMyCommands",{commands:[{command:"start",description:"Начать работу с поддержкой"},{command:"reply",description:"Ответить игроку: /reply ID текст"}],scope:{type:"chat",chat_id:id}})}
 }
 async function send(chat:number,text:string){return await tg("sendMessage",{chat_id:chat,text,disable_web_page_preview:true})}
 async function webhook(req:Request){
