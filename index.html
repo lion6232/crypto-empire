@@ -380,6 +380,8 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 </section>
 <section class="page" id="store">
  <div class="sectionhead"><h2>МАГАЗИН</h2><span>Усиления и сундуки</span></div>
+ <div class="caption">ЕЖЕДНЕВНОЕ ПРЕДЛОЖЕНИЕ · СКИДКА 20%</div>
+ <div class="storeitem daily-offer-item" id="dailyOfferCard"><div class="storeicon">🎁</div><div class="storecopy"><strong id="dailyOfferTitle">Загружаем предложение…</strong><span id="dailyOfferDesc">Каждый день новый товар со скидкой 20%</span><small id="dailyOfferOriginal" style="display:block;color:#a9bce0;font-size:11px;margin-top:5px">Предложение обновляется ежедневно</small></div><button class="store-buy" data-buy-item="daily"><b>КУПИТЬ</b><span id="dailyOfferPrice">Загрузка…</span></button></div>
  <div class="caption">СОКРОВИЩНИЦА ИМПЕРИИ · РЕДКАЯ НАГРАДА GRAM</div>
  <div class="storeitem chest"><div class="storeicon chest-store-icon"><div class="chest-art" aria-hidden="true"><div class="chest-lid"><i></i></div><div class="chest-base"><i class="chest-lock"></i></div></div></div><div class="storecopy"><strong>Сокровищница империи</strong><span>Награды: 0.5–10 GRAM · монеты · энергия</span></div><button class="btn orange price" data-chest="basic">350 млн</button></div>
  <div class="caption">АВТОМАТИЗАЦИЯ</div>
@@ -396,7 +398,9 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>x5 энергия · 24 часа</strong><span>Ускоренная регенерация энергии</span></div><button class="store-buy green-buy" data-buy-item="energyBoost"><b>КУПИТЬ</b><span>22 ⭐ <i>/</i> 0.3 GRAM</span></button></div>
  
  <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="store-buy purple-buy" data-buy-item="premiumBoost"><b>КУПИТЬ</b><span>365 ⭐ <i>/</i> 5 GRAM</span></button></div>
+ <div class="storeitem"><div class="storeicon">💎</div><div class="storecopy"><strong>VIP · 7 дней</strong><span>VIP-доступ на 7 дней</span></div><button class="store-buy purple-buy" data-buy-item="vip7"><b>КУПИТЬ</b><span>99 ⭐</span></button></div>
  <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="store-buy purple-buy" data-buy-item="coinPack"><b>КУПИТЬ</b><span>1 095 ⭐ <i>/</i> 15 GRAM</span></button></div>
+ <div class="notice">🎁 Первый донат в магазине приносит дополнительный бонус +100 000 000 монет. Бонус начисляется один раз после подтверждения оплаты.</div>
  <div class="notice">GRAM можно получить в колесе фортуны или при открытии Сокровищницы империи. Награда GRAM составляет от 0.5 до 10 GRAM. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
 </section>
 <section class="page" id="friends">
@@ -1090,7 +1094,8 @@ $('channelVisitBtn')?.addEventListener('click',async()=>{
 let selectedStoreItem='';
 document.querySelectorAll('[data-buy-item]').forEach(b=>b.addEventListener('click',()=>{
  selectedStoreItem=b.dataset.buyItem;
- $('buyChoiceTitle').textContent=b.closest('.storeitem')?.querySelector('.storecopy strong')?.textContent||'Покупка';
+ $('buyChoiceTitle').textContent=selectedStoreItem==='daily'&&dailyOfferData?(dailyOfferData.title+' · скидка 20%'):(b.closest('.storeitem')?.querySelector('.storecopy strong')?.textContent||'Покупка');
+ $('buyWithGram').style.display=(selectedStoreItem==='daily'&&(!dailyOfferData||dailyOfferData.gramPrice==null))?'none':'';
  $('buyChoiceModal').classList.add('show');
 }));
 $('buyWithStars').addEventListener('click',()=>{const id=selectedStoreItem;$('buyChoiceModal').classList.remove('show');if(id)buyStars(id)});
@@ -1194,7 +1199,7 @@ const apiErr=e=>toast(ERR[e.message]||'Не удалось выполнить з
 
 // ===== Платежи (Telegram Stars) =====
 const PAY_URL='https://duftkzlsfuztquhipixs.supabase.co/functions/v1/pay';
-const PAY_ERR={too_many:'Слишком много попыток, подожди несколько минут',unauthorized:'Открой игру из Telegram'};
+const PAY_ERR={too_many:'Слишком много попыток, подожди несколько минут',unauthorized:'Открой игру из Telegram',daily_offer_used:'Ежедневное предложение уже использовано сегодня',gram_unavailable:'Для этого предложения доступна оплата только Telegram Stars'};
 let payBusy=false,starsBusy=false;
 async function payApi(action,data){
  const initData=tgInit();if(!initData)throw new Error('unauthorized');
@@ -1203,6 +1208,27 @@ async function payApi(action,data){
  if(!r.ok||!j.ok)throw new Error(j.error||'server');
  return j;
 }
+let dailyOfferData=null;
+async function loadDailyOffer(){
+ try{
+  const j=await payApi('daily_offer');
+  dailyOfferData=j;
+  const title=$('dailyOfferTitle'),desc=$('dailyOfferDesc'),price=$('dailyOfferPrice'),original=$('dailyOfferOriginal');
+  if(title)title.textContent=j.title||'Ежедневное предложение';
+  if(desc)desc.textContent=(j.desc||'')+' · скидка 20%';
+  const gram=j.gramPrice==null?null:Number(j.gramPrice).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
+  if(price)price.textContent=(j.starsPrice==null?'':j.starsPrice+' ⭐')+(gram==null?'':' / '+gram+' GRAM');
+  const oldStars=j.originalStarsPrice==null?'':j.originalStarsPrice+' ⭐';
+  const oldGram=j.originalGramPrice==null?'':Number(j.originalGramPrice).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' GRAM';
+  if(original)original.textContent='Обычная цена: '+[oldStars,oldGram].filter(Boolean).join(' / ')+' · обновление ежедневно';
+ }catch(e){
+  console.warn('daily offer load failed',e);
+  if($('dailyOfferTitle'))$('dailyOfferTitle').textContent='Предложение временно недоступно';
+  if($('dailyOfferDesc'))$('dailyOfferDesc').textContent='Попробуй обновить магазин позже';
+  if($('dailyOfferPrice'))$('dailyOfferPrice').textContent='—';
+ }
+}
+loadDailyOffer();
 function applyReward(rw){
  const m=[];
  if(rw.coins>0){state.coins+=rw.coins;m.push('+'+fmt(rw.coins)+' монет')}
