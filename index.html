@@ -683,6 +683,14 @@ function renderAdInfo(){
  }
  $('adTotal').textContent=`${Math.min(state.adCount,15)}/15`;
  $('adDailyInfo').textContent=`${Math.min(state.dailyAdViews,15)}/15 просмотров сегодня`;
+ const adButtons={coins:'coins',energy:'energy',turbo:'turbo'};
+ for(const [kind,key] of Object.entries(adButtons)){
+  const btn=document.querySelector('[data-ad="'+kind+'"]');
+  const reward=state.adRewards[key]||{uses:0,last:0};
+  if(btn)btn.textContent=`Смотреть · ${Math.min(reward.uses,2)}/2`;
+ }
+ const dailyBtn=document.querySelector('[data-ad="daily"]');
+ if(dailyBtn)dailyBtn.textContent=state.dailyAdViews>=15?'Лимит · 15/15':`Смотреть · ${Math.min(state.dailyAdViews,15)}/15`;
 }
 function renderWheelStatus(){
  const freeUsed=state.wheelSpins>=1, secondUsed=state.wheelSpins>=2;
