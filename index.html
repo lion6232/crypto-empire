@@ -1092,10 +1092,12 @@ $('channelVisitBtn')?.addEventListener('click',async()=>{
  }finally{btn.disabled=false}
 });
 let selectedStoreItem='';
-document.querySelectorAll('[data-buy-item]').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('[data-buy-item]').forEach(b=>b.addEventListener('click',async()=>{
  selectedStoreItem=b.dataset.buyItem;
+ if(selectedStoreItem==='daily'&&(!dailyOfferData||dailyOfferData.date!==new Date().toISOString().slice(0,10)))await loadDailyOffer();
  $('buyChoiceTitle').textContent=selectedStoreItem==='daily'&&dailyOfferData?(dailyOfferData.title+' · скидка 20%'):(b.closest('.storeitem')?.querySelector('.storecopy strong')?.textContent||'Покупка');
- $('buyWithGram').style.display=(selectedStoreItem==='daily'&&(!dailyOfferData||dailyOfferData.gramPrice==null))?'none':'';
+ const noGram=selectedStoreItem==='vip7'||(selectedStoreItem==='daily'&&(!dailyOfferData||dailyOfferData.gramPrice==null));
+ $('buyWithGram').style.display=noGram?'none':'';
  $('buyChoiceModal').classList.add('show');
 }));
 $('buyWithStars').addEventListener('click',()=>{const id=selectedStoreItem;$('buyChoiceModal').classList.remove('show');if(id)buyStars(id)});
@@ -1222,6 +1224,7 @@ async function loadDailyOffer(){
   const oldGram=j.originalGramPrice==null?'':Number(j.originalGramPrice).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' GRAM';
   if(original)original.textContent='Обычная цена: '+[oldStars,oldGram].filter(Boolean).join(' / ')+' · обновление ежедневно';
  }catch(e){
+  dailyOfferData=null;
   console.warn('daily offer load failed',e);
   if($('dailyOfferTitle'))$('dailyOfferTitle').textContent='Предложение временно недоступно';
   if($('dailyOfferDesc'))$('dailyOfferDesc').textContent='Попробуй обновить магазин позже';
