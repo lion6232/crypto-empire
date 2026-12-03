@@ -435,7 +435,6 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="storeitem" style="margin-top:16px"><div class="storeicon">🏆</div><div class="storecopy"><strong>Турнир империй</strong><span>Соревнования и рейтинг игроков</span></div><button class="btn dark" data-open-page="tournament">Открыть</button></div>
 <div class="storeitem" style="margin-top:14px"><div class="storeicon">🌐</div><div class="storecopy"><strong>Язык игры</strong><span>Выбери язык интерфейса</span></div></div><div class="two" style="margin-top:8px"><button class="btn dark" data-lang="ru">🇷🇺 Русский</button><button class="btn dark" data-lang="uk">🇺🇦 Українська</button><button class="btn dark" data-lang="en" style="grid-column:1 / -1">🇬🇧 English</button></div><button class="btn gold" style="width:100%;margin-top:16px" id="tutorialOpen">📖 Как играть</button>
   <button class="btn purple" style="width:100%;margin-top:10px" id="supportBtn">🎧 Поддержка</button>
-  <button class="btn purple" style="width:100%;margin-top:10px" id="supportBtn">🎧 Поддержка</button>
 </section>
 <section class="page" id="tournament">
  <div class="sectionhead"><h2>ТОП ИМПЕРИИ</h2><span>🏆 Ежемесячный рейтинг</span></div>
@@ -782,22 +781,6 @@ document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>s
   const initData=tgInit();
   if(!initData)return toast('Открой игру из Telegram, чтобы написать в поддержку');
   const b=$('supportBtn'),old=b.textContent;b.disabled=true;b.textContent='Подключаем поддержку…';
-  try{
-   const r=await fetch(SUPPORT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,action:'create_link'})});
-   const j=await r.json().catch(()=>({}));
-   if(!r.ok||!j.ok)throw new Error(j.error||'support_unavailable');
-   const w=window.Telegram&&window.Telegram.WebApp;
-   if(w&&w.openTelegramLink)w.openTelegramLink(j.url);else window.location.href=j.url;
-  }catch(e){toast('Не удалось открыть поддержку. Попробуй позже')}
-  finally{b.disabled=false;b.textContent=old}
- });
-
- const SUPPORT_URL='https://duftkzlsfuztquhipixs.supabase.co/functions/v1/support';
- $('supportBtn').addEventListener('click',async()=>{
-  const initData=tgInit();
-  if(!initData)return toast('Открой игру из Telegram, чтобы написать в поддержку');
-  const b=$('supportBtn'),old=b.textContent;
-  b.disabled=true;b.textContent='Подключаем поддержку…';
   try{
    const r=await fetch(SUPPORT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,action:'create_link'})});
    const j=await r.json().catch(()=>({}));
