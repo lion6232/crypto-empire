@@ -552,7 +552,7 @@ const GPU_NAMES=['NEON RTX','CYBER GTX','PHANTOM RX','NOVA RTX','TITAN CORE','QU
 const BASE_RATE=Array.from({length:15},(_,i)=>2.67275*Math.pow(2,i)); // GPU II lvl100 = 534.55 coins/sec
 const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200000,4000000,7200000,13000000,23000000,40000000];
 const ENERGY_COST=[20,24,28,32,36,40,44,48,52,56,60,64,68,72,76];
-const upgradeEnergyCost=(level,gpuIndex=0)=>Math.ceil(Math.min(300,20+Math.floor(level*2.8))*Math.pow(3500/300,gpuIndex/14));
+const upgradeEnergyCost=(level,gpuIndex=0)=>Math.min(3500,Math.ceil(Math.min(300,20+Math.floor(level*2.8))*Math.pow(3500/300,gpuIndex/14)));
 const DEFAULT={coins:25000,ton:0,energy:1000,maxEnergy:3500,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:dayKey(),dailyDay:0,turboUntil:0,spinDay:'',rank:120,
 dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,walletFeePaid:false,walletAddress:'',energyBoostUntil:0,premiumUntil:0,appliedOrders:[],gramPendAt:0,minedTotal:0,refCredited:0,event:null,askedNotify:false,
 localTaskClaims:{firstGpu:false,upgrade10:false,open5:false,ads100:false},
