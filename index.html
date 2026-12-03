@@ -1260,7 +1260,7 @@ const ADSGRAM_BLOCK_ID='63199'; // Reward block ID from the AdsGram publisher da
   }
  }
  // GigaPub calls this only as its last-resort demand source.
- window.AdGigaFallback=showAdsgramRewarded;
+ window.AdGigaFallback=async()=>{const completed=await showAdsgramRewarded();if(!completed)throw new Error('AdsGram reward not confirmed');return true;};
  window.CryptoEmpireAds={
   async showRewarded(){
    if(typeof window.showGiga==='function'){
