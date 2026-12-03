@@ -921,7 +921,25 @@ $('wheelAdUnlock').addEventListener('click',async()=>{
   adBusy=false;renderWheelStatus();save();
  }
 });
-$('buyEnergyCoins').addEventListener('click',()=>{const price=5000000,amount=1000;regen();if(state.coins<price)return toast('Недостаточно монет: нужно 5 000 000');if(state.energy>=state.maxEnergy)return toast('Энергия уже полностью заряжена');if(state.maxEnergy-state.energy<amount)return toast('Недостаточно свободного места: можно купить только 1 000 энергии за раз');state.coins-=price;state.energy+=amount;toast('Куплено 1 000 энергии за 5 000 000 монет');render()});
+$('buyEnergyCoins').addEventListener('click',async()=>{
+ const btn=$('buyEnergyCoins');if(btn.disabled)return;
+ btn.disabled=true;
+ try{
+  if(!serverEngine){await refreshServerGame('state')}
+  if(!serverEngine)throw new Error('Игровая ферма ещё не активирована');
+  const r=await api('energy_buy');
+  state.coins=Number(r.coins)||0;
+  state.energy=Number(r.energy)||0;
+  state.maxEnergy=Number(r.max_energy)||state.maxEnergy;
+  state.lastEnergy=now();
+  toast('Куплено 1 000 энергии за 5 000 000 монет');
+  render();
+ }catch(e){
+  const messages={not_enough_coins:'Недостаточно монет: нужно 5 000 000',not_enough_energy_space:'Недостаточно свободного места: можно купить только 1 000 энергии за раз',migration_review_required:'Игровая ферма ещё не активирована',unauthorized:'Открой игру из Telegram'};
+  toast(messages[e.message]||'Не удалось купить энергию. Попробуй ещё раз');
+  console.error('[Crypto Empire] energy purchase failed',e);
+ }finally{btn.disabled=false}
+});
 $('subscribeChannelBtn')?.addEventListener('click',async()=>{
  const btn=$('subscribeChannelBtn');
  const url='https://t.me/Crypt_Emp';
