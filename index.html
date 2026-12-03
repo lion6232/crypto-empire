@@ -752,7 +752,7 @@ document.querySelectorAll('[data-open-page]').forEach(b=>b.addEventListener('cli
 
 document.querySelectorAll('#earnTabs .tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#earnTabs .tab').forEach(x=>x.classList.toggle('active',x===b));['bonuses','tasks','achievements'].forEach(k=>$('earn'+k[0].toUpperCase()+k.slice(1)).style.display=k===b.dataset.tab?'block':'none')}));
 document.addEventListener('click',async e=>{
-let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(serverEngine){if(serverEngineBusy)return;refreshServerGame('start',i).then(()=>{state.dailyMiningStarts++;toast('Майнинг запущен на 2 часа');render()}).catch(e=>toast(e.message==='migration_review_required'?'Сохранение ожидает проверки перед запуском серверной фермы':'Не удалось запустить GPU: '+e.message));return}if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;g.claimedUntil=0;state.totalMiningStarts++;state.dailyMiningStarts++;toast('Майнинг запущен на 2 часа');render();return}
+let start=e.target.closest('[data-start]');if(start){let i=+start.dataset.start,g=state.gpus[i];if(serverEngine){if(serverEngineBusy)return;refreshServerGame('start',i).then(()=>{state.dailyMiningStarts++;toast('Майнинг запущен на 2 часа');render()}).catch(e=>toast(e.message==='migration_review_required'?'Сохранение ещё проверяется перед запуском игры':'Не удалось запустить GPU: '+e.message));return}if(!g||g.level<1)return;if(g.endsAt>now())return toast('Эта видеокарта уже работает');g.startedAt=now();g.endsAt=now()+7200000;g.claimedUntil=0;state.totalMiningStarts++;state.dailyMiningStarts++;toast('Майнинг запущен на 2 часа');render();return}
 let up=e.target.closest('[data-upgrade]');if(up){let i=+up.dataset.upgrade,g=state.gpus[i];if(serverEngine){if(serverEngineBusy)return;refreshServerGame('upgrade',i).then(()=>{toast('GPU улучшена');render()}).catch(e=>toast(e.message==='not_enough_energy'?'Недостаточно энергии':e.message==='gpu_locked'?'Сначала прокачай предыдущую GPU до 25 уровня':'Не удалось улучшить GPU: '+e.message));return}if(!isUnlocked(i))return toast('Сначала прокачай предыдущую GPU до 25 уровня');if(g.level>=100)return toast('Достигнут максимальный уровень');let ec=upgradeEnergyCost(g.level,i);if(state.energy<ec)return toast('Недостаточно энергии. Она восстанавливается автоматически');state.energy-=ec;g.level++;state.totalUpgrades++;unlockNext();toast('GPU улучшена до уровня '+g.level);render();return}
 let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(kind==='daily'&&state.dailyAdViews>=15)return toast('Лимит ежедневных рекламных просмотров на сегодня — 15');let limits={coins:10,energy:15,turbo:30},r=state.adRewards[kind];if(kind!=='daily'){if(r.uses>=2)return toast('Эта рекламная награда сегодня уже использована 2 раза');if(now()-r.last<limits[kind]*60000)return toast('Награда будет доступна через '+Math.ceil((limits[kind]*60000-(now()-r.last))/60000)+' мин')}if(!window.CryptoEmpireAds||typeof window.CryptoEmpireAds.showRewarded!=='function')return toast('Рекламный SDK ещё не подключён. Награда не начислена.');if(adBusy)return;adBusy=true;window.CryptoEmpireAds.showRewarded(kind).then(ok=>{if(!ok)return toast('Просмотр не подтверждён');state.adCount++;state.totalAds++;if(kind==='daily'){state.coins+=250000;state.dailyAdViews++}else{r.uses++;r.last=now();if(kind==='coins')state.coins+=3000000;if(kind==='energy')state.energy=Math.min(state.maxEnergy,state.energy+2000);if(kind==='turbo')state.turboUntil=Math.max(now(),state.turboUntil)+1800000}toast('Награда начислена');render()}).catch(error=>toast(error&&error.message?error.message:'Не удалось загрузить рекламу')).finally(()=>{adBusy=false});return}
  let claimDaily=e.target.closest('[data-claim-daily]');
@@ -760,7 +760,7 @@ let ad=e.target.closest('[data-ad]');if(ad){let kind=ad.dataset.ad;if(kind==='da
  let claimLocal=e.target.closest('[data-claim-local]');
  if(claimLocal){let id=claimLocal.dataset.claimLocal;if(state.localTaskClaims[id])return;const ready={firstGpu:state.gpus.some(g=>g.level>0),upgrade10:state.totalUpgrades>=10,open5:state.gpus.filter(g=>g.level>0).length>=5,ads100:state.totalAds>=100};const rewards={firstGpu:1000000,upgrade10:2000000,open5:5000000,ads100:10000000};if(!ready[id])return toast('Задание ещё не выполнено');state.localTaskClaims[id]=true;state.coins+=rewards[id];toast('Награда за общее задание получена');render();return}
  let claimAch=e.target.closest('[data-claim-achievement]');
- if(claimAch){let id=claimAch.dataset.claimAchievement;if(state.achievementClaims[id])return;if(serverEngine){if(!['firstStart','firstUpgrade','open5'].includes(id))return toast('Это достижение ещё не подключено к серверной проверке');try{const r=await api('game_claim',{claimKey:id});state.coins=Number(r.coins);state.achievementClaims[id]=true;toast('Достижение подтверждено');render()}catch(e){toast(e.message==='already_claimed'?'Награда уже получена':e.message==='not_ready'?'Достижение ещё не открыто':'Не удалось получить награду')}return}const ready={firstStart:state.totalMiningStarts>0,firstUpgrade:state.totalUpgrades>0,open5:state.gpus.filter(g=>g.level>0).length>=5,spin10:state.totalSpins>=10};const rewards={firstStart:250000,firstUpgrade:500000,open5:3000000,spin10:2000000};if(!ready[id])return toast('Достижение ещё не открыто');state.achievementClaims[id]=true;state.coins+=rewards[id];toast('Награда за достижение получена');render();return}
+ if(claimAch){let id=claimAch.dataset.claimAchievement;if(state.achievementClaims[id])return;if(serverEngine){if(!['firstStart','firstUpgrade','open5'].includes(id))return toast('Это достижение пока недоступно');try{const r=await api('game_claim',{claimKey:id});state.coins=Number(r.coins);state.achievementClaims[id]=true;toast('Достижение подтверждено');render()}catch(e){toast(e.message==='already_claimed'?'Награда уже получена':e.message==='not_ready'?'Достижение ещё не открыто':'Не удалось получить награду')}return}const ready={firstStart:state.totalMiningStarts>0,firstUpgrade:state.totalUpgrades>0,open5:state.gpus.filter(g=>g.level>0).length>=5,spin10:state.totalSpins>=10};const rewards={firstStart:250000,firstUpgrade:500000,open5:3000000,spin10:2000000};if(!ready[id])return toast('Достижение ещё не открыто');state.achievementClaims[id]=true;state.coins+=rewards[id];toast('Награда за достижение получена');render();return}
  let chest=e.target.closest('[data-chest]');if(chest){$('chestModal').classList.add('show');return}
 });
 $('dailyClaim').addEventListener('click',async()=>{if(serverEngine){try{const r=await api('game_claim',{claimKey:'daily'});state.coins=Number(r.coins);state.lastDaily=dayKey();state.dailyDay=(state.dailyDay+1)%7;toast('Ежедневный бонус получен');render()}catch(e){toast(e.message==='already_claimed'?'Ежедневный бонус уже получен':'Не удалось получить бонус: '+e.message)}return}let d=dayKey();if(state.lastDaily===d)return toast('Ежедневный бонус уже получен');let yd=new Date();yd.setDate(yd.getDate()-1);let yesterday=dayKey(yd);if(state.lastDaily && state.lastDaily!==yesterday)state.dailyDay=0;state.coins+=DAILY_REWARDS[Math.min(state.dailyDay,6)];state.dailyDay=(state.dailyDay+1)%7;state.lastDaily=d;toast('Ежедневный бонус начислен!');render()});
@@ -772,9 +772,9 @@ $('openChest').addEventListener('click',async()=>{
  $('chestStage').classList.remove('opening','opened');$('chestResult').textContent='';$('chestResult').classList.remove('reveal');$('chestHeading').textContent='Награда империи';$('chestSubtitle').textContent='Открой сундук и узнай, что внутри';
  if(!tgInit())return toast('Открой игру из Telegram');
  if(!serverEngine){
-  try{await refreshServerGame('state')}catch(e){return toast('Не удалось подключить серверную ферму')}
+  try{await refreshServerGame('state')}catch(e){return toast('Не удалось загрузить игровую ферму')}
  }
- if(!serverEngine)return toast('Серверная ферма ещё не активирована');
+ if(!serverEngine)return toast('Игровая ферма ещё не активирована');
  if(state.coins<350000000)return toast('Для сундука нужно 350 000 000 монет');
  if(!chestRequestId)chestRequestId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2));
  chestBusy=true;$('openChest').disabled=true;$('openChest').textContent='Открываем сундук…';$('chestResult').textContent='';
@@ -808,7 +808,7 @@ async function spinWheelNow(){
  if(state.wheelSpins>=2)return toast('Оба прокрута уже использованы сегодня');
  if(state.wheelSpins===1 && state.wheelAdViews<2)return toast('Для второго прокрута нужно посмотреть 2 рекламы');
  const initData=(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData)||'';
- if(!initData)return toast('Открой игру из Telegram для серверной проверки');
+ if(!initData)return toast('Открой игру из Telegram, чтобы продолжить');
  const spinNumber=state.wheelSpins+1;
  $('spinWheel').disabled=true;
  try{
@@ -817,7 +817,7 @@ async function spinWheelNow(){
   if(!response.ok||!result.ok){
    if(result.error==='already_spun')return toast('Этот прокрут уже был использован сегодня');
    if(result.error==='first_spin_required')return toast('Сначала используй первый прокрут');
-   return toast(result.error==='no_player'?'Профиль ещё не синхронизирован':'Сервер не подтвердил прокрут. Попробуй позже');
+   return toast(result.error==='no_player'?'Профиль ещё не синхронизирован':'Не удалось подтвердить прокрут. Попробуй позже');
   }
   const prizes={
    coins100k:{coins:100000,energy:0,label:'+100 000 монет',icon:'🪙'},
@@ -830,7 +830,7 @@ async function spinWheelNow(){
    gram01:{coins:0,energy:0,label:'+'+Number(result.gram_awarded||0).toFixed(2)+' GRAM',icon:'💎'}
   };
   const chosen=prizes[result.prize_key];
-  if(!chosen)return toast('Сервер вернул неизвестный приз');
+  if(!chosen)return toast('Не удалось определить приз');
   state.wheelSpins++;state.totalSpins++;
   state.ton=Number(result.gram_balance??state.ton);
   if(serverEngine && result.game_coins!=null){state.coins=Number(result.game_coins);state.energy=Number(result.energy??state.energy)}else{state.coins+=chosen.coins;state.energy=Math.min(state.maxEnergy,state.energy+chosen.energy)}
@@ -844,7 +844,7 @@ async function spinWheelNow(){
   $('wheel').style.transform=`rotate(${wheelRot}deg)`;
   renderWheelStatus();render();
   setTimeout(()=>{wheelSpinning=false;$('wheelResult').textContent=`Выпало: ${chosen.icon} ${chosen.label}`;render()},4100);
- }catch(e){toast('Нет связи с сервером. Награда не начислена')}
+ }catch(e){toast('Не удалось получить подтверждение. Награда не начислена')}
  finally{renderWheelStatus()}
 }
 $('spinWheel').addEventListener('click',spinWheelNow);
@@ -1024,7 +1024,7 @@ async function requestWithdraw(){
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.ok){state.ton=(typeof j.balance==='number')?j.balance:Math.max(0,state.ton-amount);save();$('withdrawAmount').value='';toast('Заявка #'+j.id+' отправлена. Выплата вручную после проверки')}
   else toast(({too_often:'Заявку можно отправлять раз в 10 минут',insufficient:'Недостаточно GRAM на балансе',fee_not_paid:'Сначала оплати подключение кошелька',no_player:'Профиль ещё не синхронизирован, попробуй через минуту'})[j.error]||'Не удалось отправить заявку. Попробуй позже');
- }catch(e){toast('Нет связи с сервером. Попробуй позже')}
+ }catch(e){toast('Не удалось выполнить запрос. Попробуй позже')}
  withdrawBusy=false;$('withdrawBtn').disabled=false;render();
 }
 $('withdrawBtn').addEventListener('click',requestWithdraw);
@@ -1043,7 +1043,7 @@ async function api(action,data){
  if(!r.ok||!j.ok){const er=new Error(j.error||'server');er.code=j.code||'';throw er}
  return j;
 }
-const apiErr=e=>toast(ERR[e.message]||'Нет связи с сервером. Попробуй позже');
+const apiErr=e=>toast(ERR[e.message]||'Не удалось выполнить запрос. Попробуй позже');
 
 // ===== Платежи (Telegram Stars) =====
 const PAY_URL='https://duftkzlsfuztquhipixs.supabase.co/functions/v1/pay';
