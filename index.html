@@ -1245,7 +1245,7 @@ async function payClaim(){
  if(payBusy||!tgInit())return 0;
  payBusy=true;let n=0;
  try{
-  if(state.gramPendAt&&now()-state.gramPendAt<7200000){try{const v=await payApi('gram_verify');if(!v.pending&&!v.retry){state.gramPendAt=0;save()}}catch(e){}}
+  try{const v=await payApi('gram_verify');if(!v.pending&&!v.retry){state.gramPendAt=0;save()}}catch(e){console.warn('[Crypto Empire] GRAM recovery check will retry:',e.message)}
   const j=await payApi('orders');
   const list=Array.isArray(j.list)?j.list:[];
   n=list.length;
