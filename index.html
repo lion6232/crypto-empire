@@ -378,7 +378,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>1 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="store-buy" data-buy-item="pack2"><b>КУПИТЬ</b><span>146 ⭐ <i>/</i> 2 GRAM</span></button></div>
  <div class="caption">УСИЛЕНИЯ</div>
  <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>x5 энергия · 24 часа</strong><span>Ускоренная регенерация энергии</span></div><button class="store-buy green-buy" data-buy-item="energyBoost"><b>КУПИТЬ</b><span>22 ⭐ <i>/</i> 0.3 GRAM</span></button></div>
- <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="store-buy green-buy" data-buy-item="maxEnergyBoost"><b>КУПИТЬ</b><span>37 ⭐ <i>/</i> 0.5 GRAM</span></button></div>
+ 
  <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="store-buy purple-buy" data-buy-item="premiumBoost"><b>КУПИТЬ</b><span>365 ⭐ <i>/</i> 5 GRAM</span></button></div>
  <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="store-buy purple-buy" data-buy-item="coinPack"><b>КУПИТЬ</b><span>1 095 ⭐ <i>/</i> 15 GRAM</span></button></div>
  <div class="notice">GRAM можно получить в колесе фортуны или при открытии Сокровищницы империи. Награда GRAM составляет от 0.5 до 10 GRAM. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
@@ -602,7 +602,7 @@ const BASE_RATE=Array.from({length:15},(_,i)=>0.7*2.67275*Math.pow(2,i)); // All
 const BASE_COST=[5000,12000,26000,52000,100000,190000,350000,650000,1200000,2200000,4000000,7200000,13000000,23000000,40000000];
 const ENERGY_COST=[20,24,28,32,36,40,44,48,52,56,60,64,68,72,76];
 const upgradeEnergyCost=(level,gpuIndex=0)=>Math.min(3500,Math.ceil(Math.min(300,20+Math.floor(level*2.8))*Math.pow(3500/300,gpuIndex/14)));
-const DEFAULT={coins:25000,ton:0,energy:1000,maxEnergy:3500,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:dayKey(),dailyDay:0,turboUntil:0,spinDay:'',rank:120,
+const DEFAULT={coins:25000,ton:0,energy:1000,maxEnergy:1000,lastEnergy:now(),gpus:Array.from({length:15},(_,i)=>({level:i===0?1:0,startedAt:0,endsAt:0,claimedUntil:0})),adCount:0,lastAd:0,adRewards:{coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}},lastDaily:'',adDate:dayKey(),dailyDay:0,turboUntil:0,spinDay:'',rank:120,
 dailyTasksDate:dayKey(),dailyTaskClaims:{ads5:false,ads15:false,mining:false},dailyMiningStarts:0,dailyAdViews:0,pendingPrize:null,walletFeePaid:false,walletAddress:'',energyBoostUntil:0,premiumUntil:0,appliedOrders:[],gramPendAt:0,minedTotal:0,refCredited:0,event:null,askedNotify:false,
 localTaskClaims:{firstGpu:false,upgrade10:false,open5:false,ads100:false},
 achievementClaims:{firstStart:false,firstUpgrade:false,open5:false,ads15:false,spin10:false},
@@ -614,7 +614,7 @@ for(const k of ['dailyTasksDate','dailyTaskClaims','localTaskClaims','achievemen
 state.dailyTaskClaims=state.dailyTaskClaims||structuredClone(DEFAULT.dailyTaskClaims);
 state.localTaskClaims=state.localTaskClaims||structuredClone(DEFAULT.localTaskClaims);
 state.achievementClaims=state.achievementClaims||structuredClone(DEFAULT.achievementClaims);
-if(state.maxEnergy<3500)state.maxEnergy=3500;state.energy=Math.min(state.maxEnergy,state.energy)}catch(e){state=structuredClone(DEFAULT)}
+if(state.maxEnergy<1000)state.maxEnergy=1000;state.energy=Math.min(state.maxEnergy,state.energy)}catch(e){state=structuredClone(DEFAULT)}
 let lastSave=0,adBusy=false,wheelRot=0,wheelSpinning=false,tonUI=null,feeBusy=false;
 let cloudSaveTimer=null,cloudSaveBusy=false,cloudSaveAgain=false,cloudRev=0,cloudRestoreDone=false;
 function queueCloudSave(){
@@ -632,9 +632,9 @@ function save(){try{localStorage.setItem('cryptoEmpireSave',JSON.stringify(state
 let serverEngine=false,serverEngineBusy=false,nextEnginePoll=0;
 function updateAutoMinerStoreButton(){const b=$('buyAutoMiner');if(!b)return;const left=Math.max(0,(state.autoMinerUntil||0)-now());if(left>0){const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000);b.disabled=true;b.textContent='⏳ '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}else{b.disabled=autoMinerBusy;b.textContent='500 млн 🪙'}}
 let energyStorageBusy=false;
-function updateEnergyStorageStoreButton(){const b=$('buyEnergyStorage');if(b){b.disabled=energyStorageBusy;b.textContent='20 млн 🪙'}const t=$('energyStorageCurrent');if(t)t.textContent='Текущий лимит: '+fmt(Number(state.maxEnergy)||3500)+' ⚡. Каждая покупка навсегда увеличивает максимум ещё на 500.'}
+function updateEnergyStorageStoreButton(){const b=$('buyEnergyStorage');if(b){b.disabled=energyStorageBusy;b.textContent='20 млн 🪙'}const t=$('energyStorageCurrent');if(t)t.textContent='Текущий лимит: '+fmt(Number(state.maxEnergy)||1000)+' ⚡. Каждая покупка навсегда увеличивает максимум ещё на 500.'}
 function applyServerGame(r){
- state.coins=Number(r.coins)||0;state.energy=Number(r.energy)||0;state.maxEnergy=Number(r.max_energy)||3500;
+ state.coins=Number(r.coins)||0;state.energy=Number(r.energy)||0;state.maxEnergy=Number(r.max_energy)||1000;
  state.minedTotal=Number(r.mined_total)||0;state.totalUpgrades=Number(r.total_upgrades)||0;state.totalMiningStarts=Number(r.total_mining_starts)||0;
  state.gpus=Array.from({length:15},(_,i)=>({level:0,startedAt:0,endsAt:0,claimedUntil:0}));
  (r.gpus||[]).forEach(x=>{const i=Number(x.index);if(i>=0&&i<15)state.gpus[i]={level:Number(x.level)||0,startedAt:x.started_at?Date.parse(x.started_at):0,endsAt:x.ends_at?Date.parse(x.ends_at):0,claimedUntil:x.claimed_until?Date.parse(x.claimed_until):0}});
@@ -679,7 +679,7 @@ function dayKey(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return d
 function regen(){let today=dayKey();if(state.adDate!==today){state.adDate=today;state.adCount=0;state.dailyAdViews=0;state.adRewards={coins:{uses:0,last:0},energy:{uses:0,last:0},turbo:{uses:0,last:0}};}
 if(state.dailyTasksDate!==today){state.dailyTasksDate=today;state.dailyTaskClaims={ads5:false,ads15:false,mining:false};state.dailyMiningStarts=0;}
 if(state.wheelDate!==today){state.wheelDate=today;state.wheelSpins=0;state.wheelAdViews=0;}
-let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(state.maxEnergy/86400000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
+let elapsed=Math.max(0,now()-state.lastEnergy);state.energy=Math.min(state.maxEnergy,state.energy+elapsed*(5000/86400000)*((evOn('energy')||state.energyBoostUntil>now())?5:1)*(premOn()?3:1));state.lastEnergy=now()}
 function activeRate(){return state.gpus.reduce((sum,g,i)=>sum+(g.level>0&&g.endsAt>now()?BASE_RATE[i]*g.level*(state.turboUntil>now()?2:1)*(premOn()?1.5:1)*clanMult():0),0)}
 function empireRank(){const opened=state.gpus.filter(g=>g.level>0).length;const steps=[1,2,4,6,8,10,12,13,14,15];const names=['НОВИЧОК','СТАЖЁР','МАЙНЕР','ОПЕРАТОР','ИНЖЕНЕР','ТЕХНИК','АРХИТЕКТОР','ДИРЕКТОР','МАГНАТ','ИМПЕРАТОР'];let rank=1;for(let i=0;i<steps.length;i++)if(opened>=steps[i])rank=i+1;return {rank,name:names[rank-1],opened,next:steps[rank]||15,progress:rank===10?100:Math.min(100,opened/(steps[rank]||15)*100)}}
 function updateHeader(){regen();const er=empireRank();$('coins').textContent=fmt(state.coins);$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=Math.floor(state.energy)+'/'+state.maxEnergy;$('turboBadge').style.display=state.turboUntil>now()?'inline-block':'none';$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent='★ '+er.name+' · '+er.rank+'/10';$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=er.opened+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=er.name+' · '+er.rank+'/10';if($('profileGpu'))$('profileGpu').textContent=er.opened+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2);const bar=$('empireRankProgress');if(bar)bar.style.width=er.progress+'%';const next=$('empireRankNext');if(next)next.textContent=er.rank===10?'МАКСИМАЛЬНЫЙ РАНГ':'До следующего ранга: '+er.opened+'/'+er.next+' GPU'}
