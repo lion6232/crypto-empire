@@ -1230,7 +1230,7 @@ const ADSGRAM_BLOCK_ID='63199'; // Reward block ID from the AdsGram publisher da
   return 'AdsGram could not load an ad. Check block status and available inventory.';
  }
  async function showAdsgramRewarded(){
-  if(!/^\\d+$/.test(ADSGRAM_BLOCK_ID))throw new Error('Invalid AdsGram Reward block ID');
+  if(!/^\d+$/.test(ADSGRAM_BLOCK_ID))throw new Error('Invalid AdsGram Reward block ID');
   if(!window.Adsgram||typeof window.Adsgram.init!=='function')throw new Error('AdsGram SDK did not load. Refresh the Telegram Mini App.');
   try{
    if(!controller){
