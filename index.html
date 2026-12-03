@@ -1476,21 +1476,39 @@ const ADSGRAM_BLOCK_ID='63199'; // Reward block ID from the AdsGram publisher da
   }
  }
  // GigaPub calls this only as its last-resort demand source.
- window.AdGigaFallback=async()=>{const completed=await showAdsgramRewarded();if(!completed)throw new Error('AdsGram reward not confirmed');return true;};
+ window.AdGigaFallback=async()=>{
+  const completed=await showAdsgramRewarded();
+  if(!completed)throw new Error('AdsGram reward not confirmed');
+  return true;
+ };
+ // A single in-flight guard protects all rewarded-ad entry points.
+ let rewardedAdInFlight=false;
+ function describeGigaError(value){
+  if(typeof value==='string'&&value.trim())return value;
+  if(value&&typeof value.description==='string'&&value.description)return value.description;
+  if(value&&typeof value.message==='string'&&value.message)return value.message;
+  if(value&&value.error&&typeof value.error==='string')return value.error;
+  return 'GigaPub: рекламный показ не состоялся. Попробуй позже.';
+ }
  window.CryptoEmpireAds={
   async showRewarded(){
-   if(typeof window.showGiga==='function'){
-    try{
-     await window.showGiga();
-     console.info('[Crypto Empire / GigaPub] rewarded ad completed');
+   if(rewardedAdInFlight)throw new Error('Рекламный показ уже выполняется');
+   rewardedAdInFlight=true;
+   try{
+    if(typeof window.showGiga==='function'){
+     // "main" is the placement ID shown in the GigaPub publisher cabinet.
+     await window.showGiga('main');
+     console.info('[Crypto Empire / GigaPub] placement=main completed');
      return true;
-    }catch(error){
-     console.error('[Crypto Empire / GigaPub] show failed:',error);
-     throw new Error(describeAdsgramError(error)||'GigaPub: рекламный показ не состоялся');
     }
+    console.warn('[Crypto Empire / GigaPub] SDK unavailable; trying AdsGram directly');
+    return await showAdsgramRewarded();
+   }catch(error){
+    console.error('[Crypto Empire / rewarded ads] show failed:',error);
+    throw new Error(describeGigaError(error));
+   }finally{
+    rewardedAdInFlight=false;
    }
-   console.warn('[Crypto Empire / GigaPub] SDK unavailable; trying AdsGram directly');
-   return showAdsgramRewarded();
   },
   getLastError(){return lastAdsgramError;}
  };
