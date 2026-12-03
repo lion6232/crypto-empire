@@ -360,8 +360,8 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 </section>
 <section class="page" id="store">
  <div class="sectionhead"><h2>МАГАЗИН</h2><span>Усиления и сундуки</span></div>
- <div class="caption">СУНДУК УДАЧИ · РЕДКАЯ НАГРАДА GRAM</div>
- <div class="storeitem chest"><div class="storeicon chest-store-icon"><div class="chest-art" aria-hidden="true"><div class="chest-lid"><i></i></div><div class="chest-base"><i class="chest-lock"></i></div></div></div><div class="storecopy"><strong>Сундук удачи</strong><span>Награды: 0.5–10 GRAM · монеты · энергия</span></div><button class="btn orange price" data-chest="basic">350 млн</button></div>
+ <div class="caption">СОКРОВИЩНИЦА ИМПЕРИИ · РЕДКАЯ НАГРАДА GRAM</div>
+ <div class="storeitem chest"><div class="storeicon chest-store-icon"><div class="chest-art" aria-hidden="true"><div class="chest-lid"><i></i></div><div class="chest-base"><i class="chest-lock"></i></div></div></div><div class="storecopy"><strong>Сокровищница империи</strong><span>Награды: 0.5–10 GRAM · монеты · энергия</span></div><button class="btn orange price" data-chest="basic">350 млн</button></div>
  <div class="caption">ПОКУПКА ЭНЕРГИИ</div>
  <div class="storeitem"><div class="storeicon">⚡</div><div class="storecopy"><strong>+1 000 энергии</strong><span>Стоимость: 5 000 000 монет</span></div><button class="btn green" id="buyEnergyCoins">5 млн 🪙</button></div>
  <div class="caption">ПОПОЛНЕНИЕ МОНЕТ · GRAM</div>
@@ -373,7 +373,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="storeitem"><div class="storeicon">🔋</div><div class="storecopy"><strong>+500 макс. энергия</strong><span>Навсегда</span></div><button class="store-buy green-buy" data-buy-item="maxEnergyBoost"><b>КУПИТЬ</b><span>37 ⭐ <i>/</i> 0.5 GRAM</span></button></div>
  <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>x1.5 добыча + x3 энергия</span></div><button class="store-buy purple-buy" data-buy-item="premiumBoost"><b>КУПИТЬ</b><span>365 ⭐ <i>/</i> 5 GRAM</span></button></div>
  <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="store-buy purple-buy" data-buy-item="coinPack"><b>КУПИТЬ</b><span>1 095 ⭐ <i>/</i> 15 GRAM</span></button></div>
- <div class="notice">GRAM можно получить в колесе фортуны или при открытии сундука удачи. Награда GRAM составляет от 0.5 до 10 GRAM. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
+ <div class="notice">GRAM можно получить в колесе фортуны или при открытии Сокровищницы империи. Награда GRAM составляет от 0.5 до 10 GRAM. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
 </section>
 <section class="page" id="friends">
  <div class="sectionhead"><h2>ДРУЗЬЯ</h2><span>Приглашай команду</span></div>
@@ -486,7 +486,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <p class="muted" id="wheelResult" style="text-align:center"></p>
  </div></div>
 <div class="modal" id="chestModal"><div class="modalcard chest-modal-card">
- <div class="modalhead"><h3>🎁 СУНДУК УДАЧИ</h3><button class="x" data-close="chestModal">×</button></div>
+ <div class="modalhead"><h3>🎁 СОКРОВИЩНИЦА ИМПЕРИИ</h3><button class="x" data-close="chestModal">×</button></div>
  <div class="chest-stage" id="chestStage">
   <div class="chest-aura"></div><div class="chest-rays"></div>
   <div class="chest-art" aria-label="Сундук с золотой крышкой">
@@ -1332,7 +1332,7 @@ bootCloudState().finally(()=>{render();tick();setInterval(tick,1000)});
    ['👋','Добро пожаловать!','Ты строишь майнинг-империю: видеокарты добывают монеты, а ты их прокачиваешь и становишься богаче.'],
    ['⚒','Ферма','Нажми «▶ СТАРТ · 2 ЧАСА» — видеокарта работает 2 часа, монеты капают прямо в реальном времени. Закончилась сессия — запусти новую.'],
    ['⚡','Энергия и улучшения','Кнопка «Улучшить» тратит энергию и повышает уровень GPU, а значит и добычу. Энергия восстанавливается со временем. Следующая GPU открывается, когда предыдущая достигнет 25 уровня.'],
-   ['🎁','Награды и магазин','Забирай ежедневный бонус, выполняй задания и крути колесо фортуны 🎡. В магазине есть усиления и сундуки — GRAM можно получить в рулетке или из сундука удачи.'],
+   ['🎁','Награды и магазин','Забирай ежедневный бонус, выполняй задания и крути колесо фортуны 🎡. В магазине есть усиления и сундуки — GRAM можно получить в рулетке или из Сокровищницы империи.'],
    ['🛡️','Друзья и клан','Приглашай друзей: 10% от их добычи твои, плюс 3 000 000 монет, когда друг прокачает GPU до 5 уровня. А в клане все получают +10% к добыче!']
   ]},
   en:{skip:'Skip',next:'Next ▶',go:'🚀 Start playing!',steps:[
