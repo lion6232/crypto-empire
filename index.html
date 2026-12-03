@@ -435,6 +435,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="storeitem" style="margin-top:16px"><div class="storeicon">🏆</div><div class="storecopy"><strong>Турнир империй</strong><span>Соревнования и рейтинг игроков</span></div><button class="btn dark" data-open-page="tournament">Открыть</button></div>
 <div class="storeitem" style="margin-top:14px"><div class="storeicon">🌐</div><div class="storecopy"><strong>Язык игры</strong><span>Выбери язык интерфейса</span></div></div><div class="two" style="margin-top:8px"><button class="btn dark" data-lang="ru">🇷🇺 Русский</button><button class="btn dark" data-lang="uk">🇺🇦 Українська</button><button class="btn dark" data-lang="en" style="grid-column:1 / -1">🇬🇧 English</button></div><button class="btn gold" style="width:100%;margin-top:16px" id="tutorialOpen">📖 Как играть</button>
   <button class="btn purple" style="width:100%;margin-top:10px" id="supportBtn">🎧 Поддержка</button>
+  <button class="btn purple" style="width:100%;margin-top:10px" id="supportBtn">🎧 Поддержка</button>
 </section>
 <section class="page" id="tournament">
  <div class="sectionhead"><h2>ТОП ИМПЕРИИ</h2><span>🏆 Ежемесячный рейтинг</span></div>
@@ -529,6 +530,7 @@ Object.assign(CE_I18N,{"НОВИЧОК":["NEWBIE","ПОЧАТКІВЕЦЬ"],"С�
 Object.assign(CE_I18N,{"● МЕСЯЧНЫЙ ТОП":["● MONTHLY TOP","● МІСЯЧНИЙ ТОП"],"Бонус получен сегодня":["Bonus claimed today","Бонус отримано сьогодні"],"Второй прокрут":["Second spin","Друге обертання"],"Оба прокрута на сегодня использованы":["Both spins used for today","Обидва обертання на сьогодні використано"],"GPU улучшена до уровня ":["GPU upgraded to level ","GPU покращено до рівня "],"Общая добыча: ":["Total mining: ","Загальний видобуток: "],"Рефералы: +":["Referrals: +","Реферали: +"]," уч. · +10% к добыче":[" members · +10% mining"," учасників · +10% до видобутку"]," уч. · добыча ":[" members · mining "," уч. · видобуток "]," (ты)":[" (you)"," (ти)"]," дошёл до 5 ур.":[" reached level 5"," досяг 5 рівня"]," ещё качается":[" still upgrading"," ще покращує GPU"]," · принёс ":[" · contributed "," · приніс "]});
 var CE_FRAG=[[/ использовано/g,' used',' використано'],[/перерыв/g,'cooldown','перерва'],[/повтор через/g,'repeat in','повтор через'],[/ мин(?![а-яё])/g,' min',' хв'],[/доступно(?![а-яё])/g,'available','доступно'],[/ просмотров сегодня/g,' views today',' переглядів сьогодні'],[/Осталось/g,'Left','Залишилося'],[/Просмотрено/g,'Watched','Переглянуто'],[/часы?/g,'hours','год'],[/ монет/g,' coins',' монет'],[/ энергии/g,' energy',' енергії'],[/Уровень /g,'Level ','Рівень '],[/День /g,'Day ','День '],[/Следующее улучшение: /g,'Next upgrade: ','Наступне покращення: '],[/Откроется на 25 уровне GPU /g,'Unlocks at GPU level 25: ','Відкриється на 25 рівні GPU '],[/Смотреть/g,'Watch','Дивитися'],[/Лимит/g,'Limit','Ліміт'],[/ · перерыв/g,' · cooldown',' · перерва'],[/ · использовано/g,' · used',' · використано'],[/ \/ сек/g,' / sec',' / сек'],[/НОВИЧОК/g,'NEWBIE','ПОЧАТКІВЕЦЬ'],[/СТАЖЁР/g,'TRAINEE','СТАЖЕР'],[/МАЙНЕР/g,'MINER','МАЙНЕР'],[/ОПЕРАТОР/g,'OPERATOR','ОПЕРАТОР'],[/ИНЖЕНЕР/g,'ENGINEER','ІНЖЕНЕР'],[/ТЕХНИК/g,'TECHNICIAN','ТЕХНІК'],[/АРХИТЕКТОР/g,'ARCHITECT','АРХІТЕКТОР'],[/ДИРЕКТОР/g,'DIRECTOR','ДИРЕКТОР'],[/МАГНАТ/g,'MAGNATE','МАГНАТ'],[/ИМПЕРАТОР/g,'EMPEROR','ІМПЕРАТОР'],[/Рефералы: /g,'Referrals: ','Реферали: ']];
 CE_I18N["🎧 Поддержка"]=["🎧 Support","🎧 Підтримка"];
+ CE_I18N["🎧 Поддержка"]=["🎧 Support","🎧 Підтримка"];
  var CE_LANG='ru';try{CE_LANG=localStorage.getItem('ceLang')||'ru'}catch(e){}
 var ceTextSources=new WeakMap(),ceAttrSources=new WeakMap();
 function tr(s){
@@ -775,6 +777,20 @@ async function loadEmpireTop(){
 }
 function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+ const SUPPORT_URL='https://duftkzlsfuztquhipixs.supabase.co/functions/v1/support';
+ $('supportBtn').addEventListener('click',async()=>{
+  const initData=tgInit();
+  if(!initData)return toast('Открой игру из Telegram, чтобы написать в поддержку');
+  const b=$('supportBtn'),old=b.textContent;b.disabled=true;b.textContent='Подключаем поддержку…';
+  try{
+   const r=await fetch(SUPPORT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,action:'create_link'})});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok||!j.ok)throw new Error(j.error||'support_unavailable');
+   const w=window.Telegram&&window.Telegram.WebApp;
+   if(w&&w.openTelegramLink)w.openTelegramLink(j.url);else window.location.href=j.url;
+  }catch(e){toast('Не удалось открыть поддержку. Попробуй позже')}
+  finally{b.disabled=false;b.textContent=old}
+ });
 
  const SUPPORT_URL='https://duftkzlsfuztquhipixs.supabase.co/functions/v1/support';
  $('supportBtn').addEventListener('click',async()=>{
