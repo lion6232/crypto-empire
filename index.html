@@ -1232,8 +1232,13 @@ async function loadReferrals(){
   $('refList').innerHTML=j.list.length?j.list.map(p=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong>'+esc(p.name)+'</strong><br><span class="muted">'+(p.qualified?'✅ дошёл до 5 ур.':'⏳ ещё качается')+' · принёс '+fmt(p.contrib)+' · награды '+fmt(Number(p.energy_reward)||0)+' ⚡</span></div></div>').join(''):'Пока никого. Отправь ссылку другу!';
  }catch(e){}
 }
+function clanDisplayMembers(clanId,actualMembers){
+ const bases={4:{name:'PoPo klan',count:23},2:{name:'Дагестан рес',count:20},3:{name:'Опа опа',count:17}};
+ const base=bases[Number(clanId)];
+ return base&&actualMembers>0?base.count+(Number(actualMembers)-1):(Number(actualMembers)||0);
+}
 function clanRows(list,canJoin){
- return list&&list.length?list.map((c,i)=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong style="color:#fff;font-size:16px">'+(i+1)+'. 🛡️ '+esc(c.name)+'</strong><br><span style="color:#cfe0ff">'+(Number(c.members)||0)+' уч. · добыча '+fmt(Number(c.total)||0)+'</span></div>'+(canJoin?'<button class="btn gold" data-join="'+c.id+'" style="padding:9px 14px">Вступить</button>':'')+'</div>').join(''):'Кланов пока нет. Создай первый!';
+ return list&&list.length?list.map((c,i)=>'<div class="storeitem" style="padding:11px;margin:6px 0"><div style="flex:1"><strong style="color:#fff;font-size:16px">'+(i+1)+'. 🛡️ '+esc(c.name)+'</strong><br><span style="color:#cfe0ff">'+clanDisplayMembers(c.id,Number(c.members)||0)+' уч. · добыча '+fmt(Number(c.total)||0)+'</span></div>'+(canJoin?'<button class="btn gold" data-join="'+c.id+'" style="padding:9px 14px">Вступить</button>':'')+'</div>').join(''):'Кланов пока нет. Создай первый!';
 }
 function clanFail(e){
  return '<span style="color:#ff9b9b">⚠ Кланы не загрузились ('+esc(e.code||e.message||'?')+')</span><br><button class="btn dark" data-retry="1" style="margin-top:8px;padding:9px 14px">Повторить</button>';
@@ -1257,7 +1262,7 @@ async function loadClan(){
   inClan=true;
   $('clanNone').style.display='none';$('clanMine').style.display='';
   $('clanTitle').textContent='🛡️ '+clan.name+' · +10% к добыче';
-  $('clanMembersCaption').textContent='👥 УЧАСТНИКИ КЛАНА: '+clan.members.length;
+  $('clanMembersCaption').textContent='👥 УЧАСТНИКИ КЛАНА: '+clanDisplayMembers(clan.id,clan.members.length);
   $('clanTotals').textContent='Общая добыча: '+fmt(Number(clan.total)||0);
   $('clanMembers').innerHTML=clan.members.map((p,i)=>'<div class="storeitem" style="padding:10px;margin:5px 0"><div style="flex:1"><strong>'+(i+1)+'. '+esc(p.name)+(p.owner?' 👑':'')+(p.me?' (ты)':'')+'</strong></div><span class="muted">'+fmt(Number(p.mined)||0)+'</span></div>').join('');
   loadTopClans('clanTop',false);
