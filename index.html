@@ -630,6 +630,10 @@ function applyServerGame(r){
  state.gpus=Array.from({length:15},(_,i)=>({level:0,startedAt:0,endsAt:0,claimedUntil:0}));
  (r.gpus||[]).forEach(x=>{const i=Number(x.index);if(i>=0&&i<15)state.gpus[i]={level:Number(x.level)||0,startedAt:x.started_at?Date.parse(x.started_at):0,endsAt:x.ends_at?Date.parse(x.ends_at):0,claimedUntil:x.claimed_until?Date.parse(x.claimed_until):0}});
  state.lastEnergy=now();cloudRev=Number(r.rev)||cloudRev;
+ const previousEventStart=state.event&&state.event.startsAt;
+ state.event=r.event&&r.event.until?{type:r.event.type,startsAt:Date.parse(r.event.starts_at),until:Date.parse(r.event.until)}:null;
+ if(state.event&&state.event.startsAt!==previousEventStart)toast(state.event.type==='gold'?'💰 Глобальное событие началось: x2 добыча!':'🔋 Глобальное событие началось: x5 восстановление энергии!');
+ updateEventBanner();
  const resetKey='ceResetRewardFlagsV1_'+myTgId();
  if(tgInit()&&!localStorage.getItem(resetKey)){
   state.achievementClaims={firstStart:false,firstUpgrade:false,open5:false,ads15:false,spin10:false};
@@ -1204,7 +1208,7 @@ async function syncGame(){
  if(syncBusy||!tgInit())return;syncBusy=true;
  try{
   const j=await api('sync',{mined:Math.floor(state.minedTotal),level:maxGpuLevel(),mining_ends:Math.max(0,...state.gpus.map(g=>g.endsAt>now()?g.endsAt:0))});
-  gameMe=j.me;inClan=!!j.clan;if(typeof j.gram==='number'){state.ton=j.gram;save()}if(j.event&&j.event.until>now()&&(!state.event||state.event.until!==j.event.until)){state.event=j.event;save();toast(j.event.type==='gold'?'💰 Золотое время: x2 монет!':'🔋 Заряд энергии: x5 быстрее!')}updateEventBanner();
+  gameMe=j.me;inClan=!!j.clan;if(typeof j.gram==='number'){state.ton=j.gram;save()}
   const migrationKey='ceMigrationSnapshotV1_'+myTgId();
   if(!localStorage.getItem(migrationKey)){
    try{
@@ -1284,7 +1288,7 @@ $('clanLeave').addEventListener('click',async()=>{
 });
 document.querySelector('[data-page="friends"]').addEventListener('click',()=>{renderFriends();syncGame().then(loadReferrals)});
 document.querySelector('[data-page="clan"]').addEventListener('click',loadClan);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)syncGame()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncGame();if(serverEngine)refreshServerGame('state').catch(()=>{})}});
 setInterval(()=>{if(!document.hidden)syncGame()},120000);
 setTimeout(syncGame,1500);
 setTimeout(payClaim,2500);
