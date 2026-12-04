@@ -334,6 +334,19 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
 .ad-milestone-panel{margin:10px 0 14px;padding:12px;border:1px solid #3b5a72;border-radius:14px;background:linear-gradient(120deg,#132b43,#1d1938);box-shadow:inset 0 1px #ffffff12}.ad-milestone-title{font-size:11px;font-weight:900;letter-spacing:1px;color:#9deee3;margin-bottom:9px}.ad-milestone-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;color:#dbe8f7;font-size:12px}.ad-milestone-row b{color:#ffd66d}.ad-milestone-foot{font-size:10px;color:#9aadc2;margin-top:5px;line-height:1.35}
 .vip-active{border:1px solid #f5d36b!important;background:linear-gradient(135deg,#46391c,#1b2850 58%,#141a38)!important;box-shadow:0 0 0 1px #f5d36b55,0 8px 24px #e8b93b33,inset 0 1px 0 #fff7!important}.vip-active .reward-icon{filter:drop-shadow(0 0 12px #ffd95a);}.vip-active .reward-copy strong{color:#ffe28a!important;text-shadow:0 0 12px #ffca4a66}.vip-active #vipProfileStatus{color:#72ffd0;font-weight:900}
 .vip-header-badge{display:inline-block;margin-left:5px;padding:3px 7px;border:1px solid #f5d36b;border-radius:7px;background:linear-gradient(135deg,#725019,#3b2b13);color:#ffe79a;font-size:10px;font-weight:1000;letter-spacing:.3px;box-shadow:0 0 10px #f5c84a44;text-shadow:0 1px 2px #281900}
+
+/* Chest-only centered reward reveal */
+#chestWinOverlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:22px;background:rgba(3,7,20,.58);backdrop-filter:blur(5px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s}
+#chestWinOverlay.show{opacity:1;visibility:visible}
+#chestWinCard{width:min(88vw,360px);min-height:230px;padding:25px 20px 22px;border:1px solid #f6d16d;border-radius:25px;background:radial-gradient(ellipse at 50% 0,#3c3566 0%,#192341 48%,#11172d 100%);box-shadow:0 0 0 2px #f5c75b33,0 0 35px #f6c75b66,0 22px 70px #000e;text-align:center;transform:translateY(28px) scale(.72);opacity:0}
+#chestWinOverlay.show #chestWinCard{animation:chestWinPop .58s cubic-bezier(.16,1.35,.35,1) forwards}
+#chestWinIcon{width:112px;height:112px;margin:0 auto 13px;display:grid;place-items:center;border-radius:50%;font-size:66px;background:radial-gradient(circle at 35% 25%,#fff5c9 0%,#ffd45b 35%,#b66c1d 78%,#55300f 100%);border:3px solid #ffe9a1;box-shadow:0 0 0 7px #ffd45b22,0 0 35px #ffce55aa,inset 0 4px 10px #fff9;animation:chestWinIcon 1.25s ease-in-out infinite alternate}
+#chestWinTitle{font-size:13px;font-weight:900;letter-spacing:2px;color:#ffdf82;margin:0 0 8px}
+#chestWinValue{font-size:clamp(20px,6vw,28px);font-weight:1000;line-height:1.2;color:#fff;text-shadow:0 0 15px #ffe28b88;overflow-wrap:anywhere}
+#chestWinHint{margin-top:9px;font-size:11px;color:#aebbd7}
+@keyframes chestWinPop{0%{opacity:0;transform:translateY(28px) scale(.72)}65%{opacity:1;transform:translateY(-5px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes chestWinIcon{from{transform:scale(.94) rotate(-4deg)}to{transform:scale(1.06) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#chestWinOverlay,#chestWinCard,#chestWinIcon{animation:none!important;transition:none!important}#chestWinOverlay.show #chestWinCard{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -555,7 +568,8 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <button class="pay-choice stars-choice" id="buyWithStars"><strong>⭐ Telegram Stars</strong><span>Оплата через Telegram</span></button>
  <button class="pay-choice gram-choice" id="buyWithGram"><strong>💎 GRAM</strong><span>Оплата из подключённого TON-кошелька</span></button>
  <button class="btn dark" style="width:100%;margin-top:10px" data-close="buyChoiceModal">Отмена</button>
- </div></div><div class="toast" id="toast"></div>
+ </div></div><div id="chestWinOverlay" aria-live="polite" aria-atomic="true"><div id="chestWinCard"><div id="chestWinIcon">🎁</div><div id="chestWinTitle">НАГРАДА ПОЛУЧЕНА</div><div id="chestWinValue"></div><div id="chestWinHint">Награда уже зачислена на баланс</div></div></div>
+<div class="toast" id="toast"></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
@@ -906,6 +920,16 @@ $('dailyClaim').addEventListener('click',async()=>{if(serverEngine){try{const r=
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.remove('show')));
 $('wheelOpen').addEventListener('click',()=>{$('wheelModal').classList.add('show');renderWheelStatus()});
 let chestBusy=false,chestRequestId=null;
+function showChestWin(type,label){
+ const icons={gram:'💎',coins:'🪙',energy:'⚡'};
+ const icon=$('chestWinIcon'),value=$('chestWinValue'),overlay=$('chestWinOverlay');
+ icon.textContent=icons[type]||'🎁';
+ value.textContent=label||'Награда получена';
+ overlay.classList.remove('show');void overlay.offsetWidth;overlay.classList.add('show');
+ clearTimeout(window.ceChestWinTimer);
+ window.ceChestWinTimer=setTimeout(()=>overlay.classList.remove('show'),3200);
+}
+
 $('openChest').addEventListener('click',async()=>{
  if(chestBusy)return;
  $('chestStage').classList.remove('opening','opened');$('chestResult').textContent='';$('chestResult').classList.remove('reveal');$('chestHeading').textContent='Награда империи';$('chestSubtitle').textContent='Открой сундук и узнай, что внутри';
@@ -929,7 +953,7 @@ $('openChest').addEventListener('click',async()=>{
   $('chestSubtitle').textContent='Твоё сокровище уже зачислено на баланс';
   chestResult.textContent='🎉 '+(r.label||((r.reward_type==='gram'?r.reward_value+' GRAM':r.reward_value)));
   chestResult.classList.remove('reveal');void chestResult.offsetWidth;chestResult.classList.add('reveal');
-  toast('Сундук открыт!');render();
+  render();showChestWin(r.reward_type,r.label||((r.reward_type==='gram'?r.reward_value+' GRAM':r.reward_type==='coins'?r.reward_value+' монет':r.reward_value+' энергии')));toast('Сундук открыт!');
  }catch(e){
   const msg=e.message==='not_enough_coins'?'Недостаточно монет':e.message==='migration_review_required'?'Игровой аккаунт ещё не активирован':'Не удалось открыть сундук: '+e.message;
   toast(msg);
