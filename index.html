@@ -797,7 +797,10 @@ Object.assign(CE_I18N,{
  "📺 Посмотреть " :["📺 Watch ","📺 Переглянути "],
  "2 рекламы просмотрены":["2 ads watched","2 реклами переглянуто"],
  "Покупка навсегда увеличивает максимум на 500.":["Purchasing permanently increases the maximum by 500.","Купівля назавжди збільшує максимум на 500."],
- "Максимум — 15 000 ⚡.":["Maximum — 15,000 ⚡.","Максимум — 15 000 ⚡."]
+ "Максимум — 15 000 ⚡.":["Maximum — 15,000 ⚡.","Максимум — 15 000 ⚡."],
+ " Покупка навсегда увеличивает максимум на 500.":[" Purchase permanently increases the maximum by 500."," Купівля назавжди збільшує максимум на 500."],
+ " Максимум — 15 000 ⚡.":[" Maximum — 15,000 ⚡."," Максимум — 15 000 ⚡."],
+ " 2 рекламы просмотрены":[" 2 ads watched"," 2 реклами переглянуто"]
 });
 var CE_LANG='ru';try{CE_LANG=localStorage.getItem('ceLang')||'ru'}catch(e){}
 var ceTextSources=new WeakMap(),ceAttrSources=new WeakMap();
@@ -862,7 +865,7 @@ function ceTranslateFirstDonation(){
 </script>
 <script>
 const $=id=>document.getElementById(id);
-const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
+const fmt=n=>Math.floor(n).toLocaleString(CE_LANG==='en'?'en-US':CE_LANG==='uk'?'uk-UA':'ru-RU');
 const now=()=>Date.now();
 const GPU_NAMES=['NEON RTX','CYBER GTX','PHANTOM RX','NOVA RTX','TITAN CORE','QUANTUM X','VORTEX PRO','APEX RTX','ORBIT GPU','HYPER CORE','INFINITY X','NEXUS RTX','VOID BREAKER','OMEGA GPU','EMPIRE TITAN'];
 const BASE_RATE=Array.from({length:15},(_,i)=>0.595*2.67275*Math.pow(2,i)); // All GPU mining rates reduced by 40.5% vs original; additional 15% reduction applied
@@ -987,7 +990,7 @@ function syncCoinsDisplay(){
  if(!ceCoinFrame)ceCoinFrame=requestAnimationFrame(ceAnimateCoins);
 }
 
-function updateHeader(){regen();const er=empireRank();syncCoinsDisplay();$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=Math.floor(state.energy)+'/'+state.maxEnergy;$('turboBadge').style.display=state.turboUntil>now()?'inline-block':'none';const vipBadge=$('vipHeaderBadge');if(vipBadge)vipBadge.style.display=vipOn()?'inline-block':'none';$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent='★ '+er.name+' · '+er.rank+'/10';$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=er.opened+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=er.name+' · '+er.rank+'/10';if($('profileGpu'))$('profileGpu').textContent=er.opened+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2);const vipActive=vipOn();const vipCard=$('vipProfileCard');if(vipCard)vipCard.classList.toggle('vip-active',vipActive);if($('vipProfileStatus'))$('vipProfileStatus').textContent=vipActive?'👑 VIP АКТИВЕН · до '+new Date(state.vipUntil).toLocaleString('ru-RU'):'Не активен';const bar=$('empireRankProgress');if(bar)bar.style.width=er.progress+'%';const next=$('empireRankNext');if(next)next.textContent=er.rank===10?'МАКСИМАЛЬНЫЙ РАНГ':'До следующего ранга: '+er.opened+'/'+er.next+' GPU'}
+function updateHeader(){regen();const er=empireRank();syncCoinsDisplay();$('ton').textContent=state.ton.toFixed(2);$('energy').textContent=Math.floor(state.energy)+'/'+state.maxEnergy;$('turboBadge').style.display=state.turboUntil>now()?'inline-block':'none';const vipBadge=$('vipHeaderBadge');if(vipBadge)vipBadge.style.display=vipOn()?'inline-block':'none';$('energyFill').style.width=(state.energy/state.maxEnergy*100)+'%';$('energyPct').textContent=Math.floor(state.energy/state.maxEnergy*100)+'%';$('rank').textContent='★ '+er.name+' · '+er.rank+'/10';$('walletCoins').textContent=fmt(state.coins);$('walletTon').textContent=state.ton.toFixed(2)+' GRAM';$('gpuCount').textContent=er.opened+' / 15 GPU';if($('profileRank'))$('profileRank').textContent=er.name+' · '+er.rank+'/10';if($('profileGpu'))$('profileGpu').textContent=er.opened+' / 15';if($('profileTon'))$('profileTon').textContent=state.ton.toFixed(2);const vipActive=vipOn();const vipCard=$('vipProfileCard');if(vipCard)vipCard.classList.toggle('vip-active',vipActive);if($('vipProfileStatus'))$('vipProfileStatus').textContent=vipActive?'👑 VIP АКТИВЕН · до '+new Date(state.vipUntil).toLocaleString(CE_LANG==='en'?'en-US':CE_LANG==='uk'?'uk-UA':'ru-RU'):'Не активен';const bar=$('empireRankProgress');if(bar)bar.style.width=er.progress+'%';const next=$('empireRankNext');if(next)next.textContent=er.rank===10?'МАКСИМАЛЬНЫЙ РАНГ':'До следующего ранга: '+er.opened+'/'+er.next+' GPU'}
 function isUnlocked(i){return i===0||state.gpus[i-1].level>=25}
 function unlockNext(){for(let i=1;i<15;i++){if(isUnlocked(i)&&state.gpus[i].level===0)state.gpus[i].level=1;}}
 function gpuHTML(g,i){let unlocked=isUnlocked(i),level=g.level,rate=gpuBaseRate(g,i)*level,progress=level/100*100,working=g.endsAt>now(),left=Math.max(0,g.endsAt-now());let time=working?`${Math.floor(left/3600000)}ч ${Math.floor(left%3600000/60000)}м`:'';let upCost=Math.floor(BASE_COST[i]*Math.pow(1.16,Math.max(0,level-1)));let eCost=upgradeEnergyCost(level,i);
