@@ -415,7 +415,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
  <div class="storeitem"><div class="storeicon">👑</div><div class="storecopy"><strong>Премиум 30 дней</strong><span>×1.5 добыча монет<br>×3 восстановление энергии</span></div><button class="store-buy purple-buy" data-buy-item="premiumBoost"><b>КУПИТЬ</b><span>365 ⭐ <i>/</i> 5 GRAM</span></button></div>
  <div class="storeitem"><div class="storeicon">💎</div><div class="storecopy"><strong>VIP · 7 дней</strong><span>×2 добыча монет<br>×3 восстановление энергии<br>Особый VIP-статус</span></div><button class="store-buy purple-buy" data-buy-item="vip7"><b>КУПИТЬ</b><span>99 ⭐ <i>/</i> 2 GRAM</span></button></div>
  <div class="storeitem"><div class="storeicon">💰</div><div class="storecopy"><strong>10 млрд монет</strong><span>Мгновенное пополнение</span></div><button class="store-buy purple-buy" data-buy-item="coinPack"><b>КУПИТЬ</b><span>1 095 ⭐ <i>/</i> 15 GRAM</span></button></div>
- <div class="notice">🎁 Первый донат в магазине приносит дополнительный бонус +100 000 000 монет. Бонус начисляется один раз после подтверждения оплаты.</div>
+ <div class="notice ce-first-donation">🎁 Первый донат в магазине приносит дополнительный бонус +100 000 000 монет. Бонус начисляется один раз после подтверждения оплаты.</div>
  <div class="notice">GRAM можно получить в колесе фортуны или при открытии Сокровищницы империи. Награда GRAM составляет от 0.5 до 10 GRAM. Энергию можно получить за рекламу или купить за монеты. Покупки за GRAM оплачиваются из твоего кошелька (нужно подключить его на вкладке GRAM). Награда приходит после подтверждения платежа.</div>
 </section>
 <section class="page" id="friends">
@@ -814,10 +814,15 @@ function tr(s){
   CE_LANG=l;try{localStorage.setItem('ceLang',l)}catch(e){}
   document.documentElement.lang=l;
   try{if(typeof tonUI!=='undefined'&&tonUI)tonUI.uiOptions={language:l==='ru'?'ru':'en'}}catch(e){}
-  ceTranslateAll()}
+  ceTranslateAll();ceTranslateFirstDonation()}
+function ceTranslateFirstDonation(){
+ var el=document.querySelector('.ce-first-donation');if(!el)return;
+ var text=CE_LANG==='en'?'🎁 Your first shop purchase grants an extra bonus of +100,000,000 coins. The bonus is credited once after payment is confirmed.':CE_LANG==='uk'?'🎁 Перша покупка в магазині дає додатковий бонус +100 000 000 монет. Бонус нараховується один раз після підтвердження оплати.':'🎁 Первый донат в магазине приносит дополнительный бонус +100 000 000 монет. Бонус начисляется один раз после подтверждения оплаты.';
+ el.textContent=text;
+}
 (function(){
  document.documentElement.lang=CE_LANG;
- ceTranslateAll();
+ ceTranslateAll();ceTranslateFirstDonation();
  var has=false;try{has=!!localStorage.getItem('ceLang')}catch(e){}
  if(has)return;
  var st=document.createElement('style');
