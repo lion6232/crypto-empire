@@ -779,6 +779,7 @@ Object.assign(CE_I18N,{
  "3 просмотра":["3 views","3 перегляди"],
  "5 просмотров":["5 views","5 переглядів"],
  "10 просмотров":["10 views","10 переглядів"],
+ "выиграл":["won","виграв"],
  "20 млн 🪙":["20M 🪙","20 млн 🪙"],
  "×1.5 добыча монет":["×1.5 coin mining","×1.5 видобуток монет"],
  "👥 УЧАСТНИКИ КЛАНА":["👥 CLAN MEMBERS","👥 УЧАСНИКИ КЛАНУ"],
@@ -804,7 +805,7 @@ function tr(s){
  if(typeof s!=='string')return s;
  var i=CE_LANG==='en'?0:1,k=s.trim(),m=CE_I18N[k];
  if(m)return s.replace(k,function(){return m[i]});
- var r=s,keys=Object.keys(CE_I18N).filter(function(key){return /^\\s|\\s$/.test(key)}).sort(function(a,b){return b.length-a.length});
+ var r=s,keys=Object.keys(CE_I18N).filter(function(key){return /^\s|\s$/.test(key)}).sort(function(a,b){return b.length-a.length});
  for(var x=0;x<keys.length;x++){var key=keys[x];if(r.indexOf(key)!==-1)r=r.split(key).join(CE_I18N[key][i])}
  if(/\d/.test(k)){for(var j=0;j<CE_FRAG.length;j++){var f=CE_FRAG[j];r=r.replace(f[0],f[i+1])}}
  return r}
