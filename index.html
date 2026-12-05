@@ -1015,7 +1015,7 @@ async function spinWheelNow(){
   $('wheel').style.transition='transform 4s cubic-bezier(.12,.75,.12,1)';
   $('wheel').style.transform=`rotate(${wheelRot}deg)`;
   renderWheelStatus();render();
-  setTimeout(()=>{wheelSpinning=false;$('wheelResult').textContent=`Выпало: ${chosen.icon} ${chosen.label}`;render();toast(`🎉 Поздравляем! Твой выигрыш: ${chosen.icon} ${chosen.label}`);try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback)window.Telegram.WebApp.HapticFeedback.notificationOccurred('success')}catch(e){}},4100);
+  setTimeout(()=>{wheelSpinning=false;$('wheelResult').textContent='';render();const winType=result.prize_key==='gram01'?'gram':result.prize_key.startsWith('coins')?'coins':'energy';showChestWin(winType,chosen.label);try{if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback)window.Telegram.WebApp.HapticFeedback.notificationOccurred('success')}catch(e){}},4100);
  }catch(e){toast('Не удалось получить подтверждение. Награда не начислена')}
  finally{renderWheelStatus()}
 }
