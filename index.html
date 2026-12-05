@@ -510,7 +510,7 @@ input,textarea,select{background:#0b192b!important;color:#e9faff!important;borde
   </div>
   <div class="empire-top-total"><span>ОБЩИЙ ПРИЗОВОЙ ФОНД</span><b>103,1 GRAM / МЕСЯЦ</b></div>
  </div>
- <div class="empire-top-note">ℹ️ Telegram ID в таблице будут отображаться частично. Результаты фиксируются сервером, чтобы защитить рейтинг от накрутки. Архив прошлых месяцев будет доступен после запуска рейтинга.</div>
+
 </section>
 </main>
 <nav class="bottomnav">
@@ -887,7 +887,7 @@ function tr(s){
   CE_LANG=l;try{localStorage.setItem('ceLang',l)}catch(e){}
   document.documentElement.lang=l;
   try{if(typeof tonUI!=='undefined'&&tonUI)tonUI.uiOptions={language:l==='ru'?'ru':'en'}}catch(e){}
-  ceTranslateAll();ceTranslateFirstDonation()}
+  ceTranslateAll();ceTranslateFirstDonation();if(typeof initEmpireTopMonths==='function')initEmpireTopMonths(true)}
 function ceTranslateFirstDonation(){
  var el=document.querySelector('.ce-first-donation');if(!el)return;
  var text=CE_LANG==='en'?'🎁 Your first shop purchase grants an extra bonus of +100,000,000 coins. The bonus is credited once after payment is confirmed.':CE_LANG==='uk'?'🎁 Перша покупка в магазині дає додатковий бонус +100 000 000 монет. Бонус нараховується один раз після підтвердження оплати.':'🎁 Первый донат в магазине приносит дополнительный бонус +100 000 000 монет. Бонус начисляется один раз после подтверждения оплаты.';
@@ -1122,12 +1122,14 @@ function render(){unlockNext();updateHeader();renderGPUs();renderEarn();renderWa
 function updateTimers(){document.querySelectorAll('[data-gstate]').forEach(el=>{const g=state.gpus[+el.dataset.gstate];if(g&&g.endsAt>now()){const left=g.endsAt-now();el.textContent='● МАЙНИНГ · '+Math.floor(left/3600000)+'ч '+Math.floor(left%3600000/60000)+'м'}})}
 function ceEscapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function ceMonthKey(d){return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-01'}
-function initEmpireTopMonths(){
- const sel=$('empireTopMonth');if(!sel||sel.options.length)return;
+function initEmpireTopMonths(force=false){
+ const sel=$('empireTopMonth');if(!sel||(!force&&sel.options.length))return;
  const nowDate=new Date();
- for(let i=0;i<6;i++){const d=new Date(Date.UTC(nowDate.getUTCFullYear(),nowDate.getUTCMonth()-i,1));const key=ceMonthKey(d);const opt=document.createElement('option');opt.value=key;opt.textContent=d.toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'});sel.appendChild(opt)}
+ sel.innerHTML='';
+ const locale=CE_LANG==='en'?'en-US':CE_LANG==='uk'?'uk-UA':'ru-RU';
+ for(let i=0;i<6;i++){const d=new Date(Date.UTC(nowDate.getUTCFullYear(),nowDate.getUTCMonth()-i,1));const key=ceMonthKey(d);const opt=document.createElement('option');opt.value=key;opt.textContent=d.toLocaleDateString(locale,{month:'long',year:'numeric',timeZone:'UTC'});sel.appendChild(opt)}
  sel.value=ceMonthKey(nowDate);
- sel.addEventListener('change',loadEmpireTop);
+ if(!sel.dataset.changeBound){sel.addEventListener('change',loadEmpireTop);sel.dataset.changeBound='1'}
 }
 async function loadEmpireTop(){
  const rows=$('empireTopRows');if(!rows)return;
