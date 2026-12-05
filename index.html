@@ -837,14 +837,15 @@ Object.assign(CE_I18N,{
  "Колесо фортуны":["Wheel of Fortune","Колесо фортуни"],
  "Сундук с золотой крышкой":["Chest with a golden lid","Скриня із золотою кришкою"]
 });
+var CE_I18N_SPACE_KEYS=Object.keys(CE_I18N).filter(function(key){return /^\s|\s$/.test(key)}).sort(function(a,b){return b.length-a.length});
 var CE_LANG='ru';try{CE_LANG=localStorage.getItem('ceLang')||'ru'}catch(e){}
 var ceTextSources=new WeakMap(),ceAttrSources=new WeakMap();
 function tr(s){
  if(typeof s!=='string')return s;
  var i=CE_LANG==='en'?0:1,k=s.trim(),m=CE_I18N[k];
  if(m)return s.replace(k,function(){return m[i]});
- var r=s,keys=Object.keys(CE_I18N).filter(function(key){return /^\s|\s$/.test(key)}).sort(function(a,b){return b.length-a.length});
- for(var x=0;x<keys.length;x++){var key=keys[x];if(r.indexOf(key)!==-1)r=r.split(key).join(CE_I18N[key][i])}
+ var r=s;
+ for(var x=0;x<CE_I18N_SPACE_KEYS.length;x++){var key=CE_I18N_SPACE_KEYS[x];if(r.indexOf(key)!==-1)r=r.split(key).join(CE_I18N[key][i])}
  if(/\d/.test(k)){for(var j=0;j<CE_FRAG.length;j++){var f=CE_FRAG[j];r=r.replace(f[0],f[i+1])}}
  return r}
  /* ===== end pure part ===== */
