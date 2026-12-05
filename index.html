@@ -774,14 +774,40 @@ Object.assign(CE_I18N,{
  "Оплата подтверждена, но синхронизация награды не завершена. Повтори проверку покупок.":["Payment confirmed, but reward sync is incomplete. Check purchases again.","Оплату підтверджено, але синхронізацію нагороди не завершено. Повтори перевірку покупок."]
 });
 
+Object.assign(CE_I18N,{
+ "GRAM · монеты · энергия":["GRAM · coins · energy","GRAM · монети · енергія"],
+ "3 просмотра":["3 views","3 перегляди"],
+ "5 просмотров":["5 views","5 переглядів"],
+ "10 просмотров":["10 views","10 переглядів"],
+ "20 млн 🪙":["20M 🪙","20 млн 🪙"],
+ "×1.5 добыча монет":["×1.5 coin mining","×1.5 видобуток монет"],
+ "👥 УЧАСТНИКИ КЛАНА":["👥 CLAN MEMBERS","👥 УЧАСНИКИ КЛАНУ"],
+ "Достигнут максимальный лимит: 15 000 ⚡.":["Maximum limit reached: 15,000 ⚡.","Досягнуто максимальний ліміт: 15 000 ⚡."],
+ "💰 Ты участвуешь в событии: x2 доход от майнинга!":["💰 You're in the event: x2 mining income!","💰 Ти береш участь у події: x2 дохід від майнінгу!"],
+ "🔋 Ты участвуешь в событии: x5 восстановление энергии!":["🔋 You're in the event: x5 energy recovery!","🔋 Ти береш участь у події: x5 відновлення енергії!"],
+ "👑 VIP АКТИВЕН · до ":["👑 VIP ACTIVE · until ","👑 VIP АКТИВНИЙ · до "],
+ "⏳ РАБОТАЕТ":["⏳ RUNNING","⏳ ПРАЦЮЄ"],
+ "▶ СТАРТ · 2 ЧАСА":["▶ START · 2 HOURS","▶ СТАРТ · 2 ГОДИНИ"],
+ "🚀 НАЧАТЬ МАЙНИНГ ·":["🚀 START MINING ·","🚀 ПОЧАТИ МАЙНІНГ ·"],
+ "✅ Бонус получен сегодня":["✅ Bonus claimed today","✅ Бонус отримано сьогодні"],
+ "🎁 Будет начислено":["🎁 Will be credited","🎁 Буде нараховано"],
+ "Лимит · 15/15":["Limit · 15/15","Ліміт · 15/15"],
+ " просмотров ·":[" views ·"," переглядів ·"],
+ "📺 Посмотреть " :["📺 Watch ","📺 Переглянути "],
+ "2 рекламы просмотрены":["2 ads watched","2 реклами переглянуто"],
+ "Покупка навсегда увеличивает максимум на 500.":["Purchasing permanently increases the maximum by 500.","Купівля назавжди збільшує максимум на 500."],
+ "Максимум — 15 000 ⚡.":["Maximum — 15,000 ⚡.","Максимум — 15 000 ⚡."]
+});
 var CE_LANG='ru';try{CE_LANG=localStorage.getItem('ceLang')||'ru'}catch(e){}
 var ceTextSources=new WeakMap(),ceAttrSources=new WeakMap();
 function tr(s){
  if(typeof s!=='string')return s;
  var i=CE_LANG==='en'?0:1,k=s.trim(),m=CE_I18N[k];
  if(m)return s.replace(k,function(){return m[i]});
- if(/\d/.test(k)){var r=s;for(var j=0;j<CE_FRAG.length;j++){var f=CE_FRAG[j];r=r.replace(f[0],f[i+1])}return r}
- return s}
+ var r=s,keys=Object.keys(CE_I18N).filter(function(key){return /^\\s|\\s$/.test(key)}).sort(function(a,b){return b.length-a.length});
+ for(var x=0;x<keys.length;x++){var key=keys[x];if(r.indexOf(key)!==-1)r=r.split(key).join(CE_I18N[key][i])}
+ if(/\d/.test(k)){for(var j=0;j<CE_FRAG.length;j++){var f=CE_FRAG[j];r=r.replace(f[0],f[i+1])}}
+ return r}
  /* ===== end pure part ===== */
  function ceTranslateAll(){
   if(!document.body)return;
